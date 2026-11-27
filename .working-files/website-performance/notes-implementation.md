@@ -17,17 +17,17 @@ folder (PyPI) to subset the fonts. It is not a repository dependency (nothing in
 
 | Hash | Subject |
 | --- | --- |
-| 5232d3c | perf: image sizes that match the rendered width, one-day cache for the icons, byte ranges in the review server |
-| 3948dae | perf: AVIF quality 45 |
-| 5827a15 | perf: German-only subsets of the three main font files |
-| 202ca3f | perf: prefetch internal pages on pointer down with speculation rules |
-| b2d1b48 | feat: the home hero plays a short film, its first frame is the poster |
-| c698168 | perf: one-day cache for the hero film files |
-| f85a07c | docs: implementation notes of the performance work |
+| 1f58f0f | perf: image sizes that match the rendered width, one-day cache for the icons, byte ranges in the review server |
+| 575acbf | perf: AVIF quality 45 |
+| 192aced | perf: German-only subsets of the three main font files |
+| 58d8f54 | perf: prefetch internal pages on pointer down with speculation rules |
+| a4bc748 | feat: the home hero plays a short film, its first frame is the poster |
+| 47e5457 | perf: one-day cache for the hero film files |
+| 4095a1c | docs: implementation notes of the performance work |
 | (last) | docs: gate output and corrections in the implementation notes |
 
-Gates (`npm run build`, `npm run verify`, `npm test`) ran fully on 5232d3c, 3948dae, 5827a15, 202ca3f and on the hero commit, and again on the final head
-(dev and release, logs below). Rollback of the hero: one `git revert b2d1b48` (restores the photo hero and the "no video" assertions; the speculation rules, fonts,
+Gates (`npm run build`, `npm run verify`, `npm test`) ran fully on 1f58f0f, 575acbf, 192aced, 58d8f54 and on the hero commit, and again on the final head
+(dev and release, logs below). Rollback of the hero: one `git revert a4bc748` (restores the photo hero and the "no video" assertions; the speculation rules, fonts,
 sizes and AVIF commits stay). The film cache commit only adds two `_headers` rules and can stay or go with it.
 
 Decisions added (`docs/plan.md` and `.conversion/state.json`): d77 sizes, d78 icon cache, d79 blog thumbnails stay lazy (not applied, see deviations),
@@ -190,7 +190,7 @@ One thing to know: the first chained attempt of the final gates (`build`, `verif
 reproduce it: the same server then served the same dist (`needServer` ok), and `npm run verify` and `npm run verify:release` were green on a rerun with identical sources.
 Cause unknown (the server and `dist/` were not touched in between); the logs below are the green reruns.
 
-`npm run verify` (dev build, sources of c698168):
+`npm run verify` (dev build, sources of 47e5457):
 
 ```
 

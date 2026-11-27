@@ -59,11 +59,11 @@ open before launch (accounts, legal sign-off, DNS) is listed in [`TODO.md`](TODO
 ## Restoring the old pages, the capture and the baseline
 
 The old site's markup, the crawl (`capture/`), the parity baseline (`baseline/`), the old scripts and the media plan were deleted from the tree in
-commit `923ee48` ("refactor: delete the WordPress sources, the capture and the parity pipeline"); the commit before it, `3b4f544`, still has them.
+commit `5a84a3b` ("refactor: delete the WordPress sources, the capture and the parity pipeline"); the commit before it, `eeaf13b`, still has them.
 Restore a folder without touching the rest:
 
-    git archive 3b4f544 capture baseline | tar -x -C website    # into website/; or name other paths: scripts src/content/pages tools/extract.mjs ...
-    # 3b4f544 is a commit of the imported history, whose tree has the site at its root, hence git archive and not git checkout
+    git archive eeaf13b capture baseline | tar -x -C website    # into website/; or name other paths: scripts src/content/pages tools/extract.mjs ...
+    # eeaf13b is a commit of the imported history, whose tree has the site at its root, hence git archive and not git checkout
 
 The hero film is back in the tree since decision d83 (`docs/hero-video.md`); to take it out again, revert the commit named there. The 1.1 GB of
 original uploads were never committed; on the machine of the conversion they are in `.conversion/media-cache/` (git-ignored).
