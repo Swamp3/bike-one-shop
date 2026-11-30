@@ -25,6 +25,12 @@ test('the two stores keep their streets and the Oldenburg street its spelling (o
   assert.equal(data.company.street, 'Rheinstraße 16');
 });
 
+test('a store sits at the company address (its phone goes into the legal texts)', () => {
+  const d = clone();
+  d.company.street = 'Rheinstrasse 16';
+  assert.match(only(d).join('\n'), /no store in stores.json has the company's street and postal code/);
+});
+
 test('special hours: the owner examples are valid', () => {
   const ok = [
     { stores: ['oldenburg', 'osnabrueck'], from: '2026-12-24', to: '2026-12-26', closed: true, note: 'Weihnachten' },
