@@ -825,6 +825,15 @@
       "reason": "the WordPress favicon shipped because the check never looked at binaries, icon content or file names",
       "costIfWrong": "a false positive blocks the build until the string or name is fixed; the check has no allowlist by design",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d88",
+      "topic": "home h1 is the short tagline",
+      "choice": "src/lib/site.mjs exports TAGLINE_SHORT ('Erstklassige Bikes, Beratung & Service', no cities, no full stop), used only by the home h1 in src/pages/index.astro. TAGLINE (with 'in Oldenburg & Osnabrück.') stays the footer line, the Organization description and the RSS description, so the cities stay site-wide",
+      "default": "h1 = TAGLINE with the full stop cut off",
+      "reason": "owner wants the short line as the headline; the cities stay in the home title, the home description, the footer, the Organization description and the feed (local SEO). Nothing asserted the h1 equal to the tagline",
+      "costIfWrong": "the h1 no longer names the cities; the home title and description still do",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},

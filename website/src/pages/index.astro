@@ -6,7 +6,7 @@ import ServiceBlock from '../components/ServiceBlock.astro';
 import PostCard from '../components/PostCard.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import HeroVideo from '../components/HeroVideo.astro';
-import { SHOP_URL, TAGLINE } from '../lib/site.mjs';
+import { SHOP_URL, TAGLINE_SHORT } from '../lib/site.mjs';
 import { getStores } from '../lib/stores';
 import { getPosts } from '../lib/posts';
 import { storeNode } from '../lib/schema';
@@ -50,7 +50,7 @@ const services = [
     <HeroVideo />
     <div class="container copy">
       <p class="eyebrow-light">BikeOne</p>
-      <h1 id="hero-title">{TAGLINE.replace(/\.$/, '')}</h1>
+      <h1 id="hero-title">{TAGLINE_SHORT}</h1>
       <div class="cta-row">
         <a class="btn" href="/termin-buchen/">Termin buchen</a>
         <a class="btn btn--ghost" href={SHOP_URL}>Zum Shop</a>
