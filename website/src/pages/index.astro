@@ -6,7 +6,7 @@ import ServiceBlock from '../components/ServiceBlock.astro';
 import PostCard from '../components/PostCard.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import HeroVideo from '../components/HeroVideo.astro';
-import { SHOP_URL, TAGLINE_SHORT } from '../lib/site.mjs';
+import { BLOG_LABEL, SHOP_URL, TAGLINE_SHORT } from '../lib/site.mjs';
 import { getStores } from '../lib/stores';
 import { getPosts } from '../lib/posts';
 import { storeNode } from '../lib/schema';
@@ -58,18 +58,7 @@ const services = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="stores-title">
-    <div class="container">
-      <p class="eyebrow">Standorte</p>
-      <h2 id="stores-title">Zweimal in deiner Nähe</h2>
-      <div class="store-grid">
-        {stores.map((s) => <StoreCard store={s} />)}
-      </div>
-      <p class="more"><a class="tap" href="/ueber-uns/">Standorte, Karte und Öffnungszeiten im Überblick</a></p>
-    </div>
-  </section>
-
-  <section class="section alt" aria-labelledby="service-title">
+  <section class="section" aria-labelledby="service-title">
     <div class="container">
       <p class="eyebrow">Service</p>
       <h2 id="service-title">Beratung, Fitting, Werkstatt und Leasing</h2>
@@ -85,7 +74,7 @@ const services = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="brands-title">
+  <section class="section alt" aria-labelledby="brands-title">
     <div class="container">
       <p class="eyebrow">Marken</p>
       <h2 id="brands-title">Starke Marken</h2>
@@ -96,14 +85,25 @@ const services = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="stores-title">
+    <div class="container">
+      <p class="eyebrow">Standorte</p>
+      <h2 id="stores-title">Zweimal in deiner Nähe</h2>
+      <div class="store-grid">
+        {stores.map((s) => <StoreCard store={s} />)}
+      </div>
+      <p class="more"><a class="tap" href="/ueber-uns/">Standorte, Karte und Öffnungszeiten im Überblick</a></p>
+    </div>
+  </section>
+
   <section class="section alt" aria-labelledby="blog-title">
     <div class="container">
-      <p class="eyebrow">Blog</p>
-      <h2 id="blog-title">Aktuell im Blog</h2>
+      <p class="eyebrow">{BLOG_LABEL}</p>
+      <h2 id="blog-title">Aktuelle Beiträge</h2>
       <ul class="posts">
         {posts.map((p) => <li><PostCard post={p} /></li>)}
       </ul>
-      <p><a class="tap" href="/blog/">Alle Beiträge im Blog</a></p>
+      <p><a class="tap" href="/blog/">Alle Beiträge</a></p>
     </div>
   </section>
 </Base>
@@ -128,7 +128,7 @@ const services = [
   .more { margin: var(--space-6) 0 0; }
 
   .brands { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .brands li { padding: 0.6rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font: 700 1.1rem/1 var(--font-head); }
+  .brands li { padding: 0.6rem 1.1rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; font: 700 1.1rem/1 var(--font-head); }
 
   .posts { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 </style>

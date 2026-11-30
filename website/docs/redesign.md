@@ -18,7 +18,7 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 
 | Old URL(s) | New | Notes |
 |---|---|---|
-| `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): tagline as h1, "Termin buchen", "Zum Shop"; the two stores, five service blocks, the seven brand names as text, the three newest posts. Product tiles are gone. |
+| `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): the short tagline as h1 (d88), "Termin buchen", "Zum Shop"; then, alternating light and white: Service (five blocks), Marken (the seven brand names as text), Standorte (the two stores), Beiträge (the three newest posts) (d89). Product tiles are gone. |
 | `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, blog and jobs. |
 | `/termin-buchen/`, `/termin-buchen-oldenburg/`, `/termin-buchen-osnabrueck/` | same URLs | Overview of both stores; the two booking pages embed etermin.net behind a click, with a plain link for visitors without JavaScript. |
 | `/blog/` and the 5 posts | same URLs and slugs | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. |

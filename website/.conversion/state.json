@@ -834,6 +834,15 @@
       "reason": "owner wants the short line as the headline; the cities stay in the home title, the home description, the footer, the Organization description and the feed (local SEO). Nothing asserted the h1 equal to the tagline",
       "costIfWrong": "the h1 no longer names the cities; the home title and description still do",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d89",
+      "topic": "home section order: Service, Marken, Standorte, Beitraege",
+      "choice": "src/pages/index.astro: hero (dark), Service (section), Marken (section alt), Standorte (section), blog posts (section alt), then the dark footer; before: hero, Standorte, Service, Marken, blog. Content of every section unchanged. The brand pills use var(--bg) instead of var(--surface) so they stay visible on the white alt section. No in-page anchors or skip links point into the home sections (the hero buttons go to /termin-buchen/ and the shop); aria-labelledby ids unchanged",
+      "default": "hero, Standorte, Service, Marken, Blog (the order of the old site)",
+      "reason": "owner decision: the offer first, the stores after it",
+      "costIfWrong": "reorder the four blocks and swap the section/alt classes back",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},
