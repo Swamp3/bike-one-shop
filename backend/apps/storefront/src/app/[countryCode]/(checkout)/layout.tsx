@@ -7,6 +7,9 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
  * no search, no store picker. Just the logo, a security note and a way
  * back to the cart.
  */
+// Link on the dark footer: --header-text, hover --header-muted, 44px on touch.
+const LINK = "text-bo-header-text hover:text-bo-header-muted touch:inline-flex touch:min-h-11 touch:items-center"
+
 export default function CheckoutLayout({
   children,
 }: {
@@ -14,7 +17,7 @@ export default function CheckoutLayout({
 }) {
   return (
     <div className="min-h-screen w-full bg-bo-bg">
-      <header className="sticky top-0 z-40 border-b border-bo-header-line bg-bo-header text-bo-header-text">
+      <header className="dark sticky top-0 z-40 border-b border-bo-header-line bg-bo-header text-bo-header-text">
         <div className="content-container flex items-center gap-3 py-3">
           <LocalizedClientLink
             href="/"
@@ -44,7 +47,7 @@ export default function CheckoutLayout({
           </span>
           <LocalizedClientLink
             href="/cart"
-            className="ml-auto flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-bo-header-line bg-bo-header-surface px-3 py-2 text-bo-base font-semibold text-bo-header-text hover:border-bo-header-muted"
+            className="ml-auto flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded border-2 border-bo-header-line-strong px-3 text-bo-base font-bold text-bo-header-text hover:border-bo-header-text hover:bg-bo-header-hover"
             data-testid="back-to-cart-link"
           >
             <svg
@@ -62,16 +65,16 @@ export default function CheckoutLayout({
         </div>
       </header>
       <div data-testid="checkout-container">{children}</div>
-      <footer className="border-t border-bo-line bg-bo-surface">
+      <footer className="dark bg-bo-header text-bo-header-text">
         <nav
           aria-label="Rechtliches"
-          className="content-container flex flex-wrap gap-x-5 gap-y-2 py-4 text-bo-2 text-bo-ink-muted"
+          className="content-container flex flex-wrap gap-x-5 gap-y-2 py-4 touch:gap-y-0"
         >
           <a
             href={IMPRESSUM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-bo-accent-strong hover:underline"
+            className={LINK}
           >
             Impressum
           </a>
@@ -79,17 +82,17 @@ export default function CheckoutLayout({
             href={DATENSCHUTZ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-bo-accent-strong hover:underline"
+            className={LINK}
           >
             Datenschutz
           </a>
-          <LocalizedClientLink href="/agb" target="_blank" className="hover:text-bo-accent-strong hover:underline">
+          <LocalizedClientLink href="/agb" target="_blank" className={LINK}>
             AGB
           </LocalizedClientLink>
-          <LocalizedClientLink href="/widerrufsrecht" target="_blank" className="hover:text-bo-accent-strong hover:underline">
+          <LocalizedClientLink href="/widerrufsrecht" target="_blank" className={LINK}>
             Widerrufsrecht
           </LocalizedClientLink>
-          <LocalizedClientLink href="/kontakt" target="_blank" className="hover:text-bo-accent-strong hover:underline">
+          <LocalizedClientLink href="/kontakt" target="_blank" className={LINK}>
             Kontakt
           </LocalizedClientLink>
         </nav>

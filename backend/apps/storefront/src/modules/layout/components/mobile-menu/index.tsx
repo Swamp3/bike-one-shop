@@ -31,7 +31,7 @@ const MobileMenu = ({ categories }: Props) => {
         type="button"
         aria-label="Menü öffnen"
         onClick={() => setOpen(true)}
-        className="flex md:hidden h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-line bg-bo-surface text-bo-ink"
+        className="flex md:hidden h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover"
       >
         <svg
           viewBox="0 0 24 24"
@@ -51,8 +51,10 @@ const MobileMenu = ({ categories }: Props) => {
         />
       )}
 
+      {/* light panel inside the dark header (focus ring --focus); inert while closed, so its links are not tab stops off screen */}
       <div
-        className={`fixed inset-y-0 left-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
+        inert={!open}
+        className={`light fixed inset-y-0 left-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -68,7 +70,7 @@ const MobileMenu = ({ categories }: Props) => {
             type="button"
             aria-label="Menü schließen"
             onClick={() => setOpen(false)}
-            className="text-bo-header-text"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded text-bo-header-text hover:bg-bo-header-hover"
           >
             <svg
               viewBox="0 0 24 24"

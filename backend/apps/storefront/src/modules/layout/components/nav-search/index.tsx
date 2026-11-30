@@ -48,7 +48,7 @@ const NavSearch = ({ variant }: { variant: "icon" | "bar" }) => {
           type="button"
           aria-label="Suche öffnen"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text md:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover md:hidden"
         >
           <SearchIcon className="h-[18px] w-[18px]" />
         </button>

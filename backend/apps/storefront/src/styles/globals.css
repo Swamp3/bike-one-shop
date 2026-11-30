@@ -59,6 +59,25 @@
   h3 {
     font-size: var(--text-9);
   }
+  /* The website's focus ring; on the dark chrome (class dark) white, on a light panel inside it (class light) red again. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--focus-on-dark);
+  }
+  .dark .light :focus-visible {
+    outline-color: var(--focus);
+  }
+}
+
+@layer components {
+  /* Column title of the dark footer, as on the website. */
+  .col-title {
+    @apply m-0 mb-4 font-heading text-bo-2 font-bold uppercase leading-none text-bo-header-muted;
+    letter-spacing: 0.14em;
+  }
 }
 
 @media print {

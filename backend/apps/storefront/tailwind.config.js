@@ -80,6 +80,8 @@ module.exports = {
         large: "1440px",
         xlarge: "1680px",
         "2xlarge": "1920px",
+        // the website's touch rule: 44px targets on a phone or any coarse pointer (touch:min-h-11)
+        touch: { raw: "(max-width: 47.99rem), (pointer: coarse)" },
       },
       // next/font/local (src/app/layout.tsx) sets --font-brand-*; the design-system stack follows as the fallback.
       // Prices and other numbers: tabular-nums (no mono face).

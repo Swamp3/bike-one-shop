@@ -126,7 +126,7 @@ const StorePicker = ({
             if (!open) window.dispatchEvent(new Event(STORE_PANEL_OPEN_EVENT))
             setOpen((v) => !v)
           }}
-          className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover"
         >
           <PinIcon className="h-[18px] w-[18px]" />
         </button>
@@ -142,7 +142,7 @@ const StorePicker = ({
           type="button"
           aria-label={`Filiale wählen: ${current.name}, ${current.address}`}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[38px] items-center gap-1.5 rounded-lg border border-bo-header-line bg-bo-header-surface px-2.5 text-bo-2 font-semibold text-bo-header-text"
+          className="flex h-11 items-center gap-1.5 rounded border border-bo-header-line-strong px-3 text-bo-2 font-semibold text-bo-header-text hover:bg-bo-header-hover"
         >
           <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-accent" />
           <span className="max-w-[120px] truncate">{current.name}</span>

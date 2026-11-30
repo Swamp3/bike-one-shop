@@ -4,10 +4,15 @@ import { listCategories } from "@lib/data/categories"
 import { WEBSITE_URL } from "@lib/data/legal-links"
 import { visibleTopLevel } from "@lib/util/category-tree"
 import CartButton from "@modules/layout/components/cart-button"
+import CategoryBarLink from "@modules/layout/components/category-bar-link"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import MobileMenu from "@modules/layout/components/mobile-menu"
 import NavSearch from "@modules/layout/components/nav-search"
 import StorePicker from "@modules/layout/components/store-picker"
+
+// The website menu's link: Display 700 --text-4, current page with a 3px --accent bar under it (44px row).
+const CATEGORY_LINK =
+  "flex min-h-11 items-center whitespace-nowrap font-heading text-bo-4 font-bold leading-tight hover:shadow-[inset_0_-3px_0_var(--header-line-strong)] aria-[current=page]:shadow-[inset_0_-3px_0_var(--accent)]"
 
 export default async function Nav() {
   const categories = await listCategories().catch(() => null)
@@ -15,7 +20,7 @@ export default async function Nav() {
 
   return (
     <div className="sticky top-0 inset-x-0 z-50" data-print-chrome>
-      <header className="border-b border-bo-header-line bg-bo-header text-bo-header-text">
+      <header className="dark border-b border-bo-header-line bg-bo-header text-bo-header-text">
         <div className="relative flex items-center gap-2.5 px-4 py-2.5 md:gap-4 md:px-6 md:py-3">
           {/* Mobile only: mobile menu drawer trigger. Left untouched per scope. */}
           <MobileMenu categories={topLevelCategories ?? null} />
@@ -52,7 +57,7 @@ export default async function Nav() {
               href="/account"
               aria-label="Mein Konto"
               title="Mein Konto"
-              className="hidden h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text md:flex"
+              className="hidden h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover md:flex"
               data-testid="nav-account-link"
             >
               <svg
@@ -71,7 +76,7 @@ export default async function Nav() {
               fallback={
                 <LocalizedClientLink
                   href="/cart"
-                  className="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover"
                 >
                   0
                 </LocalizedClientLink>
@@ -84,34 +89,37 @@ export default async function Nav() {
       </header>
 
       {topLevelCategories && topLevelCategories.length > 0 && (
-        <nav className="hidden border-b border-bo-line bg-bo-surface md:block">
+        <nav
+          aria-label="Kategorien"
+          className="dark hidden border-b border-bo-header-line bg-bo-header text-bo-header-text md:block"
+        >
           {/* Desktop has room for every subcategory, so each top-level group lists its children inline instead of a hover dropdown. */}
-          <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-1 gap-y-1 px-4 py-2">
+          <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-1 px-4">
             {topLevelCategories.map((c, i) => (
               <li key={c.id} className="flex items-center">
                 {i > 0 && (
                   <span
                     aria-hidden="true"
-                    className="mx-4 h-4 w-px bg-bo-line-strong"
+                    className="mx-4 h-4 w-px bg-bo-header-line-strong"
                   />
                 )}
                 <ul className="m-0 flex list-none items-center gap-0 p-0">
                   <li className="mx-3">
-                    <LocalizedClientLink
+                    <CategoryBarLink
                       href={`/categories/${c.handle}`}
-                      className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-bo-base font-bold uppercase tracking-wide text-bo-ink hover:border-bo-accent"
+                      className={`${CATEGORY_LINK} text-bo-header-text`}
                     >
                       {c.name}
-                    </LocalizedClientLink>
+                    </CategoryBarLink>
                   </li>
                   {c.category_children.map((child) => (
                     <li key={child.id} className="mx-3">
-                      <LocalizedClientLink
+                      <CategoryBarLink
                         href={`/categories/${child.handle}`}
-                        className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-bo-base font-bold uppercase tracking-wide text-bo-ink-muted hover:border-bo-accent hover:text-bo-ink"
+                        className={`${CATEGORY_LINK} text-bo-header-muted hover:text-bo-header-text aria-[current=page]:text-bo-header-text`}
                       >
                         {child.name}
-                      </LocalizedClientLink>
+                      </CategoryBarLink>
                     </li>
                   ))}
                 </ul>

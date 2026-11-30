@@ -12,6 +12,10 @@ import { hoursLine, specialLines, STORES } from "@lib/data/stores"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import NewsletterForm from "@modules/layout/components/newsletter-form"
 
+// Footer link on the dark chrome, as on the website: --header-text, hover --header-muted, a 44px row on touch.
+const LINK =
+  "text-bo-header-text hover:text-bo-header-muted touch:flex touch:min-h-11 touch:items-center"
+
 export default async function Footer() {
   const [{ collections }, categories] = await Promise.all([
     listCollections({ fields: "id,handle,title" }),
@@ -20,15 +24,18 @@ export default async function Footer() {
   const topLevelCategories = categories ? visibleTopLevel(categories) : null
 
   return (
-    <footer className="mt-5 border-t border-bo-line bg-bo-surface" data-print-chrome>
+    <footer
+      className="dark mt-5 bg-bo-header text-bo-header-text"
+      data-print-chrome
+    >
       {/* Hidden until a provider and double opt-in exist. */}
       {process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === "true" && (
-        <div className="border-b border-bo-line bg-bo-surface-2 px-4 py-6 md:flex md:items-center md:gap-10 md:px-6 md:py-8">
+        <div className="border-b border-bo-header-line bg-bo-header-surface px-4 py-6 md:flex md:items-center md:gap-10 md:px-6 md:py-8">
           <div>
-            <h3 className="mb-1">
+            <h2 className="mb-1 text-bo-8">
               Neuigkeiten, bevor sie im Laden stehen
-            </h3>
-            <p className="mb-3.5 max-w-[48ch] text-bo-base text-bo-ink-muted md:mb-0">
+            </h2>
+            <p className="mb-3.5 max-w-[30em] text-bo-base text-bo-header-muted md:mb-0">
               Neue Modelle, Werkstatt-Termine und Filial-Events — max. zweimal
               im Monat, jederzeit abbestellbar.
             </p>
@@ -39,27 +46,29 @@ export default async function Footer() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 md:grid-cols-4 md:px-6 md:py-8">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-8 px-4 pt-bo-7 sm:grid-cols-2 md:px-6 small:grid-cols-4">
         <div>
-          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+          <h2 className="col-title">
             Standorte
-          </h4>
+          </h2>
           {STORES.map((s) => {
             const special = specialLines(s)
             return (
               <div
                 key={s.id}
-                className="mb-2.5 text-bo-2 leading-relaxed text-bo-ink-muted last:mb-0"
+                className="mb-bo-5 last:mb-0"
               >
-                <b className="mb-0.5 block text-bo-base text-bo-ink">{s.name}</b>
+                <h3 className="mb-bo-2 text-bo-7">{s.name}</h3>
                 {s.address}
                 <br />
-                <span className="tabular-nums">{hoursLine(s)}</span>
+                <span className="tabular-nums text-bo-header-muted">
+                  {hoursLine(s)}
+                </span>
                 <br />
                 {s.phone} · {s.email}
                 {special.length > 0 && (
-                  <span className="mt-1 block">
-                    <span className="block font-semibold text-bo-ink">
+                  <span className="mt-1 block text-bo-header-muted">
+                    <span className="block font-semibold">
                       Abweichende Öffnungszeiten
                     </span>
                     {special.map((line) => (
@@ -75,23 +84,23 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+          <h2 className="col-title">
             {collections.length ? "Marken" : "Service"}
-          </h4>
-          <ul className="flex flex-col gap-2">
+          </h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 touch:gap-0">
             {collections.length ? (
               collections.map((c) => (
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/collections/${c.handle}`}
-                    className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                    className={LINK}
                   >
                     {c.title}
                   </LocalizedClientLink>
                 </li>
               ))
             ) : (
-              <li className="text-bo-base text-bo-ink-muted">
+              <li>
                 Bikefitting-Termin
               </li>
             )}
@@ -99,10 +108,10 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+          <h2 className="col-title">
             Kategorien
-          </h4>
-          <ul className="flex flex-col gap-2">
+          </h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 touch:gap-0">
             {/* Subcategories (Rennräder, Gravelbikes, ...) are the useful links; a top-level category without any stands for itself. */}
             {topLevelCategories
               ?.flatMap((c) =>
@@ -112,7 +121,7 @@ export default async function Footer() {
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/categories/${c.handle}`}
-                    className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                    className={LINK}
                   >
                     {c.name}
                   </LocalizedClientLink>
@@ -122,16 +131,16 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+          <h2 className="col-title">
             Rechtliches
-          </h4>
-          <ul className="flex flex-col gap-2">
+          </h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 touch:gap-0">
             <li>
               <a
                 href={IMPRESSUM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className={LINK}
               >
                 Impressum
               </a>
@@ -139,7 +148,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/agb"
-                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className={LINK}
               >
                 AGB
               </LocalizedClientLink>
@@ -149,7 +158,7 @@ export default async function Footer() {
                 href={DATENSCHUTZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className={LINK}
               >
                 Datenschutz
               </a>
@@ -157,7 +166,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/widerrufsrecht"
-                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className={LINK}
               >
                 Widerrufsrecht
               </LocalizedClientLink>
@@ -166,7 +175,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-line px-4 py-4 text-bo-2 text-bo-ink-faint md:px-6">
+      <div className="mt-bo-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-header-line px-4 py-4 text-bo-2 text-bo-header-muted md:px-6">
         <span className="tabular-nums">
           © {new Date().getFullYear()} {COMPANY.name}
         </span>
@@ -174,7 +183,7 @@ export default async function Footer() {
         <a
           href={`${WEBSITE_URL}/`}
           data-website-link
-          className="inline-flex min-h-11 items-center text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+          className="inline-flex min-h-11 items-center text-bo-header-text hover:text-bo-header-muted"
         >
           {new URL(WEBSITE_URL).host}
         </a>

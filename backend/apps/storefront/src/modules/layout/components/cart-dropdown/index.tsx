@@ -85,7 +85,7 @@ const CartDropdown = ({
             href="/cart"
             data-testid="nav-cart-link"
             aria-label={`Warenkorb (${totalItems})`}
-            className="relative flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text hover:border-bo-header-muted"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover hover:border-bo-header-muted"
           >
             <svg
               viewBox="0 0 24 24"
@@ -117,7 +117,7 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+            className="light hidden small:block absolute top-[calc(100%+1px)] right-0 bg-bo-surface border-x border-b border-bo-line w-[420px] text-bo-ink"
             data-testid="nav-cart-dropdown"
           >
             <div className="p-4 flex items-center justify-center">
