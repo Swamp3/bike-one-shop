@@ -843,6 +843,15 @@
       "reason": "owner decision: the offer first, the stores after it",
       "costIfWrong": "reorder the four blocks and swap the section/alt classes back",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d90",
+      "topic": "Blog is called Beitraege, the URL stays /blog/",
+      "choice": "BLOG_LABEL = 'Beiträge' in src/lib/site.mjs, used by Header, Footer, the blog index and post breadcrumbs (visible and JSON-LD), the home section eyebrow, the RSS channel title and the rss alternate link title (BikeOne Beiträge). Text changes: header and footer Blog -> Beiträge; home eyebrow Blog -> Beiträge, h2 'Aktuell im Blog' -> 'Aktuelle Beiträge', link 'Alle Beiträge im Blog' -> 'Alle Beiträge' (also on the posts); blog index title 'Blog: Technik, Fitting, E-Bikes und Service – BikeOne' -> 'Beiträge: ...', description 'Der BikeOne-Blog: ...' -> 'Die BikeOne-Beiträge: ...', h1 'Willkommen im BikeOne-Blog' -> 'Willkommen bei den BikeOne-Beiträgen', intro 'auf der Blog-Übersicht' -> 'auf der Beitragsübersicht' and 'in unserem Blog teilen wir' -> 'in unseren Beiträgen teilen wir', 'Blog als RSS-Feed abonnieren' -> 'Beiträge als RSS-Feed abonnieren'; service h2 'Mehr dazu im Blog' -> 'Mehr dazu in den Beiträgen'; Über uns link 'Der BikeOne-Blog' -> 'Die BikeOne-Beiträge'; 404 button 'Zum Blog' -> 'Zu den Beiträgen' and its description. URL /blog/, collection id blog, file names, ids (blog-title) and the post texts and titles are unchanged. The seo check asserts: no text node, title, description, aria-label, alt or JSON-LD string and no RSS content says Blog (URLs excepted); header, footer and the blog breadcrumb all read BLOG_LABEL; the home posts eyebrow reads it; the RSS channel title ends with it. Proved red by hand (header label Blog, breadcrumb 'Beiträge ' with a trailing space, 'Der BikeOne-Blog' in Über uns)",
+      "default": "Blog",
+      "reason": "owner decision; the URL stays for SEO, the old URL and the frozen redirect list; schema.org type names are not copy (none is emitted)",
+      "costIfWrong": "change BLOG_LABEL and the few literal phrases (grep Beiträge in src/pages); the check follows the constant",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},

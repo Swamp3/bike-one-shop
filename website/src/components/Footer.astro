@@ -1,5 +1,5 @@
 ---
-import { SHOP_URL, TAGLINE, LEGAL_NAME } from '../lib/site.mjs';
+import { BLOG_LABEL, SHOP_URL, TAGLINE, LEGAL_NAME } from '../lib/site.mjs';
 import { getStores, shortHours } from '../lib/stores';
 
 const stores = await getStores();
@@ -35,7 +35,7 @@ const stores = await getStores();
         <li><a href={SHOP_URL}>Shop</a></li>
         <li><a href="/termin-buchen/">Termin buchen</a></li>
         <li><a href="/service/">Service</a></li>
-        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/">{BLOG_LABEL}</a></li>
         <li><a href="/ueber-uns/">Über uns</a></li>
         <li><a href="/stellenangebote/">Stellenangebote</a></li>
       </ul>

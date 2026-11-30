@@ -7,6 +7,7 @@ import condensed700 from '../assets/fonts/roboto-condensed-de-700.woff2?url';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { BLOG_LABEL, SITE_NAME } from '../lib/site.mjs';
 
 type Preload = { srcset: string; sizes: string; media?: string };
 interface Props {
@@ -36,7 +37,7 @@ const { preload, ...props } = Astro.props;
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="BikeOne Blog" href="/feed/" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} ${BLOG_LABEL}`} href="/feed/" />
     <!-- the one above-the-fold font file (headline); everything else swaps in -->
     <link rel="preload" href={condensed700} as="font" type="font/woff2" crossorigin />
     {[preload ?? []].flat().map((p) => <link rel="preload" as="image" type="image/avif" imagesrcset={p.srcset} imagesizes={p.sizes} media={p.media} fetchpriority="high" />)}

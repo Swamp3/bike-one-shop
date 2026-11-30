@@ -19,9 +19,9 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 | Old URL(s) | New | Notes |
 |---|---|---|
 | `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): the short tagline as h1 (d88), "Termin buchen", "Zum Shop"; then, alternating light and white: Service (five blocks), Marken (the seven brand names as text), Standorte (the two stores), Beiträge (the three newest posts) (d89). Product tiles are gone. |
-| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, blog and jobs. |
+| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, Beiträge (the blog) and jobs. |
 | `/termin-buchen/`, `/termin-buchen-oldenburg/`, `/termin-buchen-osnabrueck/` | same URLs | Overview of both stores; the two booking pages embed etermin.net behind a click, with a plain link for visitors without JavaScript. |
-| `/blog/` and the 5 posts | same URLs and slugs | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. |
+| `/blog/` and the 5 posts | same URLs and slugs; the index is labelled "Beiträge" everywhere (menu, footer, breadcrumbs, home section, 404, RSS title "BikeOne Beiträge"), the URL stays `/blog/` (d90) | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. `BLOG_LABEL` in `src/lib/site.mjs` is the one source of the label; the `seo` check asserts it. |
 | `/impressum/`, `/datenschutz/` | same URLs | Text of the old site unchanged (legal review open, `TODO.md`). |
 | `/stellenangebote/` | same URL | The old job list grouped by location; no application contact is invented. |
 | `/main-bike/` | 301 `/service/` | New page from the old service copy: fitting, leasing (JobRad calculator behind a click), workshop, Canyon. |
