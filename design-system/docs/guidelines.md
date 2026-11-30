@@ -333,6 +333,8 @@ Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Websit
 | Grundschrift | dieselbe Skala wie die Website: Fließtext `--text-base` (16 px), Nebentext nicht unter `--text-1`. Wird es auf Listen- und Checkout-Seiten zu groß, wird später nachjustiert (dann als Entscheidung hier) |
 | Überschriften | Space Grotesk 700 wie auf der Website, dieselben Rollen (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, Kartentitel `--text-8`) |
 | Breite | Listen- und Katalogseiten (Produktliste, Kategorie, Suche) nutzen die volle Breite mit dem Seitenrand des Shops; Inhaltsseiten (Standorte, Rechtliches, Konto) den Container `--container` |
+| Kopf und Fuß | die dunklen Balken laufen über die volle Breite, ihr Inhalt (Logo, Menü, Suche, Kategorie-Leiste, Fußspalten) steht im `--container` wie auf der Website (Entscheidung des Inhabers, 2026-11-30, zweite Runde) |
+| Markenzeile | über dem Produkttitel als Eyebrow wie auf der Website: Space Grotesk 700, Großbuchstaben, 0.14em, `--text-1`, `--accent-strong` |
 | Ecken | nur `--radius`, `--radius-lg`, `--radius-pill`; Buttons nie eckig |
 | Buttons | Rezept aus Abschnitt 6, Beschriftung ohne Schlusspunkt |
 | Link zur Website | Logo führt zur Shop-Startseite; ein sichtbarer Link "Service & Termine" im Kopf, im mobilen Menü und im Fuß führt zur Website (Plan: `.working-files/shop-hero-and-website-link/plan.md`) |
