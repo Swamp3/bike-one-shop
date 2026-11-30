@@ -41,11 +41,11 @@ const BikeOneSpecTable = ({ product }: { product: HttpTypes.StoreProduct }) => {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-[13.5px]">
+      <table className="w-full border-collapse text-bo-base">
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-bo-line last:border-b-0">
-              <th className="w-[42%] py-2.5 pr-3 text-left align-top tabular-nums text-[11.5px] font-semibold uppercase tracking-wide text-bo-ink-faint">
+              <th className="w-[42%] py-2.5 pr-3 text-left align-top tabular-nums text-bo-2 font-semibold uppercase tracking-wide text-bo-ink-faint">
                 {row.label}
               </th>
               <td className="py-2.5 text-bo-ink">{row.value}</td>

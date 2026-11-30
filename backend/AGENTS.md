@@ -140,6 +140,12 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp # or agent 
 - Use the `bo-*` Tailwind classes or `var(--...)`, `font-heading` / `font-sans`, and `tabular-nums` for prices; no hex or `rgb()` in `src/`, no Google fonts (`next/font/local` in `src/app/layout.tsx`). The `--bo-*` variables are aliases kept for older components.
 - `npm run design` (also the first step of `npm run lint`, and `make shop-design`) fails on a changed copy, a Google font, or more hard-coded colours than `apps/storefront/design-baseline.json`; when the count drops, lower the baseline.
 
+## Store and company facts
+
+- Addresses, phones, e-mails, opening and special hours, company and register data, and the website/shop origins come from `../business-data/` (repo root). `apps/storefront/src/lib/data/business.generated.ts` and `apps/backend/src/lib/business.generated.ts` are synced copies: never edit them; change `business-data/data/*.json`, then `make data-sync`. Read them through `lib/data/stores.ts` / `company.ts` (storefront) or import the module (backend); never write such a fact as a literal (`npm run design` and the backend unit tests fail).
+- Existing databases do not pick up a changed store address or phone by themselves: `make sync-locations` updates the stock locations (never creates or deletes).
+- The shop links the website through `WEBSITE_URL`, picked by its own `NEXT_PUBLIC_BASE_URL` (the production shop origin from `business-data/` links the production website, any other origin the dev one) (`lib/data/legal-links.ts`): header "Service & Termine", mobile menu, footer, legal links, hero booking button. `npm run design` rejects a written `bike-one.org`/`.dev` in `src/`; `npm run links -- <base>` checks the rendered links of a running shop.
+
 ## Common Mistakes
 
 - Running storefront commands without checking that `apps/storefront/` exists.

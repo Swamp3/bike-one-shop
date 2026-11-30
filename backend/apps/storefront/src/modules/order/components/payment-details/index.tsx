@@ -18,7 +18,7 @@ const PaymentDetails = async ({ order }: PaymentDetailsProps) => {
   const labelOverrides = await getPaymentMethodLabels()
 
   return (
-    <div className="text-[13.5px]">
+    <div className="text-bo-base">
       <p className="m-0 mb-1 font-semibold text-bo-ink">Zahlungsmethode</p>
       <p className="m-0 text-bo-ink-muted" data-testid="payment-method">
         {isManualTest

@@ -156,7 +156,7 @@ const Payment = ({
           )}
 
           {paidByGiftcard && (
-            <div className="text-[13.5px]">
+            <div className="text-bo-base">
               <p className="m-0 mb-1 font-semibold text-bo-ink">
                 Zahlungsmethode
               </p>
@@ -177,7 +177,7 @@ const Payment = ({
               (!selectedPaymentMethod && !paidByGiftcard)
             }
             data-testid="submit-payment-button"
-            className="mt-4 w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+            className="btn mt-4 w-full"
           >
             {isLoading
               ? "…"
@@ -189,7 +189,7 @@ const Payment = ({
 
         <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
-            <div className="text-[13.5px]">
+            <div className="text-bo-base">
               <p className="m-0 mb-1 font-semibold text-bo-ink">
                 Zahlungsmethode
               </p>
@@ -206,7 +206,7 @@ const Payment = ({
               </p>
             </div>
           ) : paidByGiftcard ? (
-            <div className="text-[13.5px]">
+            <div className="text-bo-base">
               <p className="m-0 mb-1 font-semibold text-bo-ink">
                 Zahlungsmethode
               </p>

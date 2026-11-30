@@ -12,12 +12,12 @@ export default function PriceNote({
 }) {
   return (
     <span
-      className={`block text-[12px] font-normal leading-[16px] text-bo-ink-muted ${className}`}
+      className={`block text-bo-2 font-normal leading-[16px] text-bo-ink-muted ${className}`}
       data-testid="price-note"
     >
       inkl. MwSt., zzgl.{" "}
       {href ? (
-        <a href={href} className="underline underline-offset-2 hover:text-bo-ink">
+        <a href={href} className="link">
           Versand
         </a>
       ) : (

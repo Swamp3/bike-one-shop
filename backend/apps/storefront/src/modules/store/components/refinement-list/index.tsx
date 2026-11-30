@@ -150,7 +150,7 @@ const RefinementList = ({
         aria-label="Filter"
         className="hidden md:sticky md:top-[100px] md:block md:max-h-[calc(100vh-110px)] md:w-[250px] md:shrink-0 md:overflow-y-auto md:pb-4 md:pr-1"
       >
-        <h2 className="m-0 mb-3 font-heading text-[17px] font-semibold">
+        <h2 className="m-0 mb-3 text-bo-8">
           Filter
         </h2>
         <FilterPanel {...panelProps} />
@@ -164,18 +164,18 @@ const RefinementList = ({
             onClick={() => setDrawerOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={drawerOpen}
-            className="flex items-center gap-2 rounded-[7px] border border-bo-line-strong bg-bo-surface px-3 py-2 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent md:hidden"
+            className="flex items-center gap-2 rounded border border-bo-line-strong bg-bo-surface px-3 py-2 text-bo-base font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent md:hidden"
           >
             <FilterIcon />
             Filter
             {chips.length > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-bo-accent-strong px-1 tabular-nums text-[10px] font-bold text-bo-accent-ink">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-bo-accent-strong px-1 tabular-nums text-bo-1 font-bold text-bo-accent-ink">
                 {chips.length}
               </span>
             )}
           </button>
           <span
-            className="whitespace-nowrap tabular-nums text-[12.5px] text-bo-ink-muted"
+            className="whitespace-nowrap tabular-nums text-bo-2 text-bo-ink-muted"
             aria-live="polite"
           >
             {count} Artikel
@@ -209,13 +209,14 @@ const RefinementList = ({
         }`}
       >
         <div className="flex items-center justify-between border-b border-bo-line px-4 py-3.5">
-          <h2 className="m-0 font-heading text-[17px] font-semibold">
+          <h2 className="m-0 text-bo-8">
             Filter
           </h2>
           <button
             type="button"
             aria-label="Filter schließen"
             onClick={() => setDrawerOpen(false)}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded hover:bg-bo-surface-2"
           >
             <svg
               viewBox="0 0 24 24"
@@ -236,14 +237,14 @@ const RefinementList = ({
           <button
             type="button"
             onClick={clearAll}
-            className="flex-1 rounded border-[1.5px] border-bo-line-strong bg-transparent py-2.5 text-[13px] font-semibold"
+            className="btn btn--ghost flex-1"
           >
             Zurücksetzen
           </button>
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
-            className="flex-1 rounded border-[1.5px] border-bo-ink bg-bo-ink py-2.5 text-[13px] font-semibold text-bo-bg"
+            className="btn flex-1"
           >
             {count} Artikel anzeigen
           </button>

@@ -197,10 +197,11 @@ MVP) landed.
      (data processing agreement), cookies (ready text:
      `.working-files/legal-compliance/cookie-inventory.md`), OSM map,
      retention, supervisory authority.
-  3. **Impressum.** Company data in `lib/data/company.ts` (and its copy in
-     `workflows/order-confirmation/build-email.ts`) now matches the current
-     Impressum (BikeOne GmbH, Rheinstrasse 16, 26135 Oldenburg (Oldb), HRB
-     220546, USt-IdNr. DE366536184, Marvin Wilczura). That Impressum is
+  3. **Impressum.** Company data now comes from `business-data/data/company.json`
+     (synced into the storefront and the backend e-mail; PLAN Task 19): BikeOne
+     GmbH, Rheinstraße 16, 26135 Oldenburg, HRB 220546, USt-IdNr. DE366536184,
+     Marvin Wilczura (same facts as the Impressum, spelling "Rheinstraße" and
+     without "(Oldb)"). That Impressum is
      outdated: it cites § 5 TMG (now DDG) and the EU OS platform
      (discontinued 2025). Update it, wherever it ends up (see 1).
   4. **Voluntary 30-day return:** the promise was removed from the product
@@ -260,9 +261,16 @@ MVP) landed.
       whether it is a release blocker. Nothing exists in the shop.
   13. **Impressum on bike-one.org:** "geschäftsführender Gesellschafter" should
       read "Geschäftsführer", add a phone number, cite DDG instead of § 5 TMG,
-      drop the discontinued EU OS platform. Confirm which phone number is the
-      company's: `COMPANY.phone` (storefront `lib/data/company.ts` and the copy
-      in `build-email.ts`) is the Oldenburg store number as a placeholder.
+      drop the discontinued EU OS platform. Phone: the owner says there is no
+      company number, each store has its own (2026-11-30); the Widerrufsbelehrung,
+      the withdrawal form, the order e-mail footer and the printed order show the
+      Oldenburg number (store at the seat). Lawyer to confirm (legal-security
+      review 2026-11-30): that this number is fine as the trader's phone (Art. 246a
+      § 1 Abs. 1 Nr. 2 EGBGB), that Oldenburg staff take and pass on withdrawals by
+      phone, whether the withdrawal form may keep a "Telefon" line (the 2022 model
+      has none), and whether the order e-mail needs "Sitz der Gesellschaft:
+      Oldenburg" (§ 35a GmbHG). The shop's Datenschutz link goes to the website's
+      privacy notice, which must then cover the shop's processing (see 2).
   14. **AGB § 2 model.** The contract is formed by the order confirmation
       e-mail (AGB, Widerruf page and e-mail say the same). Owner and lawyer
       confirm, or switch to a separate acceptance with a deadline (§ 308 Nr. 1

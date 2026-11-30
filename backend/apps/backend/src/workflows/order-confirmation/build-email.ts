@@ -5,27 +5,41 @@
  *
  * keep in sync with the other copy: the Widerrufsbelehrung and the
  * Muster-Widerrufsformular below mirror
- * apps/storefront/src/app/[countryCode]/(main)/widerrufsrecht/page.tsx, and
- * COMPANY mirrors apps/storefront/src/lib/data/company.ts.
+ * apps/storefront/src/app/[countryCode]/(main)/widerrufsrecht/page.tsx.
+ * COMPANY and SELLER come from business-data/ (lib/business.generated.ts),
+ * like the storefront's company.ts.
  */
 
+import { MedusaError } from "@medusajs/framework/utils"
+
+import { COMPANY as SOURCE, STORES } from "../../lib/business.generated"
+
+// There is no company phone (owner, 2026-11-30): the e-mail names the company
+// with the number of the store at its seat (Oldenburg), as the storefront does.
+const seat = STORES.find(
+  (s) => s.street === SOURCE.street && s.postalCode === SOURCE.postalCode
+)
+if (!seat) {
+  throw new MedusaError(
+    MedusaError.Types.INVALID_DATA,
+    "business-data: no store at the company's address, so no phone for the e-mail"
+  )
+}
+
 export const COMPANY = {
-  name: "BikeOne GmbH",
-  street: "Rheinstrasse 16",
-  city: "26135 Oldenburg (Oldb)",
-  email: "info@bike-one.de",
-  // OWNER TO CONFIRM: Oldenburg store number; mirrors lib/data/company.ts.
-  phone: "0441 984 894 83",
+  name: SOURCE.legalName,
+  street: SOURCE.street,
+  city: `${SOURCE.postalCode} ${SOURCE.city}`,
+  email: SOURCE.email,
+  phone: seat.phone,
 } as const
 
-// Seller details for the e-mail footer. Source: the Impressum on
-// bike-one.org (company data checked 2026-11-16). OWNER TO CONFIRM the
-// wording "Geschäftsführer" (the old Impressum says "geschäftsführender
-// Gesellschafter") and the register data.
+// Seller details for the e-mail footer. OWNER TO CONFIRM the wording
+// "Geschäftsführer" (the old Impressum says "geschäftsführender Gesellschafter").
 export const SELLER = {
-  register: "Amtsgericht Oldenburg HRB 220546",
-  vatId: "DE366536184",
-  managingDirector: "Marvin Wilczura",
+  register: `${SOURCE.registerCourt} ${SOURCE.registerNumber}`,
+  vatId: SOURCE.vatId,
+  managingDirector: SOURCE.managingDirector,
 } as const
 
 type ConfirmationAddress = {

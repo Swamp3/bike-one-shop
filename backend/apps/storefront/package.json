@@ -15,6 +15,7 @@
     "start": "next start -p 8000",
     "lint": "node scripts/design.mjs && next lint",
     "design": "node scripts/design.mjs && node scripts/check-design.mjs",
+    "links": "node scripts/check-website-links.mjs",
     "design:sync": "node ../../../design-system/scripts/sync.mjs --app storefront --fonts",
     "analyze": "ANALYZE=true next build"
   },

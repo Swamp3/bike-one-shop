@@ -31,6 +31,10 @@ export function problemsOf({ company, sites, stores, special }, today) {
   }
 
   if (!Array.isArray(stores) || stores.length === 0) return [...p, 'stores.json: "stores" is empty'];
+  // The legal texts and the order e-mail take the phone of the store at the company's seat; the apps throw at start without one.
+  if (!stores.some((s) => s.street === company.street && s.postalCode === company.postalCode)) {
+    p.push(`company.json company: no store in stores.json has the company's street and postal code ("${company.street}", ${company.postalCode}); write both exactly as the store at the company's seat`);
+  }
   const seen = { id: new Set(), order: new Set(), bookingPath: new Set() };
   for (const s of stores) {
     const where = `stores.json ${s.id ?? '(no id)'}`;

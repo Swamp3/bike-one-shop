@@ -72,7 +72,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           type="text"
           placeholder="z. B. BIKEONE10"
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-[7px] border border-bo-line bg-bo-surface px-3 py-2.5 tabular-nums text-[13.5px] uppercase text-bo-ink placeholder:normal-case placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none"
+          className="min-w-0 flex-1 rounded border border-bo-line bg-bo-surface px-3 py-2.5 tabular-nums text-bo-base uppercase text-bo-ink placeholder:normal-case placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none"
           data-testid="discount-input"
         />
         <ApplyButton />
@@ -80,14 +80,14 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
       {errorMessage && (
         <p
-          className="mt-2 text-[12.5px] font-semibold text-bo-accent-strong"
+          className="mt-2 text-bo-2 font-semibold text-bo-accent-strong"
           data-testid="discount-error-message"
         >
           {errorMessage}
         </p>
       )}
       {successMessage && (
-        <p className="mt-2 text-[12.5px] font-semibold text-bo-ok">
+        <p className="mt-2 text-bo-2 font-semibold text-bo-ok">
           {successMessage}
         </p>
       )}
@@ -97,7 +97,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           {promotions.map((promotion) => (
             <div
               key={promotion.id}
-              className="flex items-center justify-between gap-2 rounded-[7px] bg-bo-ok-bg px-3 py-2 text-[12.5px]"
+              className="flex items-center justify-between gap-2 rounded bg-bo-ok-bg px-3 py-2 text-bo-2"
               data-testid="discount-row"
             >
               <span className="text-bo-ok">
@@ -126,7 +126,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               {!promotion.is_automatic && (
                 <button
                   type="button"
-                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+                  className="link"
                   onClick={() => {
                     if (!promotion.code) return
                     removePromotionCode(promotion.code)
@@ -151,7 +151,7 @@ const ApplyButton = () => {
       type="submit"
       disabled={pending}
       data-testid="discount-apply-button"
-      className="shrink-0 rounded-[7px] border-[1.5px] border-bo-line-strong px-3.5 py-2 text-[13px] font-semibold hover:border-bo-ink disabled:cursor-not-allowed disabled:opacity-60"
+      className="btn btn--ghost shrink-0"
     >
       {pending ? "…" : "Anwenden"}
     </button>

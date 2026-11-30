@@ -3,6 +3,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { useEffect, useState } from "react"
 
+import { WEBSITE_URL } from "@lib/data/legal-links"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type Props = {
@@ -30,7 +31,7 @@ const MobileMenu = ({ categories }: Props) => {
         type="button"
         aria-label="Menü öffnen"
         onClick={() => setOpen(true)}
-        className="flex md:hidden h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-line bg-bo-surface text-bo-ink"
+        className="flex md:hidden h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover"
       >
         <svg
           viewBox="0 0 24 24"
@@ -50,9 +51,11 @@ const MobileMenu = ({ categories }: Props) => {
         />
       )}
 
+      {/* light panel inside the dark header (focus ring --focus); inert while closed, so its links are not tab stops off screen */}
       <div
-        className={`fixed inset-y-0 left-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        inert={!open}
+        className={`light fixed inset-y-0 right-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
+          open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between border-b border-bo-header-line bg-bo-header px-4 py-3.5">
@@ -67,7 +70,7 @@ const MobileMenu = ({ categories }: Props) => {
             type="button"
             aria-label="Menü schließen"
             onClick={() => setOpen(false)}
-            className="text-bo-header-text"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded text-bo-header-text hover:bg-bo-header-hover"
           >
             <svg
               viewBox="0 0 24 24"
@@ -81,11 +84,20 @@ const MobileMenu = ({ categories }: Props) => {
           </button>
         </div>
         <ul className="flex flex-col gap-0.5 p-2">
+          <li>
+            <a
+              href={`${WEBSITE_URL}/`}
+              data-website-link
+              className="block rounded-lg px-2.5 py-3 text-bo-base font-semibold hover:bg-bo-surface-2"
+            >
+              Service &amp; Termine
+            </a>
+          </li>
           {categories?.map((c) =>
             c.category_children?.length ? (
               <li key={c.id}>
                 <details className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-2.5 py-3 text-[14.5px] font-semibold hover:bg-bo-surface-2 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-2.5 py-3 text-bo-base font-semibold hover:bg-bo-surface-2 [&::-webkit-details-marker]:hidden">
                     {c.name}
                     <svg
                       viewBox="0 0 24 24"
@@ -103,7 +115,7 @@ const MobileMenu = ({ categories }: Props) => {
                       <LocalizedClientLink
                         href={`/categories/${c.handle}`}
                         onClick={() => setOpen(false)}
-                        className="block rounded-lg px-2.5 py-2.5 text-[14px] hover:bg-bo-surface-2"
+                        className="block rounded-lg px-2.5 py-2.5 text-bo-base hover:bg-bo-surface-2"
                       >
                         Alle {c.name}
                       </LocalizedClientLink>
@@ -113,7 +125,7 @@ const MobileMenu = ({ categories }: Props) => {
                         <LocalizedClientLink
                           href={`/categories/${child.handle}`}
                           onClick={() => setOpen(false)}
-                          className="block rounded-lg px-2.5 py-2.5 text-[14px] hover:bg-bo-surface-2"
+                          className="block rounded-lg px-2.5 py-2.5 text-bo-base hover:bg-bo-surface-2"
                         >
                           {child.name}
                         </LocalizedClientLink>
@@ -127,7 +139,7 @@ const MobileMenu = ({ categories }: Props) => {
                 <LocalizedClientLink
                   href={`/categories/${c.handle}`}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-2.5 py-3 text-[14.5px] font-semibold hover:bg-bo-surface-2"
+                  className="block rounded-lg px-2.5 py-3 text-bo-base font-semibold hover:bg-bo-surface-2"
                 >
                   {c.name}
                 </LocalizedClientLink>
@@ -138,7 +150,7 @@ const MobileMenu = ({ categories }: Props) => {
             <LocalizedClientLink
               href="/store"
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-2.5 py-3 text-[14.5px] font-semibold hover:bg-bo-surface-2"
+              className="block rounded-lg px-2.5 py-3 text-bo-base font-semibold hover:bg-bo-surface-2"
             >
               Alle Produkte
             </LocalizedClientLink>
@@ -147,7 +159,7 @@ const MobileMenu = ({ categories }: Props) => {
             <LocalizedClientLink
               href="/account"
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-2.5 py-3 text-[14.5px] font-semibold hover:bg-bo-surface-2"
+              className="block rounded-lg px-2.5 py-3 text-bo-base font-semibold hover:bg-bo-surface-2"
             >
               Mein Konto
             </LocalizedClientLink>

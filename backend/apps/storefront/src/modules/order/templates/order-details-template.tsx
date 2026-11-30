@@ -1,4 +1,5 @@
 import { COMPANY } from "@lib/data/company"
+import { STORES } from "@lib/data/stores"
 import { convertToLocale } from "@lib/util/money"
 import {
   getBuildBaseItem,
@@ -27,9 +28,9 @@ type OrderDetailsTemplateProps = {
 
 const CARD =
   "rounded-xl border border-bo-line bg-bo-surface p-5 print:break-inside-avoid print:rounded-none print:border-0 print:border-t print:border-black print:bg-transparent print:px-0 print:py-3"
-const CARD_TITLE =
-  "m-0 mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide"
-const LINK = "underline underline-offset-2 hover:text-bo-ink"
+// card title role (--text-8); size, family and weight otherwise come from the h2 base style
+const CARD_TITLE = "m-0 mb-3 text-bo-8"
+const LINK = "link"
 
 type Address = HttpTypes.StoreOrderAddress
 
@@ -104,8 +105,8 @@ const ItemRow = ({
           className="h-full w-full rounded-none border-none p-0"
         />
       </div>
-      <div className="min-w-0 flex-1 text-[13.5px]">
-        <p className="m-0 font-medium leading-tight">
+      <div className="min-w-0 flex-1 text-bo-base">
+        <p className="m-0 font-semibold leading-tight">
           {item.product_handle ? (
             <LocalizedClientLink
               href={`/products/${item.product_handle}`}
@@ -119,18 +120,18 @@ const ItemRow = ({
         </p>
         {item.variant_title && (
           <p
-            className="m-0 mt-0.5 text-[12px] text-bo-ink-muted"
+            className="m-0 mt-0.5 text-bo-2 text-bo-ink-muted"
             data-testid="product-variant"
           >
             Variante: {item.variant_title}
           </p>
         )}
-        <p className="m-0 mt-0.5 tabular-nums text-[12px] text-bo-ink-muted">
+        <p className="m-0 mt-0.5 tabular-nums text-bo-2 text-bo-ink-muted">
           <span data-testid="product-quantity">{item.quantity}</span> ×{" "}
           {convertToLocale({ amount: unit, currency_code: currencyCode })}
         </p>
       </div>
-      <div className="whitespace-nowrap text-right tabular-nums text-[13.5px] font-bold">
+      <div className="whitespace-nowrap text-right tabular-nums text-bo-base font-bold">
         {convertToLocale({
           amount: item.total ?? 0,
           currency_code: currencyCode,
@@ -208,7 +209,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           height={269}
           className="h-7 w-auto"
         />
-        <address className="m-0 text-right text-[11px] not-italic leading-snug">
+        <address className="m-0 text-right text-bo-1 not-italic leading-snug">
           <b>{COMPANY.name}</b>
           <br />
           {COMPANY.street}
@@ -223,7 +224,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
         <div className="mb-3 flex items-center justify-between gap-2 print:hidden">
           <LocalizedClientLink
             href="/account/orders"
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-bo-ink-muted hover:text-bo-accent-strong"
+            className="inline-flex items-center gap-1 text-bo-base font-semibold text-bo-ink-muted hover:text-bo-accent-strong"
             data-testid="back-to-overview-button"
           >
             <ChevronLeft /> Zurück zur Übersicht
@@ -231,18 +232,18 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           <PrintButton />
         </div>
 
-        <p className="m-0 mb-1 hidden text-[12px] font-bold uppercase tracking-wide print:block">
+        <p className="m-0 mb-1 hidden text-bo-2 font-bold uppercase tracking-wide print:block">
           Bestellübersicht · Dies ist keine Rechnung.
         </p>
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
-            <h1 className="m-0 font-heading text-[22px] font-semibold leading-tight md:text-[26px]">
+            <h1 className="m-0">
               Bestellung{" "}
               <span className="tabular-nums" data-testid="order-id">
                 #{order.display_id}
               </span>
             </h1>
-            <p className="m-0 mt-1 text-[13px] text-bo-ink-muted">
+            <p className="m-0 mt-1 text-bo-base text-bo-ink-muted">
               Bestellt am{" "}
               <span data-testid="order-date">
                 {new Date(order.created_at).toLocaleDateString("de-DE", {
@@ -256,7 +257,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
             <StatusPill status={payment} data-testid="order-payment-status" />
           </div>
         </div>
-        <p className="m-0 mt-2 text-[13px] text-bo-ink-muted">
+        <p className="m-0 mt-2 text-bo-base text-bo-ink-muted">
           Bestätigung gesendet an{" "}
           <span className="font-semibold text-bo-ink" data-testid="order-email">
             {order.email}
@@ -291,7 +292,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 print:block">
         <div className={CARD}>
           <h2 className={CARD_TITLE}>Lieferung</h2>
-          <div className="text-[13.5px]">
+          <div className="text-bo-base">
             <p className="m-0 mb-1 font-semibold text-bo-ink">Lieferadresse</p>
             <div data-testid="shipping-address-summary">
               <AddressLines address={order.shipping_address} />
@@ -329,7 +330,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           <h2 className={CARD_TITLE}>Zahlung</h2>
           <PaymentDetails order={order} />
           {showBilling && (
-            <div className="mt-3 text-[13.5px]">
+            <div className="mt-3 text-bo-base">
               <p className="m-0 mb-1 font-semibold text-bo-ink">
                 Rechnungsadresse
               </p>
@@ -341,7 +342,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
 
       <div className={`${CARD} print:hidden`}>
         <h2 className={CARD_TITLE}>Hilfe zur Bestellung</h2>
-        <p className="m-0 text-[13.5px] leading-relaxed text-bo-ink-muted">
+        <p className="m-0 text-bo-base leading-relaxed text-bo-ink-muted">
           Informationen zum Widerruf findest du unter{" "}
           <LocalizedClientLink href="/widerrufsrecht" className={LINK}>
             Widerrufsrecht
@@ -355,10 +356,16 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           >
             {COMPANY.email}
           </a>{" "}
-          oder ruf an unter{" "}
-          <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className={LINK}>
-            {COMPANY.phone}
-          </a>
+          oder ruf in einer Filiale an:{" "}
+          {STORES.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && ", "}
+              {s.name}{" "}
+              <a href={`tel:${s.phoneTel}`} className={LINK}>
+                {s.phone}
+              </a>
+            </span>
+          ))}
           . Bitte nenne dabei deine Bestellnummer.
         </p>
       </div>

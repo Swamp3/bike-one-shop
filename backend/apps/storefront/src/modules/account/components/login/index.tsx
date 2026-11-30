@@ -15,15 +15,15 @@ const Login = ({ setCurrentView }: Props) => {
 
   return (
     <div className="w-full max-w-sm" data-testid="login-page">
-      <h1 className="m-0 mb-1.5 font-heading text-[22px] font-semibold">
+      <h1 className="m-0 mb-1.5">
         Willkommen zurück
       </h1>
-      <p className="mb-6 text-[13.5px] text-bo-ink-muted">
+      <p className="mb-6 text-bo-base text-bo-ink-muted">
         Melde dich an, um deine Bestellungen und Adressen zu sehen.
       </p>
       {message?.state === "verification_required" && (
         <div
-          className="mb-5 rounded-[9px] border border-bo-line bg-bo-surface-2 p-3.5 text-[13px] text-bo-ink-muted"
+          className="mb-5 rounded border border-bo-line bg-bo-surface-2 p-3.5 text-bo-base text-bo-ink-muted"
           data-testid="login-verification-message"
         >
           Wir haben einen Bestätigungslink an{" "}
@@ -58,11 +58,11 @@ const Login = ({ setCurrentView }: Props) => {
           Anmelden
         </AccountSubmitButton>
       </form>
-      <p className="mt-6 text-center text-[13px] text-bo-ink-muted">
+      <p className="mt-6 text-center text-bo-base text-bo-ink-muted">
         Noch kein Konto?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+          className="link font-semibold touch:inline-flex touch:min-h-11 touch:items-center"
           data-testid="register-button"
         >
           Jetzt registrieren

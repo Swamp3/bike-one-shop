@@ -117,6 +117,9 @@ locks are per process (`lib/tridata/run-guard.ts`). In a test, six leftover
 processes each re-sent the same order at once.
 
 - Build the storefront with the backend running and public `NEXT_PUBLIC_*` values.
+  `NEXT_PUBLIC_BASE_URL` must be the production shop origin from `business-data/`
+  (`https://shop.bike-one.org`): it also makes the shop link the production website
+  (Impressum, Datenschutz, Termin buchen); any other origin links the dev website.
 - Set real `JWT_SECRET`, `COOKIE_SECRET`, `POSTGRES_PASSWORD`, plus `STORE_CORS`,
   `ADMIN_CORS`, `AUTH_CORS`, `MEDUSA_BACKEND_URL`, `STOREFRONT_URL`. Changing
   `POSTGRES_PASSWORD` does not affect an existing Postgres volume.

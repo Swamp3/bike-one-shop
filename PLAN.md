@@ -1702,6 +1702,43 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   `font-mono` became `tabular-nums`. Icons and share image from the website, theme-color
   `#121212`. `npm run lint` starts with `scripts/design.mjs` (synced copies, no Google
   fonts, colour ratchet `design-baseline.json`); `make shop-design`.
-- Open: 2.4 (type scale and radius ratchet), the hero text on the photo (no scrim, fails
-  in both versions), the owner's look at `backend/apps/storefront/review/design-stage2/`
-  (git-ignored), and `next lint`'s 11 older errors (untouched files).
+- Hero (2026-11-30, plan `.working-files/shop-hero-and-website-link/plan.md`): the website's
+  poster (wide and portrait crop, `public/images/hero-poster*.jpg`, art-directed `getImageProps`),
+  its scrim tokens and button recipe; white text measured against the lightest pixel behind it:
+  1440 h1 13.96:1, eyebrow 14.12, lead 8.58, ghost button 18.39; 390 h1 6.78, eyebrow 6.52, lead
+  5.47, ghost 15.94 (need 4.5, h1 3). Screenshots `backend/apps/storefront/review/hero/`.
+- Link to the website (same plan): the logo stays the shop home; "Service & Termine" in the
+  desktop header (left of search) and at the top of the mobile menu, the website host in the
+  footer's bottom row, all `WEBSITE_URL` (picked by the shop's `NEXT_PUBLIC_BASE_URL`, see below). `npm run links` checks them on
+  a running shop (dev and prod origin verified 2026-11-30).
+- Aligned with the website (2026-11-30, owner decisions in `design-system/docs/guidelines.md` 12a; notes
+  `.working-files/design-system/notes-stage2-align.md`; this closes 2.4): Tailwind `text-*`/`rounded-*` map onto
+  the `--text-*`/`--radius*` tokens, body `--text-base`, nothing below `--text-1`; headings Space Grotesk 700 by
+  role (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, card titles `--text-8`), no weight 500; dark footer and
+  category bar; `.btn`/`.btn--ghost`/`.link` recipes; content pages in `--container`, listing pages full width;
+  global focus ring; 44px touch targets. `scripts/design.mjs` ratchets font sizes, radii and `ch` widths too
+  (334 / 46 / 7 before, all 0). axe contrast 0 on 18 views. Screenshots `backend/apps/storefront/review/align/`.
+- Open: the owner's look at `review/align/` and `review/design-stage2/` (git-ignored), proposed tokens
+  (`--radius-sm`, `--shadow-overlay`, z steps for drawers) in the align notes, and `next lint`'s 11 older errors
+  (untouched files).
+
+### Task 19 — One source for store and company facts (`business-data/`)
+
+Plan: `.working-files/single-source-data/plan.md`.
+
+- Done 2026-11-30 (steps 1-4; not pushed): `business-data/` holds company, stores, regular and
+  special hours; `make data-sync` copies the generated module into the website, the shop
+  (`src/lib/data/business.generated.ts`) and the backend (`src/lib/business.generated.ts`).
+  Shop: `stores.ts`, `company.ts`, footer, picker, `/standorte`, `/kontakt` read it, special
+  hours from today (Europe/Berlin) up to 60 days ahead; the (main) pages render per request
+  (the layout reads cookies), so special hours follow the date without a deploy. Website links
+  (Impressum, Datenschutz, Termin buchen) follow the shop's `NEXT_PUBLIC_BASE_URL`: the production shop
+  origin links the production website, any other the dev one (was `NEXT_PUBLIC_SITE_ENV` until the
+  legal-security review: a production build without it linked the noindex dev site from Impressum).
+  `npm run design` fails on a stale copy or a store fact written as a literal in `src/`.
+- Backend: the order and activation e-mails take company and seller data from the module, the
+  seed its stock locations (`src/lib/store-locations.ts`); `make sync-locations` updates the
+  stock locations of an existing database (address, phone, `metadata.email`, matched by name;
+  never creates or deletes). Not yet run against the dev database.
+- Company phone: none exists (owner); legal texts and the printed order use the Oldenburg
+  (seat) store number, the order help text both store numbers. Reviewer to confirm.

@@ -17,6 +17,8 @@ const backendUrl = new URL(
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
+  // A second server for a review (NEXT_DIST_DIR=.next-review, another port) must not share the running dev server's folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
   async redirects() {
     return [

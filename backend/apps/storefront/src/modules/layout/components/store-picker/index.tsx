@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react"
 
-import { PREFERRED_STORE_STORAGE_KEY, STORES } from "@lib/data/stores"
+import {
+  hoursLine,
+  PREFERRED_STORE_STORAGE_KEY,
+  specialLines,
+  STORES,
+} from "@lib/data/stores"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const STORAGE_KEY = PREFERRED_STORE_STORAGE_KEY
@@ -60,7 +65,7 @@ const StorePicker = ({
     <>
       <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
       <div
-        className={`absolute top-full z-40 mt-1.5 rounded-[10px] border border-bo-header-line bg-bo-header-surface p-2 shadow-2xl ${
+        className={`absolute top-full z-40 mt-1.5 rounded border border-bo-header-line bg-bo-header-surface p-2 shadow-2xl ${
           // Mobile: no `relative` wrapper, so this spans the header row (like the mobile search panel).
           variant === "mobile"
             ? "left-4 right-4"
@@ -73,16 +78,27 @@ const StorePicker = ({
             type="button"
             onClick={() => choose(s.name)}
             aria-pressed={s.name === current.name}
-            className="flex w-full items-center justify-between gap-2.5 rounded-[7px] px-2.5 py-2.5 text-left text-[13px] text-bo-header-text hover:bg-bo-header-surface-2"
+            className="flex w-full items-center justify-between gap-2.5 rounded px-2.5 py-2.5 text-left text-bo-base text-bo-header-text hover:bg-bo-header-surface-2"
           >
             <span>
               <span className="block font-semibold">{s.name}</span>
-              <span className="block text-[11.5px] text-bo-header-muted">
+              <span className="block text-bo-2 text-bo-header-muted">
                 {s.address}
               </span>
+              <span className="block text-bo-2 tabular-nums text-bo-header-muted">
+                {hoursLine(s)}
+              </span>
+              {specialLines(s).map((line) => (
+                <span
+                  key={line}
+                  className="block text-bo-2 tabular-nums text-bo-header-text"
+                >
+                  Abweichend: {line}
+                </span>
+              ))}
             </span>
             {s.name === current.name && (
-              <span className="shrink-0 text-[14px] text-bo-header-accent" aria-hidden="true">
+              <span className="shrink-0 text-bo-base text-bo-header-accent" aria-hidden="true">
                 ✓
               </span>
             )}
@@ -91,7 +107,7 @@ const StorePicker = ({
         <LocalizedClientLink
           href="/standorte"
           onClick={() => setOpen(false)}
-          className="mt-1 block rounded-[7px] border-t border-bo-header-line px-2.5 pt-2.5 text-[12px] font-semibold text-bo-header-accent"
+          className="mt-1 block rounded border-t border-bo-header-line px-2.5 pt-2.5 text-bo-2 font-semibold text-bo-header-accent"
         >
           Alle Filialen &amp; Öffnungszeiten →
         </LocalizedClientLink>
@@ -110,7 +126,7 @@ const StorePicker = ({
             if (!open) window.dispatchEvent(new Event(STORE_PANEL_OPEN_EVENT))
             setOpen((v) => !v)
           }}
-          className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover"
         >
           <PinIcon className="h-[18px] w-[18px]" />
         </button>
@@ -126,7 +142,7 @@ const StorePicker = ({
           type="button"
           aria-label={`Filiale wählen: ${current.name}, ${current.address}`}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[38px] items-center gap-1.5 rounded-lg border border-bo-header-line bg-bo-header-surface px-2.5 text-[12.5px] font-semibold text-bo-header-text"
+          className="flex h-11 items-center gap-1.5 rounded border border-bo-header-line-strong px-3 text-bo-2 font-semibold text-bo-header-text hover:bg-bo-header-hover"
         >
           <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-accent" />
           <span className="max-w-[120px] truncate">{current.name}</span>
@@ -147,7 +163,7 @@ const StorePicker = ({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto text-bo-header-accent underline decoration-dashed underline-offset-[3px]"
+        className="ml-auto text-bo-header-accent underline underline-offset-[0.15em]"
       >
         ändern
       </button>

@@ -6,7 +6,7 @@ export const PrintButton = () => (
   <button
     type="button"
     onClick={() => window.print()}
-    className="inline-flex items-center gap-1.5 rounded border-[1.5px] border-bo-line-strong px-3 py-1.5 text-[13px] font-semibold hover:border-bo-ink print:hidden"
+    className="btn btn--ghost gap-1.5 print:hidden"
     data-testid="print-order-button"
   >
     <svg
@@ -40,7 +40,7 @@ export const PrintFooter = ({ displayId }: { displayId: number | string }) => {
   }, [])
 
   return (
-    <p className="m-0 hidden border-t border-black pt-2 text-[11px] print:block">
+    <p className="m-0 hidden border-t border-black pt-2 text-bo-1 print:block">
       Bestellung #{displayId} · Ausgedruckt am {date} · Dies ist keine Rechnung.
     </p>
   )

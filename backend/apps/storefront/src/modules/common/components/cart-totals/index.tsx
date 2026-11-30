@@ -35,7 +35,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, itemCount }) => {
 
   return (
     <div>
-      <div className="flex flex-col text-[13.5px] text-bo-ink-muted">
+      <div className="flex flex-col text-bo-base text-bo-ink-muted">
         <div className="flex items-baseline justify-between py-1.5">
           <span>
             Zwischensumme
@@ -97,7 +97,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, itemCount }) => {
           </div>
         )}
       </div>
-      <div className="mt-2 flex items-baseline justify-between border-t border-bo-line pt-3 font-heading text-[19px] font-semibold">
+      <div className="mt-2 flex items-baseline justify-between border-t border-bo-line pt-3 font-heading text-bo-8 font-bold">
         <span>Gesamt inkl. MwSt.</span>
         <span
           className="tabular-nums tabular-nums"

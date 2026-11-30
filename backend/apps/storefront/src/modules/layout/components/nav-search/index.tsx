@@ -48,7 +48,7 @@ const NavSearch = ({ variant }: { variant: "icon" | "bar" }) => {
           type="button"
           aria-label="Suche öffnen"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text md:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover md:hidden"
         >
           <SearchIcon className="h-[18px] w-[18px]" />
         </button>
@@ -64,7 +64,7 @@ const NavSearch = ({ variant }: { variant: "icon" | "bar" }) => {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="Rennrad, Gravelbike, Bremsbeläge …"
-              className="w-full bg-transparent text-[14px] text-bo-header-text outline-none placeholder:text-bo-header-muted"
+              className="w-full bg-transparent text-bo-base text-bo-header-text outline-none placeholder:text-bo-header-muted"
             />
           </form>
         )}
@@ -75,7 +75,7 @@ const NavSearch = ({ variant }: { variant: "icon" | "bar" }) => {
   return (
     <form
       onSubmit={submit}
-      className="flex items-center gap-2 rounded-[9px] border border-bo-header-line bg-bo-header-surface-2 px-3 py-2.5 focus-within:border-bo-accent"
+      className="flex items-center gap-2 rounded border border-bo-header-line bg-bo-header-surface-2 px-3 py-2.5 focus-within:border-bo-accent"
     >
       <SearchIcon className="h-4 w-4 shrink-0 text-bo-header-muted" />
       <input
@@ -83,7 +83,7 @@ const NavSearch = ({ variant }: { variant: "icon" | "bar" }) => {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Rennrad, Gravelbike, Bremsbeläge …"
-        className="w-full bg-transparent text-[14px] text-bo-header-text outline-none placeholder:text-bo-header-muted"
+        className="w-full bg-transparent text-bo-base text-bo-header-text outline-none placeholder:text-bo-header-muted"
       />
     </form>
   )

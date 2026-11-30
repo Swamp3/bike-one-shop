@@ -1,4 +1,7 @@
+import { COMPANY, STORES } from "../../../lib/business.generated"
 import { buildOrderConfirmationEmail, ConfirmationOrder } from "../build-email"
+
+const seatPhone = STORES.find((s) => s.street === COMPANY.street)!.phone
 
 const order: ConfirmationOrder = {
   id: "order_1",
@@ -57,7 +60,15 @@ describe("buildOrderConfirmationEmail", () => {
     expect(mail.text).toContain("Rechnungsadresse")
     expect(mail.text).toContain("26122 Oldenburg")
     expect(mail.html).toContain("Rechnungsweg 2")
-    for (const part of ["Rheinstrasse 16", "0441 984 894 83", "HRB 220546", "DE366536184", "Marvin Wilczura"]) {
+    for (const part of [
+      COMPANY.legalName,
+      `${COMPANY.street}, ${COMPANY.postalCode} ${COMPANY.city}`,
+      seatPhone,
+      COMPANY.email,
+      `${COMPANY.registerCourt} ${COMPANY.registerNumber}`,
+      COMPANY.vatId,
+      COMPANY.managingDirector,
+    ]) {
       expect(mail.text).toContain(part)
       expect(mail.html).toContain(part)
     }
@@ -65,7 +76,7 @@ describe("buildOrderConfirmationEmail", () => {
 
   it("keeps remarks out of the Belehrung and adds the phone number to it", () => {
     const belehrung = mail.text.split("\nMuster-Widerrufsformular\n")[0]
-    expect(belehrung).toContain("Telefon: 0441 984 894 83")
+    expect(belehrung).toContain(`Telefon: ${seatPhone}`)
     expect(belehrung).not.toContain("Wann es kein Widerrufsrecht gibt")
     expect(mail.text).not.toContain("nach deinen Vorgaben angefertigt")
     expect(mail.text.split("\nMuster-Widerrufsformular\n")[1]).toContain("Hinweise")

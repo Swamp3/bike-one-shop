@@ -12,7 +12,7 @@ const SkeletonProductGrid = ({
       <div className="hidden w-[250px] shrink-0 animate-pulse flex-col gap-3 md:flex">
         <div className="h-6 w-1/3 rounded bg-bo-surface-2" />
         {repeat(5).map((i) => (
-          <div key={i} className="h-12 rounded-[10px] bg-bo-surface-2" />
+          <div key={i} className="h-12 rounded bg-bo-surface-2" />
         ))}
       </div>
       <div className="min-w-0 flex-1">

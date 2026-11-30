@@ -20,7 +20,7 @@ const EmptyCartMessage = () => {
       <p className="m-0 mb-4">Dein Warenkorb ist leer.</p>
       <LocalizedClientLink
         href="/store"
-        className="rounded border-[1.5px] border-bo-line-strong px-5 py-3 text-[14.5px] font-semibold hover:border-bo-ink"
+        className="btn btn--ghost"
       >
         Weiter einkaufen
       </LocalizedClientLink>

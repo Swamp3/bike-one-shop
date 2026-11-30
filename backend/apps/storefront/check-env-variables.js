@@ -8,7 +8,7 @@ const requiredEnvs = [
   {
     key: "NEXT_PUBLIC_BASE_URL",
     description:
-      "Public URL of this storefront. Canonical URLs and the sitemap use it.",
+      "Public URL of this storefront. Canonical URLs and the sitemap use it, and it picks the website the shop links: the production shop origin links the production website, any other the dev one (src/lib/data/legal-links.ts).",
   },
   {
     key: "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
@@ -18,7 +18,32 @@ const requiredEnvs = [
   },
 ];
 
+// The shop origins from the synced business-data module (inside this app; the JSON object literal is valid JSON).
+function shopOrigins() {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "src/lib/data/business.generated.ts"), "utf8")
+  const sites = JSON.parse(src.match(/export const SITES: Sites = (\{[\s\S]*?\n\})/)[1])
+  return [sites.shop.prod, sites.shop.dev].map((u) => new URL(u).origin)
+}
+
+// A build (NODE_ENV=production) whose base URL is not a known shop origin would silently link the dev website
+// (src/lib/data/legal-links.ts): Impressum and Datenschutz must point at the right site, so it fails instead.
+function checkBaseUrl() {
+  const value = process.env.NEXT_PUBLIC_BASE_URL
+  if (process.env.NODE_ENV !== "production" || !value) return
+  let url
+  try { url = new URL(value) } catch { url = null }
+  const loopback = url && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+  if (url && (loopback || shopOrigins().includes(url.origin))) return
+  console.error(
+    c.red.bold(
+      `\nNEXT_PUBLIC_BASE_URL is "${value}": a build needs a shop origin from business-data (${shopOrigins().join(", ")}) or localhost.\n`
+    )
+  )
+  process.exit(1)
+}
+
 function checkEnvVariables() {
+  checkBaseUrl()
   const missingEnvs = requiredEnvs.filter(function (env) {
     c;
     return !process.env[env.key];

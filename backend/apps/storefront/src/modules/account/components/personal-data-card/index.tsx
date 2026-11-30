@@ -51,7 +51,7 @@ const PersonalDataCard = ({ customer }: { customer: HttpTypes.StoreCustomer }) =
 
   return (
     <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-      <h3 className="m-0 mb-3 font-heading text-[15px] font-semibold">
+      <h3 className="m-0 mb-3 text-bo-8">
         Persönliche Daten
       </h3>
       <form
@@ -82,7 +82,7 @@ const PersonalDataCard = ({ customer }: { customer: HttpTypes.StoreCustomer }) =
           readOnly
           className="cursor-not-allowed text-bo-ink-faint"
         />
-        <p className="m-0 -mt-1.5 text-[11.5px] text-bo-ink-faint">
+        <p className="m-0 -mt-1.5 text-bo-2 text-bo-ink-faint">
           E-Mail-Änderungen sind derzeit nicht möglich.
         </p>
         <TextField
@@ -92,13 +92,13 @@ const PersonalDataCard = ({ customer }: { customer: HttpTypes.StoreCustomer }) =
           defaultValue={customer.phone ?? ""}
         />
         {state.error && (
-          <p className="m-0 text-[12.5px] text-bo-accent-strong">{state.error}</p>
+          <p className="m-0 text-bo-2 text-bo-accent-strong">{state.error}</p>
         )}
         <AccountSubmitButton small className="mt-1 self-start">
           Speichern
         </AccountSubmitButton>
         {saved && (
-          <p className="m-0 text-[12.5px] font-semibold text-bo-ok">
+          <p className="m-0 text-bo-2 font-semibold text-bo-ok">
             ✓ Änderungen gespeichert.
           </p>
         )}

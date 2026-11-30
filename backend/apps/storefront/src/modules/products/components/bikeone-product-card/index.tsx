@@ -81,7 +81,7 @@ export default function BikeOneProductCard({
               {colors.length > MAX_DOTS && (
                 <li
                   aria-hidden
-                  className="tabular-nums text-[10.5px] text-bo-ink-muted"
+                  className="tabular-nums text-bo-1 text-bo-ink-muted"
                 >
                   +{colors.length - MAX_DOTS}
                 </li>
@@ -89,22 +89,22 @@ export default function BikeOneProductCard({
             </ul>
           )}
         </div>
-        <div className="h-[15px] truncate tabular-nums text-[10px] uppercase leading-[15px] tracking-wide text-bo-ink-faint">
+        <div className="eyebrow h-[15px] truncate leading-[15px]">
           {product.collection?.title}
         </div>
-        <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-[15px] font-medium leading-tight">
+        <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-bo-base font-bold leading-tight md:text-bo-8">
           {product.title}
         </p>
-        <div className="h-[18px] truncate text-[12.5px] leading-[18px] text-bo-ink-muted">
+        <div className="h-[18px] truncate text-bo-2 leading-[18px] text-bo-ink-muted">
           {groupsets.length > 1
             ? `${groupsets.length} Ausstattungen`
             : groupsets[0]}
         </div>
-        <div className="mt-auto min-h-[28px] pt-1.5 text-[15px] font-extrabold leading-[22px] tabular-nums">
+        <div className="mt-auto min-h-[28px] pt-1.5 text-bo-base font-bold leading-[22px] tabular-nums">
           {cheapestPrice && (
             <>
               {hasPriceRange && (
-                <span className="mr-1 text-[12.5px] font-semibold text-bo-ink-muted">
+                <span className="mr-1 text-bo-2 font-semibold text-bo-ink-muted">
                   ab
                 </span>
               )}

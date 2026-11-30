@@ -14,10 +14,10 @@
 const PaymentMethodsPanel = () => {
   return (
     <div className="rounded-xl border border-dashed border-bo-line-strong bg-bo-surface-2 p-6 text-center">
-      <span className="mb-2 inline-block rounded bg-bo-wait-bg px-2 py-1 tabular-nums text-[10px] font-bold uppercase tracking-wide text-bo-wait">
+      <span className="mb-2 inline-block rounded bg-bo-wait-bg px-2 py-1 tabular-nums text-bo-1 font-bold uppercase tracking-wide text-bo-wait">
         Bald verfügbar
       </span>
-      <p className="m-0 text-[13.5px] leading-relaxed text-bo-ink-muted">
+      <p className="m-0 text-bo-base leading-relaxed text-bo-ink-muted">
         Gespeicherte Zahlungsmethoden sind noch nicht verfügbar — dafür fehlt
         aktuell sowohl ein aktiver produktiver Zahlungsanbieter als auch die
         sichere Speicherung von Kartendaten. Bezahlt wird bislang je Bestellung

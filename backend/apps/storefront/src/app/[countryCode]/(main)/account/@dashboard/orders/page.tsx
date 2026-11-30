@@ -20,7 +20,7 @@ export default async function Orders() {
 
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
-      <h2 className="m-0 mb-3.5 font-heading text-[19px] font-semibold">
+      <h2 className="m-0 mb-3.5">
         Bestellungen
       </h2>
       <OrderList orders={orders} />

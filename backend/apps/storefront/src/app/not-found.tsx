@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="flex flex-col gap-4 items-center justify-center min-h-[calc(100vh-64px)]">
-      <h1 className="text-2xl-semi text-bo-ink">Page not found</h1>
+      <h1 className="text-bo-ink">Page not found</h1>
       <p className="text-small-regular text-bo-ink">
         The page you tried to access does not exist.
       </p>

@@ -28,29 +28,29 @@ const NewsletterForm = () => {
           required
           placeholder="deine.email@beispiel.de"
           aria-label="E-Mail-Adresse"
-          className="min-w-[160px] flex-1 rounded-lg border border-bo-line bg-bo-surface px-3 py-2.5 text-[13.5px] text-bo-ink focus:border-bo-accent focus:outline-none"
+          className="min-w-[160px] flex-1 rounded-lg border border-bo-line bg-bo-surface px-3 py-2.5 text-bo-base text-bo-ink focus:border-bo-accent focus:outline-none"
         />
         <button
           type="submit"
-          className="rounded-lg border-[1.5px] border-bo-ink bg-bo-ink px-[22px] py-[13px] text-[14.5px] font-semibold text-bo-bg hover:bg-bo-accent-strong hover:border-bo-accent-strong"
+          className="btn"
         >
           Abonnieren
         </button>
       </form>
-      <p className="mt-2 max-w-[420px] text-[11.5px] leading-snug text-bo-ink-faint">
+      <p className="mt-2 max-w-[420px] text-bo-2 leading-snug text-bo-ink-faint">
         Hinweise zur Datenverarbeitung findest du in der{" "}
         <a
           href={DATENSCHUTZ_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-dashed underline-offset-[2px]"
+          className="link"
         >
           Datenschutzerklärung
         </a>
         .
       </p>
       {submitted && (
-        <div className="mt-2 text-[12.5px] font-semibold text-bo-ink-muted">
+        <div className="mt-2 text-bo-2 font-semibold text-bo-ink-muted">
           Demnächst verfügbar. Es wurde nichts gespeichert oder gesendet.
         </div>
       )}

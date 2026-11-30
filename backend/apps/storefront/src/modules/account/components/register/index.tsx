@@ -19,16 +19,16 @@ const Register = ({ setCurrentView }: Props) => {
 
   return (
     <div className="w-full max-w-sm" data-testid="register-page">
-      <h1 className="m-0 mb-1.5 font-heading text-[22px] font-semibold">
+      <h1 className="m-0 mb-1.5">
         Konto erstellen
       </h1>
-      <p className="mb-6 text-[13.5px] text-bo-ink-muted">
+      <p className="mb-6 text-bo-base text-bo-ink-muted">
         Erstelle ein BikeOne-Konto für schnellere Bestellungen, eine
         Bestellübersicht und ein gespeichertes Adressbuch.
       </p>
       {message?.state === "verification_required" && (
         <div
-          className="mb-5 rounded-[9px] border border-bo-line bg-bo-surface-2 p-3.5 text-[13px] text-bo-ink-muted"
+          className="mb-5 rounded border border-bo-line bg-bo-surface-2 p-3.5 text-bo-base text-bo-ink-muted"
           data-testid="register-verification-message"
         >
           Wir haben einen Bestätigungslink an{" "}
@@ -83,13 +83,13 @@ const Register = ({ setCurrentView }: Props) => {
           error={message?.state === "error" ? message.error : null}
           data-testid="register-error"
         />
-        <p className="text-[11.5px] leading-snug text-bo-ink-faint">
+        <p className="text-bo-2 leading-snug text-bo-ink-faint">
           Es gelten unsere{" "}
           <LocalizedClientLink
             href="/agb"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-dashed underline-offset-[2px]"
+            className="link"
           >
             AGB
           </LocalizedClientLink>
@@ -98,7 +98,7 @@ const Register = ({ setCurrentView }: Props) => {
             href={DATENSCHUTZ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-dashed underline-offset-[2px]"
+            className="link"
           >
             Datenschutzerklärung
           </a>
@@ -108,11 +108,11 @@ const Register = ({ setCurrentView }: Props) => {
           Registrieren
         </AccountSubmitButton>
       </form>
-      <p className="mt-6 text-center text-[13px] text-bo-ink-muted">
+      <p className="mt-6 text-center text-bo-base text-bo-ink-muted">
         Schon ein Konto?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+          className="link font-semibold"
         >
           Jetzt anmelden
         </button>

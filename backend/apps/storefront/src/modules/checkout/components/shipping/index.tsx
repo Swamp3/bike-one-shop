@@ -169,7 +169,7 @@ const Shipping: React.FC<ShippingProps> = ({
     >
       {isOpen ? (
         <>
-          <p className="m-0 mb-3 text-[12.5px] text-bo-ink-muted">
+          <p className="m-0 mb-3 text-bo-2 text-bo-ink-muted">
             {SHIPPING_COSTS_NOTE}
           </p>
           <div data-testid="delivery-options-container" className="flex flex-col gap-2">
@@ -185,7 +185,7 @@ const Shipping: React.FC<ShippingProps> = ({
                   key={option.id}
                   data-testid="delivery-option-radio"
                   className={clx(
-                    "flex items-start gap-3 rounded-[10px] border-[1.5px] p-3.5",
+                    "flex items-start gap-3 rounded border-[1.5px] p-3.5",
                     isDisabled
                       ? "cursor-not-allowed opacity-50"
                       : "cursor-pointer",
@@ -203,9 +203,9 @@ const Shipping: React.FC<ShippingProps> = ({
                     onChange={() => handleSetShippingMethod(option.id)}
                   />
                   <div className="flex-1">
-                    <div className="flex items-center justify-between gap-2 text-[14px] font-semibold">
+                    <div className="flex items-center justify-between gap-2 text-bo-base font-semibold">
                       <span>{option.name}</span>
-                      <span className="tabular-nums text-[13px] font-bold">
+                      <span className="tabular-nums text-bo-base font-bold">
                         {option.price_type === "flat" ? (
                           convertToLocale({
                             amount: option.amount!,
@@ -231,7 +231,7 @@ const Shipping: React.FC<ShippingProps> = ({
 
           {hasPickupOptions && (
             <div className="mt-4">
-              <div className="mb-2 text-[13px] font-semibold text-bo-ink-muted">
+              <div className="mb-2 text-bo-base font-semibold text-bo-ink-muted">
                 Filiale zur Abholung
               </div>
               <div className="flex flex-col gap-2">
@@ -242,7 +242,7 @@ const Shipping: React.FC<ShippingProps> = ({
                       key={option.id}
                       data-testid="delivery-option-radio"
                       className={clx(
-                        "flex items-start gap-3 rounded-[10px] border-[1.5px] p-3.5",
+                        "flex items-start gap-3 rounded border-[1.5px] p-3.5",
                         option.insufficient_inventory
                           ? "cursor-not-allowed opacity-50"
                           : "cursor-pointer",
@@ -260,16 +260,16 @@ const Shipping: React.FC<ShippingProps> = ({
                         onChange={() => handleSetShippingMethod(option.id)}
                       />
                       <div className="flex-1">
-                        <div className="flex items-center justify-between gap-2 text-[14px] font-semibold">
+                        <div className="flex items-center justify-between gap-2 text-bo-base font-semibold">
                           <span>{option.name}</span>
-                          <span className="tabular-nums text-[13px] font-bold">
+                          <span className="tabular-nums text-bo-base font-bold">
                             {convertToLocale({
                               amount: option.amount!,
                               currency_code: cart?.currency_code,
                             })}
                           </span>
                         </div>
-                        <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
+                        <div className="mt-0.5 text-bo-2 text-bo-ink-muted">
                           {formatAddress(
                             (
                               option as unknown as {
@@ -291,7 +291,7 @@ const Shipping: React.FC<ShippingProps> = ({
           )}
 
           {!hasPickupOptions && (
-            <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-dashed border-bo-line p-3.5 text-bo-ink-muted">
+            <div className="mt-2 flex items-start gap-2.5 rounded border-[1.5px] border-dashed border-bo-line p-3.5 text-bo-ink-muted">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -303,8 +303,8 @@ const Shipping: React.FC<ShippingProps> = ({
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
               <div>
-                <div className="text-[14px] font-semibold">Click &amp; Collect</div>
-                <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
+                <div className="text-bo-base font-semibold">Click &amp; Collect</div>
+                <div className="mt-0.5 text-bo-2 text-bo-ink-muted">
                   Bald verfügbar — Abholung in Oldenburg oder Osnabrück ist
                   noch nicht buchbar.
                 </div>
@@ -319,7 +319,7 @@ const Shipping: React.FC<ShippingProps> = ({
             onClick={handleSubmit}
             disabled={!cart.shipping_methods?.[0] || isLoading}
             data-testid="submit-delivery-option-button"
-            className="mt-4 w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+            className="btn mt-4 w-full"
           >
             {isLoading ? "…" : "Weiter zur Zahlung →"}
           </button>
@@ -327,7 +327,7 @@ const Shipping: React.FC<ShippingProps> = ({
       ) : (
         <div>
           {isDone && activeMethod && (
-            <div className="text-[13.5px]">
+            <div className="text-bo-base">
               <p className="m-0 mb-1 font-semibold text-bo-ink">Versandart</p>
               <p className="m-0 text-bo-ink-muted">
                 {activeMethod.name}{" "}

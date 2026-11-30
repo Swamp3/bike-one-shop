@@ -50,11 +50,11 @@ const Addresses = ({
       {isOpen ? (
         <form action={formAction}>
           {!customer && (
-            <p className="mb-4 text-[13px] text-bo-ink-muted">
+            <p className="mb-4 text-bo-base text-bo-ink-muted">
               Du bestellst als Gast. Bereits Kunde?{" "}
               <LocalizedClientLink
                 href="/account"
-                className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+                className="link font-semibold"
               >
                 Jetzt anmelden
               </LocalizedClientLink>
@@ -70,7 +70,7 @@ const Addresses = ({
 
           {!sameAsBilling && (
             <div className="mt-6">
-              <div className="mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+              <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
                 Rechnungsadresse
               </div>
               <BillingAddress cart={cart} />
@@ -84,7 +84,7 @@ const Addresses = ({
       ) : (
         <div>
           {cart && cart.shipping_address ? (
-            <div className="grid grid-cols-1 gap-4 text-[13.5px] sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 text-bo-base sm:grid-cols-3">
               <div data-testid="shipping-address-summary">
                 <p className="m-0 mb-1 font-semibold text-bo-ink">
                   Lieferadresse

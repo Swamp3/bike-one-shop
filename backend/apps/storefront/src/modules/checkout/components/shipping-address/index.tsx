@@ -95,8 +95,8 @@ const ShippingAddress = ({
   return (
     <>
       {customer && (addressesInRegion?.length || 0) > 0 && (
-        <div className="mb-4 flex flex-col gap-2 rounded-[10px] border border-bo-line bg-bo-surface-2 p-3.5">
-          <p className="m-0 text-[13px] text-bo-ink-muted">
+        <div className="mb-4 flex flex-col gap-2 rounded border border-bo-line bg-bo-surface-2 p-3.5">
+          <p className="m-0 text-bo-base text-bo-ink-muted">
             {`Hallo ${customer.first_name}, möchtest du eine gespeicherte Adresse verwenden?`}
           </p>
           <AddressSelect
@@ -183,7 +183,7 @@ const ShippingAddress = ({
           data-testid="shipping-province-input"
         />
       </div>
-      <label className="my-4 flex items-center gap-2.5 text-[13.5px]">
+      <label className="my-4 flex min-h-11 items-center gap-2.5 text-bo-base">
         <input
           type="checkbox"
           name="same_as_billing"

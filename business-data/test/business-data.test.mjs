@@ -25,6 +25,12 @@ test('the two stores keep their streets and the Oldenburg street its spelling (o
   assert.equal(data.company.street, 'Rheinstraße 16');
 });
 
+test('a store sits at the company address (its phone goes into the legal texts)', () => {
+  const d = clone();
+  d.company.street = 'Rheinstrasse 16';
+  assert.match(only(d).join('\n'), /no store in stores.json has the company's street and postal code/);
+});
+
 test('special hours: the owner examples are valid', () => {
   const ok = [
     { stores: ['oldenburg', 'osnabrueck'], from: '2026-12-24', to: '2026-12-26', closed: true, note: 'Weihnachten' },
@@ -86,13 +92,15 @@ test('render is deterministic and the website store files carry labels, derived 
   assert.equal(files['storefront/business.generated.ts'], files['backend/business.generated.ts']);
 });
 
-test('sync writes the website files, --check only reports', () => {
+test('sync writes the website, shop and backend files, --check only reports', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'business-data-'));
   const out = sync('website', { check: true, root });
   assert.deepEqual(out, ['website/src/lib/business.mjs', 'website/src/content/stores/oldenburg.json', 'website/src/content/stores/osnabrueck.json']);
   assert.ok(!fs.existsSync(path.join(root, 'website')));
   assert.deepEqual(sync('website', { root }), out);
   assert.deepEqual(sync('website', { root, check: true }), []);
+  assert.deepEqual(sync('storefront', { root }), ['backend/apps/storefront/src/lib/data/business.generated.ts']);
+  assert.deepEqual(sync('backend', { root }), ['backend/apps/backend/src/lib/business.generated.ts']);
   assert.throws(() => sync('nowhere', { root }), /unknown app/);
   fs.rmSync(root, { recursive: true });
 });

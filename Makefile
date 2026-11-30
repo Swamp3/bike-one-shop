@@ -5,7 +5,7 @@ DEV_HOST ?= bee5
 NVM := . "$$HOME/.nvm/nvm.sh" >/dev/null 2>&1 && nvm use >/dev/null 2>&1 || true;
 
 .PHONY: help setup install up down dev start backend storefront build migrate logs status reset-db clean deploy-dev \
-	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design data-build data-check data-test data-sync data
+	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design data-build data-check data-test data-sync data sync-locations
 
 help: ## Show this help
 	@echo "bike-one-shop — common commands:"
@@ -39,6 +39,9 @@ build: ## Production build of backend + storefront
 
 migrate: ## Run pending Medusa DB migrations
 	cd backend/apps/backend && npx medusa db:migrate
+
+sync-locations: ## Update the two stock locations (address, phone, e-mail) from business-data; never creates or deletes
+	cd backend/apps/backend && npx medusa exec ./src/scripts/sync-locations.ts
 
 logs: ## Tail Postgres/Redis container logs
 	$(COMPOSE) logs -f
@@ -116,7 +119,7 @@ data-check: ## Business data: the data files are valid and dist is up to date
 data-test: ## Business data: unit tests
 	@cd business-data && $(NVM) npm test
 
-data-sync: data-build ## Business data: build and copy into the website (the shop and backend copies join when they import them)
+data-sync: data-build ## Business data: build and copy into the website, the shop and the backend
 	@cd business-data && $(NVM) npm run sync
 
 data: data-check data-test ## Business data: check + tests (run data-sync after changing a data file)

@@ -43,12 +43,12 @@ const AddressItem = ({
 
   if (editing) {
     return (
-      <div className="rounded-[10px] border border-bo-line p-3.5" data-testid="address-container">
+      <div className="rounded border border-bo-line p-3.5" data-testid="address-container">
         <form action={formAction}>
           <input type="hidden" name="addressId" value={address.id} />
           <AddressFields region={region} address={address} />
           {state.error && (
-            <p className="m-0 mt-2 text-[12.5px] text-bo-accent-strong">{state.error}</p>
+            <p className="m-0 mt-2 text-bo-2 text-bo-accent-strong">{state.error}</p>
           )}
           <div className="mt-3 flex gap-2">
             <AccountSecondaryButton small onClick={() => setEditing(false)}>
@@ -63,12 +63,12 @@ const AddressItem = ({
 
   return (
     <div
-      className="flex items-start justify-between gap-2.5 rounded-[10px] border border-bo-line p-3.5"
+      className="flex items-start justify-between gap-2.5 rounded border border-bo-line p-3.5"
       data-testid="address-container"
     >
-      <address className="text-[13.5px] not-italic leading-relaxed text-bo-ink-muted">
+      <address className="text-bo-base not-italic leading-relaxed text-bo-ink-muted">
         {address.is_default_shipping && (
-          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 tabular-nums text-[9.5px] uppercase tracking-wide text-bo-accent-strong">
+          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-accent-strong">
             Standardadresse
           </span>
         )}
@@ -87,7 +87,7 @@ const AddressItem = ({
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+          className="link text-bo-2 font-semibold"
           data-testid="address-edit-button"
         >
           Bearbeiten
@@ -96,7 +96,7 @@ const AddressItem = ({
           type="button"
           onClick={remove}
           disabled={removing}
-          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:opacity-50"
+          className="link text-bo-2 font-semibold"
           data-testid="address-delete-button"
         >
           {removing ? "Wird entfernt…" : "Entfernen"}

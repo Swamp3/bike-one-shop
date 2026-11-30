@@ -107,7 +107,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
   }, [selected, ready])
 
   return (
-    <div className="relative isolate min-h-[260px] shrink-0 overflow-hidden rounded-[10px] border border-bo-line bg-bo-surface-2 [background-image:repeating-linear-gradient(135deg,var(--bo-line)_0px,var(--bo-line)_1px,transparent_1px,transparent_9px)] md:w-[42%]">
+    <div className="relative isolate min-h-[260px] shrink-0 overflow-hidden rounded border border-bo-line bg-bo-surface-2 [background-image:repeating-linear-gradient(135deg,var(--bo-line)_0px,var(--bo-line)_1px,transparent_1px,transparent_9px)] md:w-[42%]">
       {consented ? (
         <div
           ref={containerRef}
@@ -117,7 +117,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
         />
       ) : (
         <div className="flex h-full min-h-[260px] flex-col items-start justify-center gap-3 p-4">
-          <div className="rounded-[9px] border border-bo-line bg-bo-surface p-3.5 text-[12.5px] leading-relaxed text-bo-ink-muted">
+          <div className="rounded border border-bo-line bg-bo-surface p-3.5 text-bo-2 leading-relaxed text-bo-ink-muted">
             <p className="m-0 font-semibold text-bo-ink">Kartenansicht</p>
             <p className="mt-1.5">
               Beim Laden der Karte werden Kartenkacheln von OpenStreetMap
@@ -134,7 +134,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
                 href={DATENSCHUTZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-accent-strong underline"
+                className="link"
               >
                 Datenschutzerklärung
               </a>{" "}
@@ -143,7 +143,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
                 href={OSMF_PRIVACY_POLICY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-accent-strong underline"
+                className="link"
               >
                 Datenschutzerklärung der OpenStreetMap Foundation
               </a>
@@ -152,7 +152,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
             <button
               type="button"
               onClick={() => setConsented(true)}
-              className="mt-3 rounded border-[1.5px] border-bo-ink bg-bo-ink px-4 py-2.5 text-[13px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+              className="btn mt-3"
             >
               Karte laden
             </button>

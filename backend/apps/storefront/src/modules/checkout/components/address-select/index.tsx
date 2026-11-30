@@ -36,7 +36,7 @@ const AddressSelect = ({
     <Listbox onChange={handleSelect} value={selectedAddress?.id}>
       <div className="relative mb-1">
         <Listbox.Button
-          className="relative flex w-full items-center justify-between rounded-[7px] border border-bo-line bg-bo-surface px-3.5 py-2.5 text-left text-[13.5px] focus:border-bo-accent focus:outline-none"
+          className="relative flex w-full items-center justify-between rounded border border-bo-line bg-bo-surface px-3.5 py-2.5 text-left text-bo-base focus:border-bo-accent focus:outline-none"
           data-testid="shipping-address-select"
         >
           {({ open }) => (
@@ -61,7 +61,7 @@ const AddressSelect = ({
           leaveTo="opacity-0"
         >
           <Listbox.Options
-            className="absolute z-20 max-h-60 w-full overflow-auto rounded-[7px] border border-bo-line bg-bo-surface text-[13px] shadow-lg focus:outline-none"
+            className="absolute z-20 max-h-60 w-full overflow-auto rounded border border-bo-line bg-bo-surface text-bo-base shadow-lg focus:outline-none"
             data-testid="shipping-address-options"
           >
             {addresses.map((address) => {
@@ -77,7 +77,7 @@ const AddressSelect = ({
                       checked={selectedAddress?.id === address.id}
                       data-testid="shipping-address-radio"
                     />
-                    <div className="flex flex-col text-[13.5px]">
+                    <div className="flex flex-col text-bo-base">
                       <span className="text-left font-semibold">
                         {address.first_name} {address.last_name}
                       </span>

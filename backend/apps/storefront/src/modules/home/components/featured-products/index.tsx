@@ -25,10 +25,10 @@ export default async function FeaturedProducts({
   return (
     <section id="empfohlen" className="px-4 py-7 md:px-6 md:py-9">
       <div className="mb-3.5 flex items-baseline justify-between gap-3">
-        <h2 className="m-0 font-heading text-[22px] font-semibold">
+        <h2 className="m-0">
           Empfohlen für dich
         </h2>
-        <span className="tabular-nums text-[11.5px] text-bo-ink-faint">
+        <span className="tabular-nums text-bo-2 text-bo-ink-faint">
           {products.length} Produkte
         </span>
       </div>

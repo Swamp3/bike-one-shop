@@ -59,7 +59,7 @@ const AccountNav = ({
             key={tab.href}
             href={tab.href}
             className={clx(
-              "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-line px-3.5 py-2.5 text-[13px] font-semibold text-bo-ink-muted md:rounded-lg md:border-transparent md:px-3 md:py-2.5",
+              "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-line px-3.5 py-2.5 text-bo-base font-semibold text-bo-ink-muted md:rounded-lg md:border-transparent md:px-3 md:py-2.5",
               active && "border-bo-ink bg-bo-ink text-bo-bg md:border-bo-line md:bg-bo-surface-2 md:text-bo-ink"
             )}
           >
@@ -71,7 +71,7 @@ const AccountNav = ({
       <LocalizedClientLink
         href="/account/logout"
         className={clx(
-          "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] px-3.5 py-2.5 text-[13px] font-semibold text-bo-accent-strong md:mt-3 md:rounded-none md:border-0 md:border-t md:border-bo-line md:bg-transparent md:px-3 md:pb-0 md:pt-4",
+          "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] px-3.5 py-2.5 text-bo-base font-semibold text-bo-accent-strong md:mt-3 md:rounded-none md:border-0 md:border-t md:border-bo-line md:bg-transparent md:px-3 md:pb-0 md:pt-4",
           route.startsWith("/account/logout") && "bg-bo-accent-strong text-bo-accent-ink md:bg-transparent md:text-bo-accent-strong"
         )}
       >

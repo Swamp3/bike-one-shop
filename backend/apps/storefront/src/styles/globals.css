@@ -33,17 +33,102 @@
 }
 
 @layer base {
+  /* The website's type roles (guidelines 2, owner decision 12a): body --text-base / 1.6, headings Space Grotesk 700.
+     A heading takes its size from its level; a class on it only for a deliberate other role. */
+  body {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply font-heading;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: var(--text-h1);
+  }
+  h2 {
+    font-size: var(--text-h2);
+  }
+  h3 {
+    font-size: var(--text-9);
+  }
+  /* The website's focus ring; on the dark chrome (class dark) white, on a light panel inside it (class light) red again. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--focus-on-dark);
+  }
+  .dark .light :focus-visible {
+    outline-color: var(--focus);
   }
 }
 
 @layer components {
-  /* Medusa's txt-* classes name the family "Inter" literally; the shop's Inter is self-hosted under a hashed name. */
-  [class*="txt-"] {
-    @apply font-sans;
+  /* The guidelines' buttons (section 6, website .btn / .btn--ghost): 48px, Inter 700 --text-base, 2px border, --radius.
+     Primary = --accent-strong fill; ghost = --line-strong border, on dark chrome (.dark) --header-line-strong. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-bo-2 rounded border-2 border-bo-accent-strong bg-bo-accent-strong px-bo-5 py-bo-2 text-center font-sans text-bo-base font-bold text-bo-accent-ink no-underline;
+    min-height: 3rem;
+    line-height: 1.2;
+  }
+  .btn:hover {
+    @apply border-bo-accent-strong-hover bg-bo-accent-strong-hover text-bo-accent-ink;
+  }
+  .btn--ghost {
+    @apply border-bo-line-strong bg-transparent text-bo-ink;
+  }
+  .btn--ghost:hover {
+    @apply border-bo-ink bg-bo-surface-2 text-bo-ink;
+  }
+  .dark .btn--ghost {
+    @apply border-bo-header-line-strong text-bo-header-text;
+  }
+  .dark .btn--ghost:hover {
+    @apply border-bo-header-text bg-bo-header-hover text-bo-header-text;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed border-bo-line bg-bo-surface-2 text-bo-ink-faint;
+  }
+
+  /* A link in running text (guidelines 6): --accent-strong, underlined, hover --accent-strong-hover. */
+  .link {
+    @apply text-bo-accent-strong underline hover:text-bo-accent-strong-hover disabled:cursor-not-allowed disabled:text-bo-ink-muted disabled:no-underline;
+    text-underline-offset: 0.15em;
+  }
+
+  /* The website's .container: header and footer content (owner decision 2026-11-30, guidelines 12a); the dark bars stay full-bleed. */
+  .site-container {
+    @apply mx-auto;
+    width: min(100% - 2rem, var(--container));
+  }
+
+  /* The website's eyebrow; in the shop the brand line above a product title (guidelines 12a). */
+  .eyebrow {
+    @apply m-0 font-heading text-bo-1 font-bold uppercase leading-none text-bo-accent-strong;
+    letter-spacing: 0.14em;
+  }
+
+  /* Content pages (Standorte, Rechtliches, Konto): the website's --container for the content; the shop's gutter
+     (px-4 / md:px-6 inside the page) sits outside it, so the text starts where the website's does. Listing pages stay full width. */
+  .content-page {
+    @apply mx-auto w-full;
+    max-width: calc(var(--container) + 2 * var(--space-5));
+  }
+
+  /* Column title of the dark footer, as on the website. */
+  .col-title {
+    @apply m-0 mb-4 font-heading text-bo-2 font-bold uppercase leading-none text-bo-header-muted;
+    letter-spacing: 0.14em;
   }
 }
 
@@ -123,7 +208,7 @@
   }
 
   .text-xsmall-regular {
-    @apply text-[10px] leading-4 font-normal;
+    @apply text-bo-1 leading-4 font-normal;
   }
 
   .text-small-regular {
@@ -159,18 +244,18 @@
   }
 
   .text-2xl-regular {
-    @apply text-[30px] leading-[48px] font-normal;
+    @apply text-bo-h2 leading-[48px] font-normal;
   }
 
   .text-2xl-semi {
-    @apply text-[30px] leading-[48px] font-semibold;
+    @apply text-bo-h2 leading-[48px] font-semibold;
   }
 
   .text-3xl-regular {
-    @apply text-[32px] leading-[44px] font-normal;
+    @apply text-bo-h2 leading-[44px] font-normal;
   }
 
   .text-3xl-semi {
-    @apply text-[32px] leading-[44px] font-semibold;
+    @apply text-bo-h2 leading-[44px] font-semibold;
   }
 }

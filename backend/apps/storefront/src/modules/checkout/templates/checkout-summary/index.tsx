@@ -28,7 +28,7 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-2 rounded-[10px] border border-bo-line bg-bo-surface px-3.5 py-3 text-[13.5px] font-semibold md:hidden"
+        className="flex w-full items-center justify-between gap-2 rounded border border-bo-line bg-bo-surface px-3.5 py-3 text-bo-base font-semibold md:hidden"
       >
         <span>
           Bestellübersicht anzeigen ·{" "}
@@ -54,14 +54,14 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         })}
       >
         <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-          <div className="mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+          <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
             Bestellübersicht
           </div>
           <ItemsPreviewTemplate cart={cart} />
           <div className="my-3 border-t border-bo-line" />
           <CartTotals totals={cart} itemCount={itemCount} />
           <div className="mt-4 border-t border-bo-line pt-4">
-            <div className="mb-2 font-heading text-[12px] font-semibold uppercase tracking-wide text-bo-ink-muted">
+            <div className="mb-2 font-heading text-bo-2 font-bold uppercase tracking-wide text-bo-ink-muted">
               Gutscheincode
             </div>
             <DiscountCode cart={cart} />

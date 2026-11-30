@@ -85,7 +85,7 @@ const CartDropdown = ({
             href="/cart"
             data-testid="nav-cart-link"
             aria-label={`Warenkorb (${totalItems})`}
-            className="relative flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg border border-bo-header-line bg-bo-header-surface text-bo-header-text hover:border-bo-header-muted"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded border border-bo-header-line-strong text-bo-header-text hover:bg-bo-header-hover hover:border-bo-header-muted"
           >
             <svg
               viewBox="0 0 24 24"
@@ -99,7 +99,7 @@ const CartDropdown = ({
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
             {totalItems > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-bo-accent-strong px-[3px] tabular-nums text-[10px] font-bold text-bo-accent-ink">
+              <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-bo-accent-strong px-[3px] tabular-nums text-bo-1 font-bold text-bo-accent-ink">
                 {totalItems}
               </span>
             )}
@@ -117,11 +117,11 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+            className="light hidden small:block absolute top-[calc(100%+1px)] right-0 bg-bo-surface border-x border-b border-bo-line w-[420px] text-bo-ink"
             data-testid="nav-cart-dropdown"
           >
             <div className="p-4 flex items-center justify-center">
-              <h3 className="text-large-semi">Cart</h3>
+              <h3 className="text-bo-8">Cart</h3>
             </div>
             {cartState && cartState.items?.length ? (
               <>
@@ -152,7 +152,7 @@ const CartDropdown = ({
                           <div className="flex flex-col flex-1">
                             <div className="flex items-start justify-between">
                               <div className="flex flex-col overflow-ellipsis whitespace-nowrap mr-4 w-[180px]">
-                                <h3 className="text-base-regular overflow-hidden text-ellipsis">
+                                <h3 className="overflow-hidden text-ellipsis text-bo-8">
                                   <LocalizedClientLink
                                     href={`/products/${item.product_handle}`}
                                     data-testid="product-link"

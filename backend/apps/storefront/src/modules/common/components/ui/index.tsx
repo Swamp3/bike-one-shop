@@ -21,7 +21,7 @@ type TextProps = HTMLAttributes<HTMLParagraphElement> & {
 export const Text = forwardRef<HTMLParagraphElement, TextProps>(
   ({ className, as: Component = "p", children, ...props }, ref) => {
     return (
-      <Component ref={ref} className={clsx("txt-medium", className)} {...props}>
+      <Component ref={ref} className={clsx("text-bo-base", className)} {...props}>
         {children}
       </Component>
     )
@@ -39,13 +39,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
     return (
       <Component
         ref={ref}
-        className={clsx(
-          "font-semibold",
-          Component === "h1" && "text-3xl",
-          Component === "h2" && "text-2xl",
-          Component === "h3" && "text-xl",
-          className
-        )}
+        className={className}
         {...props}
       >
         {children}
@@ -79,20 +73,26 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         className={clsx(
-          "inline-flex gap-2 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-          variant === "primary" && "bg-black text-white hover:bg-gray-800",
-          variant === "secondary" &&
-            "bg-white text-black border border-gray-200 hover:bg-gray-50",
-          variant === "transparent" && "bg-transparent hover:bg-gray-100",
-          size === "small" && "h-8 px-3 text-sm",
-          size === "medium" && "h-10 px-4",
-          size === "large" && "h-12 px-6 text-lg",
+          // primary and secondary are the guidelines' buttons (globals.css .btn); size only shapes the transparent one
+          variant === "primary" && "btn",
+          variant === "secondary" && "btn btn--ghost",
+          variant === "transparent" &&
+            "inline-flex min-h-11 items-center justify-center gap-2 rounded bg-transparent font-bold hover:bg-bo-surface-2",
+          variant === "transparent" && (size === "small" ? "px-3" : size === "large" ? "px-6" : "px-4"),
           className
         )}
         {...props}
       >
-        {isLoading ? "Loading..." : children}
+        {isLoading ? (
+          <>
+            <span aria-hidden="true">…</span>
+            <span className="sr-only">Wird geladen</span>
+          </>
+        ) : (
+          children
+        )}
       </button>
     )
   }
@@ -128,7 +128,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={ref}
         className={clsx(
-          "inline-flex items-center rounded-full px-2 py-1 text-xs font-medium",
+          "inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold",
           color === "green" && "bg-green-100 text-green-700",
           color === "red" && "bg-red-100 text-red-700",
           color === "blue" && "bg-blue-100 text-blue-700",
@@ -196,7 +196,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(
     return (
       <label
         ref={ref}
-        className={clsx("text-sm font-medium", className)}
+        className={clsx("text-sm font-bold", className)}
         {...props}
       >
         {children}
@@ -310,7 +310,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
       <th
         ref={ref}
         className={clsx(
-          "h-12 px-4 text-left align-middle font-medium text-gray-500 [&:has([role=checkbox])]:pr-0",
+          "h-12 px-4 text-left align-middle font-semibold text-gray-500 [&:has([role=checkbox])]:pr-0",
           className
         )}
         {...props}
