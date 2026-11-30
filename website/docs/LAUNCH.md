@@ -12,7 +12,7 @@ open before launch (accounts, legal sign-off, DNS) is listed in [`TODO.md`](TODO
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node version | 22 (`NODE_VERSION=22.23.4`, same as `.nvmrc`) |
-| Production branch | `dev` while the site is developed on `bike-one.dev` (the branch the website PRs merge into); the owner decides when `main` takes over |
+| Production branch | `main`. This Pages project is the development site: its "production" is `https://bike-one.dev` (never indexed). The `dev` branch is its preview deployment. The real production site (`bike-one.org`) will be a second, separate Pages project, set up at launch |
 | Environment variables | `SITE_ORIGIN` (optional, default `https://bike-one.dev`); `PUBLIC_INDEXABLE=true` only for the launch build, see below |
 
 - `npm run build` runs `astro build` and then writes `dist/_redirects`, the sitemap (release build only) and the origin safety net.
@@ -24,10 +24,10 @@ open before launch (accounts, legal sign-off, DNS) is listed in [`TODO.md`](TODO
 
 ## Domains and DNS
 
-- Development: custom domain `bike-one.dev` on the Pages project (Cloudflare adds the DNS record when the domain is in the same account).
+- Development: custom domain `bike-one.dev` on the development Pages project, whose production branch is `main` (custom domains attach to the production branch only; Cloudflare adds the DNS record when the domain is in the same account).
   Every build is `noindex` and `robots.txt` disallows everything. Never set `PUBLIC_INDEXABLE` for it.
 - The shop is separate: `shop.bike-one.dev` in development, `shop.bike-one.org` in production (`SHOP_URL`, a dev build links to the dev shop).
-- Launch: add `bike-one.org` as the custom domain of the Pages project and point DNS at it (the records Pages shows); decide where `www` goes
+- Launch: create the second Pages project for production (same repository, root directory `website`, same build settings) and add `bike-one.org` as its custom domain, then point DNS at it (the records Pages shows); decide where `www` goes
   (a redirect to the apex is the usual choice). Keep the record of `shop` untouched.
 - `Strict-Transport-Security` is a zone setting (SSL/TLS, Edge Certificates), not a `_headers` rule; `includeSubDomains` also covers the shop.
 
@@ -36,8 +36,9 @@ open before launch (accounts, legal sign-off, DNS) is listed in [`TODO.md`](TODO
 1. `PUBLIC_INDEXABLE=true npm run build`: canonical, Open Graph, JSON-LD, sitemap and feed name `https://bike-one.org`, the shop link and the
    `_redirects` targets name `shop.bike-one.org`, pages are indexable, `robots.txt` allows and names `https://bike-one.org/sitemap-index.xml`.
 2. `PUBLIC_INDEXABLE=true npm run verify:release` (review server running) must pass.
-3. Set `PUBLIC_INDEXABLE=true` as a production-only build variable of the Pages project (not for previews), or deploy the local build:
-   `npx wrangler pages deploy dist --branch main`. Previews and `bike-one.dev` are built with a plain `npm run build`.
+3. Set `PUBLIC_INDEXABLE=true` as a production build variable of the new production Pages project only, never of the development project (its
+   `main` branch serves `bike-one.dev`), or deploy the local build to the production project: `npx wrangler pages deploy dist --branch main`.
+   The development project and its previews are built with a plain `npm run build`.
 4. Create the 20 Single Redirects of the `?p=` shortlinks from `cloudflare-query-redirects.csv` (Rules, Redirect Rules; one rule per row,
    a rule on `http.request.uri.query`, 301): `_redirects` cannot match a query string.
 5. Search Console: add the property, submit `https://bike-one.org/sitemap-index.xml`, watch Coverage for the old URLs (the list is

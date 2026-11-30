@@ -9,7 +9,7 @@ Start with `README.md` (commands), `docs/redesign.md` (why the site is built thi
 `.working-files/astro-native-redesign/`.
 
 ## Branch
-- All work happens on `astro-rebuild`. `main` holds only the scaffold until launch.
+- Work on a feature branch, merge into `dev` (the Cloudflare Pages preview). `main` is the production branch of the development Pages project, so a merge into `main` deploys `https://bike-one.dev` (never indexed). `bike-one.org` will be a separate Pages project at launch.
 - Never commit to `main` directly. Never force-push, never push without the owner's go-ahead (history still holds big video files, see `docs/TODO.md`).
 
 ## How the site is built
