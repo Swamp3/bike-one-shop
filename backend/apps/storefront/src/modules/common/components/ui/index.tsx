@@ -73,6 +73,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         className={clsx(
           // primary and secondary are the guidelines' buttons (globals.css .btn); size only shapes the transparent one
           variant === "primary" && "btn",
@@ -84,7 +85,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {...props}
       >
-        {isLoading ? "…" : children}
+        {isLoading ? (
+          <>
+            <span aria-hidden="true">…</span>
+            <span className="sr-only">Wird geladen</span>
+          </>
+        ) : (
+          children
+        )}
       </button>
     )
   }
