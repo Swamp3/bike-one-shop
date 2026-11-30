@@ -2,7 +2,7 @@
 // @fontsource packages with pyftsubset (fontTools + brotli). pyftsubset is a one-off tool, not a dependency of the repository: the
 // cut files are committed, so build, check and every app work without Python. Run this only when a font, a weight or the character set changes.
 //   PYFTSUBSET=/path/to/pyftsubset npm run fonts     (or pyftsubset on the PATH; pip install fonttools brotli in a throwaway venv)
-// Same method as the website's old Roboto cut (website/docs/fonts.md, d81): only glyphs go, every layout feature (kerning, tnum, ...) stays.
+// Same method as the website's first German cut (website/docs/fonts.md, d81): only glyphs go, every layout feature (kerning, tnum, ...) stays.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

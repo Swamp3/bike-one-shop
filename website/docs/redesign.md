@@ -39,8 +39,9 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 
 - Design language of the shop's wireframes (`wireframes/homepage.html` in the parent repository): accent `#e63946` (`#c92a37` for text and buttons,
   4.2:1 on white is too low), dark header and footer `#121212`, light surfaces, mobile first (d35). No dark colour scheme yet.
-- Fonts from `@fontsource`: Roboto 400 and 700, Roboto Condensed 700, latin and latin-ext, `font-display: swap`, one preload, metric-matched
-  fallbacks so fonts cause no layout shift (d36, d68).
+- Fonts: Space Grotesk 700 (headings, nav, eyebrows) and Inter 400 and 700 (text, buttons), German-only woff2 subsets from the design system,
+  `font-display: swap`, one preload (the Space Grotesk 700 file), metric-matched Arial fallbacks so fonts cause no layout shift (d100, which
+  supersedes d36, d68 and d81; `docs/fonts.md`).
 - No inline styles or scripts and no `data:` assets, so the CSP stays `default-src 'self'` (d31). The menu is a popover without JavaScript (d39).
 - Images through `astro:assets` from `src/assets/photos/` (AVIF and WebP, width and height set); the LCP image is preloaded with exactly its
   srcset (d67). Home hero: an 8 s loop of the showroom film (AV1 0.49 MiB, H.264 0.67 MiB; the old 17.7 MiB file stalled and was left out, d71) that starts after the load event, with the first frame as the poster (d83, `docs/hero-video.md`); fonts are German-only subsets (d81, `docs/fonts.md`); AVIF quality 45 (d80); internal pages are prefetched on pointer down in Chromium (d82).

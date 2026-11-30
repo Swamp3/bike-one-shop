@@ -1,6 +1,7 @@
 # Design system for BikeOne: extract from the website, apply to the other apps
 
-Status: plan only, nothing implemented. Written 2026-11-30. Read only: website/, backend/, wireframes/ were not modified.
+Status (updated 2026-11-30): Stage 1a (design-system/, tokens, sync, `design` check) DONE, notes `notes-stage1a.md`, decisions d95 to d99. Stage 1c (brand fonts on the website) DONE, notes `notes-stage1c.md`, decisions d100, d101, design-system 1.1.0. Stage 1b (11 to 7 font sizes), Stage 2 (storefront), Stage 3 (admin), the guidelines document: open. Below is the original plan as written, kept for the reasoning; where it disagrees with the notes, the notes and the code win.
+Original header: written 2026-11-30 as a plan only; website/, backend/, wireframes/ were not modified then.
 No network access was used; every claim about libraries below is from memory unless it says "measured" or "read".
 
 ## 0. Summary and recommendation
@@ -30,9 +31,9 @@ New stage (insert after Stage 1b):
 
 | # | Task | Acceptance | h |
 |---|---|---|---|
-| 1c.1 | Install Space Grotesk and Inter (`@fontsource`, pinned), build the German subsets, new `fonts.css`, token values `font.display`, `font.body`, rebuilt fallback metrics, one new preload, `docs/fonts.md` and decision row (supersedes d36) | no request to a third party; `size` and `net` green; font bytes within budget | 3 |
-| 1c.2 | Type scale re-tuned for the wider display face (h1, h2, h3, hero clamp, nav, buttons, cards) | no overflow or clipped heading at 390/768/1440; `ui`, `hit`, `a11y` green | 3 |
-| 1c.3 | Screenshot review 16 pages x 3 widths, owner look; `npm run perf` before/after (LCP, CLS) | LCP not worse than today (about the same transferred font bytes), CLS 0 | 3 |
+| 1c.1 (done) | Install Space Grotesk and Inter (`@fontsource`, pinned), build the German subsets, new `fonts.css`, token values `font.display`, `font.body`, rebuilt fallback metrics, one new preload, `docs/fonts.md` and decision row (supersedes d36) | no request to a third party; `size` and `net` green; font bytes within budget | 3 |
+| 1c.2 (done) | Type scale re-tuned for the wider display face (h1, h2, h3, hero clamp, nav, buttons, cards) | no overflow or clipped heading at 390/768/1440; `ui`, `hit`, `a11y` green | 3 |
+| 1c.3 (done, owner look pending) | Screenshot review 16 pages x 3 widths, owner look; `npm run perf` before/after (LCP, CLS) | LCP not worse than today (about the same transferred font bytes), CLS 0 | 3 |
 
 Effort delta: about +9 h for 1c, -2 h in Stage 2.3, so the total moves to about 59 to 65 h.
 
