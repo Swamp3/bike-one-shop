@@ -332,8 +332,7 @@ Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Websit
 | Kopf | dunkel; die Kategorie-Leiste unter dem Kopf ist ebenfalls dunkle Chrome (`--header-bg`, Text `--header-text`, aktive Kategorie mit dem `--accent`-Balken wie im Website-Menü) |
 | Grundschrift | dieselbe Skala wie die Website: Fließtext `--text-base` (16 px), Nebentext nicht unter `--text-1`. Wird es auf Listen- und Checkout-Seiten zu groß, wird später nachjustiert (dann als Entscheidung hier) |
 | Überschriften | Space Grotesk 700 wie auf der Website, dieselben Rollen (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, Kartentitel `--text-8`) |
-| Breite | Listen- und Katalogseiten (Produktliste, Kategorie, Suche) nutzen die volle Breite mit dem Seitenrand des Shops; Inhaltsseiten (Standorte, Rechtliches, Konto) den Container `--container` |
-| Kopf und Fuß | die dunklen Balken laufen über die volle Breite, ihr Inhalt (Logo, Menü, Suche, Kategorie-Leiste, Fußspalten) steht im `--container` wie auf der Website (Entscheidung des Inhabers, 2026-11-30, zweite Runde) |
+| Eine Startkante | der Shop hat eine Kante für alles: den Seitenrand (1rem, ab 48rem 1.5rem). Kopf, Kategorie-Leiste, Fuß, Listen, Produktseite, Warenkorb, Checkout und Inhaltsseiten beginnen dort; kein zentrierter Container im Shop. Inhaltsseiten stehen linksbündig, Textblöcke begrenzen nur ihre Zeilenlänge (em). Die Website behält ihren `--container`; Shop und Website unterscheiden sich hier bewusst (Entscheidung des Inhabers, 2026-11-30, Variante B: mehr Produkte pro Zeile) |
 | Markenzeile | über dem Produkttitel als Eyebrow wie auf der Website: Space Grotesk 700, Großbuchstaben, 0.14em, `--text-1`, `--accent-strong` |
 | Ecken | nur `--radius`, `--radius-lg`, `--radius-pill`; Buttons nie eckig |
 | Buttons | Rezept aus Abschnitt 6, Beschriftung ohne Schlusspunkt |
