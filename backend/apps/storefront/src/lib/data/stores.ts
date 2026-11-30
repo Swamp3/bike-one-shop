@@ -1,50 +1,58 @@
 /**
- * Static data for BikeOne's two physical stores (Oldenburg, Osnabrück).
+ * BikeOne's two physical stores, for the header's store picker, `/standorte`,
+ * `/kontakt` and the footer. The facts and every German hours label come from
+ * `business.generated.ts` (synced from business-data/ by `make data-sync`):
+ * change a store there, never here.
  *
- * There's no public Store API for stock locations yet — the real
- * `store-profile` custom module from
- * planning/5-Database_Schema/schema-design.md hasn't been built, so this
- * can't be sourced from the backend today. It's the single source of truth
- * for the header's store-picker (`layout/components/store-picker`) and the
- * store-locator page (`/standorte`, `modules/store-locator`), and matches the
- * footer's (separately hardcoded, untouched) contact details exactly.
- *
- * Swap for a real fetch once that module + a public read route exist.
+ * Swap for a real fetch once the `store-profile` module
+ * (planning/5-Database_Schema/schema-design.md) and a public read route exist.
  */
-export type BikeOneStore = {
-  id: string
-  name: string
-  address: string
-  hours: string
-  phone: string
-  email: string
-  // WGS84, geocoded once from the public street address (Nominatim).
-  lat: number
-  lng: number
+import {
+  closedLabel,
+  regularHours,
+  shortLines,
+  specialLine,
+  STORES as SOURCE,
+  timeRange,
+  upcomingSpecial,
+  type Store,
+} from "./business.generated"
+
+export type BikeOneStore = Store & { address: string }
+
+export const STORES: BikeOneStore[] = SOURCE.map((s) => ({
+  ...s,
+  address: `${s.street}, ${s.postalCode} ${s.city}`,
+}))
+
+/** Today in Berlin as YYYY-MM-DD, whatever the server's time zone: special hours switch at local midnight. */
+export function berlinToday(now = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Berlin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now)
+  const get = (type: string) => parts.find((p) => p.type === type)?.value
+  return `${get("year")}-${get("month")}-${get("day")}`
 }
 
-export const STORES: BikeOneStore[] = [
-  {
-    id: "oldenburg",
-    name: "Oldenburg",
-    address: "Rheinstr. 16, 26135 Oldenburg",
-    hours: "Mo–Fr 10:00–18:00, Sa 10:00–14:00",
-    phone: "0441 984 894 83",
-    email: "OL@bike-one.de",
-    lat: 53.13903,
-    lng: 8.22985,
-  },
-  {
-    id: "osnabrueck",
-    name: "Osnabrück",
-    address: "Lengericher Landstraße 30, 49078 Osnabrück",
-    hours: "Di–Fr 10:00–18:00, Sa 10:00–14:00",
-    phone: "0541 440 952 84",
-    email: "OS@bike-one.de",
-    lat: 52.25632,
-    lng: 7.99289,
-  },
-]
+/** The compact form of the footer and the picker, as on the website footer. */
+export const hoursLine = (s: BikeOneStore) => shortLines(s.hours).join(", ")
+
+/** The rows of a store card, as on the website: day label and times with "Uhr", then the closed days. */
+export function hoursRows(s: BikeOneStore): { days: string; time: string }[] {
+  const rows = regularHours(s.hours).map((h) => ({
+    days: h.label,
+    time: `${timeRange(h.opens, h.closes)} Uhr`,
+  }))
+  const closed = closedLabel(s.hours)
+  return closed ? [...rows, { days: closed, time: "geschlossen" }] : rows
+}
+
+/** Special hours from today (Berlin) up to 60 days ahead, one line each ("24.–26.12. geschlossen (Weihnachten)"). */
+export const specialLines = (s: BikeOneStore, today = berlinToday()) =>
+  upcomingSpecial(s.special, today).map(specialLine)
 
 /** localStorage key for the customer's preferred store — shared between the
  * header's store-picker and the store-locator page (`/standorte`) so both

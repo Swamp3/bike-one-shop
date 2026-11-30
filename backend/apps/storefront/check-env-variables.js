@@ -19,6 +19,17 @@ const requiredEnvs = [
 ];
 
 function checkEnvVariables() {
+  // Optional, defaults to dev (src/lib/data/legal-links.ts); a typo must not silently mean dev on production.
+  const siteEnv = process.env.NEXT_PUBLIC_SITE_ENV
+  if (siteEnv && siteEnv !== "dev" && siteEnv !== "prod") {
+    console.error(
+      c.red.bold(
+        `\nNEXT_PUBLIC_SITE_ENV is "${siteEnv}": use dev or prod (unset means dev).\n`
+      )
+    );
+    process.exit(1);
+  }
+
   const missingEnvs = requiredEnvs.filter(function (env) {
     c;
     return !process.env[env.key];

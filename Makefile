@@ -116,7 +116,7 @@ data-check: ## Business data: the data files are valid and dist is up to date
 data-test: ## Business data: unit tests
 	@cd business-data && $(NVM) npm test
 
-data-sync: data-build ## Business data: build and copy into the website (the shop and backend copies join when they import them)
+data-sync: data-build ## Business data: build and copy into the website and the shop
 	@cd business-data && $(NVM) npm run sync
 
 data: data-check data-test ## Business data: check + tests (run data-sync after changing a data file)

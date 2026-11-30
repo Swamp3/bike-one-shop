@@ -4,12 +4,16 @@
 //  (b) no font from Google (next/font/google, fonts.googleapis.com, fonts.gstatic.com) in src/ or the app config.
 //  (c) ratchet: the hard-coded colours in src/ (#hex, rgb()/hsl(), Tailwind arbitrary colour classes such as bg-[#...]) may not
 //      exceed design-baseline.json; when a count drops, lower the baseline to it in the same change.
+//  (d) src/lib/data/business.generated.ts is byte-equal to business-data/dist/storefront (fix: `make data-sync`), and no other file
+//      in src/ writes a store fact as a literal (phone numbers in any spacing, store e-mails, the streets, opening time ranges):
+//      they come from that module, so a change in business-data/ reaches every page. No allowlist.
 // No dependency; pure node. Self-check: scripts/check-design.mjs.
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { ROOT as DS } from "../../../../design-system/scripts/lib.mjs"
 import { APPS, sync } from "../../../../design-system/scripts/sync.mjs"
+import { sync as dataSync } from "../../../../business-data/scripts/sync.mjs"
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const SYNCED = path.join(path.dirname(DS), APPS.storefront.dir)
@@ -36,6 +40,22 @@ export function ratchet(counts, baseline) {
   return problems
 }
 
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+
+/** [what, RegExp] for each store fact that src/ may not write by hand, built from business-data's stores.json. */
+export function factPatterns(stores) {
+  const phone = (p) => new RegExp(p.replace(/\D/g, "").replace(/^0/, "").split("").join("[\\s/-]*"))
+  const street = (st) => new RegExp(escape(st.split(" ")[0].replace(/stra(?:ß|ss)e$/i, "str")), "i")
+  return [
+    ...stores.flatMap((st) => [
+      [`the ${st.name} phone`, phone(st.phone)],
+      [`the ${st.name} e-mail`, new RegExp(escape(st.email), "i")],
+      [`the ${st.name} street`, street(st.street)],
+    ]),
+    ["an opening time range", /\b\d{1,2}:\d\d ?[–-] ?\d{1,2}:\d\d\b/],
+  ]
+}
+
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name)
@@ -51,12 +71,17 @@ function run() {
   for (const f of sync("storefront", { check: true, fonts: true })) problems.push(`${f} differs from design-system/dist or is missing: run npm run design:sync`)
   const want = new Set([...Object.values(APPS.storefront.files), "fonts.css", ...fs.readdirSync(path.join(DS, "dist/fonts")).map((f) => `fonts/${f}`)])
   if (fs.existsSync(SYNCED)) for (const f of walk(SYNCED)) if (!want.has(path.relative(SYNCED, f))) problems.push(`${path.relative(APP, f)} is no file of design-system/dist: delete it (the folder holds synced copies only)`)
+  // (d) the business-data copy, and no store fact outside it
+  for (const f of dataSync("storefront", { check: true })) problems.push(`${f} differs from business-data/dist or is missing: run make data-sync`)
+  const GENERATED = path.join(APP, "src/lib/data/business.generated.ts")
+  const facts = factPatterns(JSON.parse(fs.readFileSync(path.join(path.dirname(DS), "business-data/data/stores.json"), "utf8")).stores)
   // (b) and (c) over src/ and the config
   const totals = Object.fromEntries(Object.keys(RULES).map((k) => [k, 0]))
   const perFile = []
   const files = walk(path.join(APP, "src")).filter((f) => /\.(tsx?|jsx?|mjs|cjs|css)$/.test(f) && !f.startsWith(SYNCED + path.sep))
   for (const f of files) {
     const text = fs.readFileSync(f, "utf8"), c = count(text), rel = path.relative(APP, f)
+    if (f !== GENERATED) for (const [what, re] of facts) if (re.test(text)) problems.push(`${rel}: writes ${what} as a literal; use STORES from src/lib/data/stores.ts (business-data/)`)
     if (GOOGLE_FONTS.test(text)) problems.push(`${rel}: loads a font from Google; the fonts are self-hosted (next/font/local on src/styles/design-system/fonts)`)
     for (const k of Object.keys(RULES)) totals[k] += c[k]
     perFile.push([rel, c.hex + c.colorFunction + c.arbitraryColor])

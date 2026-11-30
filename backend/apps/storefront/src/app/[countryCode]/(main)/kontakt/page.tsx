@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 
 import { COMPANY } from "@lib/data/company"
-import { STORES } from "@lib/data/stores"
+import { hoursLine, specialLines, STORES } from "@lib/data/stores"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import LegalPage from "@modules/legal/templates/legal-page"
 
@@ -46,7 +46,13 @@ export default function KontaktPage() {
           <li key={store.id}>
             <strong>{store.name}</strong>, {store.address}
             <br />
-            {store.hours}
+            {hoursLine(store)}
+            {specialLines(store).map((line) => (
+              <span key={line}>
+                <br />
+                Abweichend: {line}
+              </span>
+            ))}
             <br />
             {store.phone} ·{" "}
             <a href={`mailto:${store.email}`}>{store.email}</a>

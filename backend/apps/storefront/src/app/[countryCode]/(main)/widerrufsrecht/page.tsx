@@ -24,7 +24,8 @@ export const metadata: Metadata = {
  *    way. Explanatory remarks go only into the separate "Hinweise" section
  *    after the form. The made-to-order exception is not mentioned until
  *    the owner says configured builds are really offered (Rückfragen file, no. 5).
- *  - COMPANY.phone is a placeholder the owner has to confirm.
+ *  - COMPANY.phone is the number of the store at the seat (Oldenburg): there
+ *    is no company number (owner, 2026-11-30). Reviewer to confirm.
  */
 export default function WiderrufsrechtPage() {
   return (

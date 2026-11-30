@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react"
 
-import { PREFERRED_STORE_STORAGE_KEY, STORES } from "@lib/data/stores"
+import {
+  hoursLine,
+  PREFERRED_STORE_STORAGE_KEY,
+  specialLines,
+  STORES,
+} from "@lib/data/stores"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const STORAGE_KEY = PREFERRED_STORE_STORAGE_KEY
@@ -80,6 +85,17 @@ const StorePicker = ({
               <span className="block text-[11.5px] text-bo-header-muted">
                 {s.address}
               </span>
+              <span className="block text-[11.5px] tabular-nums text-bo-header-muted">
+                {hoursLine(s)}
+              </span>
+              {specialLines(s).map((line) => (
+                <span
+                  key={line}
+                  className="block text-[11.5px] tabular-nums text-bo-header-text"
+                >
+                  Abweichend: {line}
+                </span>
+              ))}
             </span>
             {s.name === current.name && (
               <span className="shrink-0 text-[14px] text-bo-header-accent" aria-hidden="true">

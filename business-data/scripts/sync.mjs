@@ -1,13 +1,13 @@
-// node scripts/sync.mjs --app website [--check]: copies the generated files of dist/ into an app (the app builds from its own copy,
+// node scripts/sync.mjs --app website|storefront [--check]: copies the generated files of dist/ into an app (the app builds from its own copy,
 // never from a path outside its folder). --check only compares and exits 1 on a difference. No dependency.
 import fs from 'node:fs';
 import path from 'node:path';
 import { isMain, ROOT } from './lib.mjs';
 
-// app -> { the folder of dist/ it takes, the directory inside the repository it writes to }. The shop and the backend copies
-// (dist/storefront, dist/backend) are built already; they join this table when those apps import them.
+// app -> { the folder of dist/ it takes, the directory inside the repository it writes to }.
 export const APPS = {
   website: { from: 'website', dir: 'website/src', targets: { 'business.mjs': 'lib/business.mjs', 'stores/': 'content/stores/' } },
+  storefront: { from: 'storefront', dir: 'backend/apps/storefront/src/lib/data', targets: { 'business.generated.ts': 'business.generated.ts' } },
 };
 
 export function sync(app, { check = false, root = path.resolve(ROOT, '..') } = {}) {

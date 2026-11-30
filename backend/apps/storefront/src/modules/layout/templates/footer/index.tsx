@@ -1,7 +1,9 @@
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { visibleTopLevel } from "@lib/util/category-tree"
+import { COMPANY } from "@lib/data/company"
 import { DATENSCHUTZ_URL, IMPRESSUM_URL } from "@lib/data/legal-links"
+import { hoursLine, specialLines, STORES } from "@lib/data/stores"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import NewsletterForm from "@modules/layout/components/newsletter-form"
@@ -38,22 +40,34 @@ export default async function Footer() {
           <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
             Standorte
           </h4>
-          <div className="mb-2.5 text-[12.5px] leading-relaxed text-bo-ink-muted">
-            <b className="mb-0.5 block text-[13px] text-bo-ink">Oldenburg</b>
-            Rheinstr. 16, 26135 Oldenburg
-            <br />
-            Mo–Fr 10:00–18:00, Sa 10:00–14:00
-            <br />
-            0441 984 894 83 · OL@bike-one.de
-          </div>
-          <div className="text-[12.5px] leading-relaxed text-bo-ink-muted">
-            <b className="mb-0.5 block text-[13px] text-bo-ink">Osnabrück</b>
-            Lengericher Landstraße 30, 49078 Osnabrück
-            <br />
-            Di–Fr 10:00–18:00, Sa 10:00–14:00
-            <br />
-            0541 440 952 84 · OS@bike-one.de
-          </div>
+          {STORES.map((s) => {
+            const special = specialLines(s)
+            return (
+              <div
+                key={s.id}
+                className="mb-2.5 text-[12.5px] leading-relaxed text-bo-ink-muted last:mb-0"
+              >
+                <b className="mb-0.5 block text-[13px] text-bo-ink">{s.name}</b>
+                {s.address}
+                <br />
+                <span className="tabular-nums">{hoursLine(s)}</span>
+                <br />
+                {s.phone} · {s.email}
+                {special.length > 0 && (
+                  <span className="mt-1 block">
+                    <span className="block font-semibold text-bo-ink">
+                      Abweichende Öffnungszeiten
+                    </span>
+                    {special.map((line) => (
+                      <span key={line} className="block tabular-nums">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         <div>
@@ -150,9 +164,9 @@ export default async function Footer() {
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-line px-4 py-4 text-[11.5px] text-bo-ink-faint md:px-6">
         <span className="tabular-nums">
-          © {new Date().getFullYear()} BikeOne GmbH
+          © {new Date().getFullYear()} {COMPANY.name}
         </span>
-        <span>Oldenburg · Osnabrück</span>
+        <span>{STORES.map((s) => s.name).join(" · ")}</span>
       </div>
     </footer>
   )

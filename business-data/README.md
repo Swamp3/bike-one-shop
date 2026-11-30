@@ -90,7 +90,7 @@ when no new build ran. For a rebuild every night, the owner sets a Cloudflare Pa
 | App | Copy | Written by |
 | --- | --- | --- |
 | website | `website/src/content/stores/*.json`, `website/src/lib/business.mjs` | `make data-sync` |
-| shop | `backend/apps/storefront/src/lib/data/business.generated.ts` | built in `dist/storefront/`, not synced yet |
+| shop | `backend/apps/storefront/src/lib/data/business.generated.ts` | `make data-sync` |
 | backend | `backend/apps/backend/src/lib/business.generated.ts` | built in `dist/backend/`, not synced yet |
 
 The website builds from its own copy and never reads a path outside `website/` (Cloudflare Pages builds from that folder). Its

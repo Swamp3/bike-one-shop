@@ -1,4 +1,5 @@
 import { COMPANY } from "@lib/data/company"
+import { STORES } from "@lib/data/stores"
 import { convertToLocale } from "@lib/util/money"
 import {
   getBuildBaseItem,
@@ -355,10 +356,16 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           >
             {COMPANY.email}
           </a>{" "}
-          oder ruf an unter{" "}
-          <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`} className={LINK}>
-            {COMPANY.phone}
-          </a>
+          oder ruf in einer Filiale an:{" "}
+          {STORES.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && ", "}
+              {s.name}{" "}
+              <a href={`tel:${s.phoneTel}`} className={LINK}>
+                {s.phone}
+              </a>
+            </span>
+          ))}
           . Bitte nenne dabei deine Bestellnummer.
         </p>
       </div>

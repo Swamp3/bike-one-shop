@@ -1705,3 +1705,18 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
 - Open: 2.4 (type scale and radius ratchet), the hero text on the photo (no scrim, fails
   in both versions), the owner's look at `backend/apps/storefront/review/design-stage2/`
   (git-ignored), and `next lint`'s 11 older errors (untouched files).
+
+### Task 19 — One source for store and company facts (`business-data/`)
+
+Plan: `.working-files/single-source-data/plan.md`.
+
+- Done 2026-11-30 (steps 1-3; not pushed): `business-data/` holds company, stores, regular and
+  special hours; `make data-sync` copies the generated module into the website and the shop
+  (`src/lib/data/business.generated.ts`).
+  Shop: `stores.ts`, `company.ts`, footer, picker, `/standorte`, `/kontakt` read it, special
+  hours from today (Europe/Berlin) up to 60 days ahead; the (main) pages render per request
+  (the layout reads cookies), so special hours follow the date without a deploy. Website links
+  (Impressum, Datenschutz, Termin buchen) by `NEXT_PUBLIC_SITE_ENV=dev|prod` (default dev).
+  `npm run design` fails on a stale copy or a store fact written as a literal in `src/`.
+- Company phone: none exists (owner); legal texts and the printed order use the Oldenburg
+  (seat) store number, the order help text both store numbers. Reviewer to confirm.

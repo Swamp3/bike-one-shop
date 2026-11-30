@@ -140,6 +140,11 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp # or agent 
 - Use the `bo-*` Tailwind classes or `var(--...)`, `font-heading` / `font-sans`, and `tabular-nums` for prices; no hex or `rgb()` in `src/`, no Google fonts (`next/font/local` in `src/app/layout.tsx`). The `--bo-*` variables are aliases kept for older components.
 - `npm run design` (also the first step of `npm run lint`, and `make shop-design`) fails on a changed copy, a Google font, or more hard-coded colours than `apps/storefront/design-baseline.json`; when the count drops, lower the baseline.
 
+## Store and company facts
+
+- Addresses, phones, e-mails, opening and special hours, company and register data, and the website/shop origins come from `../business-data/` (repo root). `apps/storefront/src/lib/data/business.generated.ts` is a synced copy: never edit them; change `business-data/data/*.json`, then `make data-sync`. Read them through `lib/data/stores.ts` / `company.ts`; never write such a fact as a literal (`npm run design` fails).
+- The shop links the website by `NEXT_PUBLIC_SITE_ENV` (`prod` on the production shop, otherwise dev).
+
 ## Common Mistakes
 
 - Running storefront commands without checking that `apps/storefront/` exists.

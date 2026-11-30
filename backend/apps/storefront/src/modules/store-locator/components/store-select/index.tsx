@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react"
 
-import { PREFERRED_STORE_STORAGE_KEY, STORES } from "@lib/data/stores"
+import {
+  hoursRows,
+  PREFERRED_STORE_STORAGE_KEY,
+  specialLines,
+  STORES,
+} from "@lib/data/stores"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { clx } from "@modules/common/components/ui"
 import StoreMap from "@modules/store-locator/components/store-map"
@@ -88,10 +93,27 @@ const StoreSelect = () => {
                 <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
                   {s.address}
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-bo-ink-faint">
-                  <ClockIcon className="h-[13px] w-[13px] shrink-0" />
-                  {s.hours}
+                <div className="mt-1.5 flex items-start gap-1.5 text-[12px] text-bo-ink-faint">
+                  <ClockIcon className="mt-[2px] h-[13px] w-[13px] shrink-0" />
+                  <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 tabular-nums">
+                    {hoursRows(s).map((r) => (
+                      <div key={r.days} className="contents">
+                        <dt>{r.days}</dt>
+                        <dd className="m-0">{r.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
+                {specialLines(s).length > 0 && (
+                  <div className="mt-1.5 text-[12px] text-bo-ink-muted">
+                    <div className="font-semibold">Abweichende Öffnungszeiten</div>
+                    <ul className="m-0 list-none p-0 tabular-nums">
+                      {specialLines(s).map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="mt-1 text-[12px] text-bo-ink-faint">
                   {s.phone} · {s.email}
                 </div>

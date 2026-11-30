@@ -1,5 +1,10 @@
-// Impressum and Datenschutzerklärung still live on the old WordPress site.
-// If bike-one.org goes away, move both pages into the shop and change the
-// URLs here (single place).
-export const IMPRESSUM_URL = "https://bike-one.org/impressum/"
-export const DATENSCHUTZ_URL = "https://bike-one.org/datenschutz/"
+import { SITES } from "./business.generated"
+
+// NEXT_PUBLIC_SITE_ENV=prod links the production website; anything else (unset
+// included) the dev one, so a forgotten variable never points a dev shop at production.
+export const WEBSITE_URL =
+  SITES.website[process.env.NEXT_PUBLIC_SITE_ENV === "prod" ? "prod" : "dev"]
+
+// Impressum and Datenschutzerklärung live on the website (website/).
+export const IMPRESSUM_URL = `${WEBSITE_URL}/impressum/`
+export const DATENSCHUTZ_URL = `${WEBSITE_URL}/datenschutz/`
