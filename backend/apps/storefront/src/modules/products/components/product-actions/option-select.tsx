@@ -23,7 +23,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-y-2.5">
-      <span className="font-heading text-bo-base font-semibold uppercase tracking-wide">
+      <span className="font-heading text-bo-base font-bold uppercase tracking-wide">
         {title}
       </span>
       <div

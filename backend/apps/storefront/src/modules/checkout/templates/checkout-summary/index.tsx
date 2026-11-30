@@ -54,14 +54,14 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         })}
       >
         <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-          <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+          <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
             Bestellübersicht
           </div>
           <ItemsPreviewTemplate cart={cart} />
           <div className="my-3 border-t border-bo-line" />
           <CartTotals totals={cart} itemCount={itemCount} />
           <div className="mt-4 border-t border-bo-line pt-4">
-            <div className="mb-2 font-heading text-bo-2 font-semibold uppercase tracking-wide text-bo-ink-muted">
+            <div className="mb-2 font-heading text-bo-2 font-bold uppercase tracking-wide text-bo-ink-muted">
               Gutscheincode
             </div>
             <DiscountCode cart={cart} />

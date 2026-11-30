@@ -97,7 +97,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals, itemCount }) => {
           </div>
         )}
       </div>
-      <div className="mt-2 flex items-baseline justify-between border-t border-bo-line pt-3 font-heading text-bo-8 font-semibold">
+      <div className="mt-2 flex items-baseline justify-between border-t border-bo-line pt-3 font-heading text-bo-8 font-bold">
         <span>Gesamt inkl. MwSt.</span>
         <span
           className="tabular-nums tabular-nums"

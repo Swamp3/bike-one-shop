@@ -28,7 +28,7 @@ export default function TransferRequestForm() {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
+        <h3 className="m-0 mb-1 text-bo-8">
           Bestellung übertragen
         </h3>
         <p className="m-0 text-bo-2 text-bo-ink-muted">

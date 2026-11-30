@@ -69,7 +69,7 @@ const ProductTemplate = ({
                 {product.collection.title}
               </div>
             )}
-            <h1 className="m-0 font-heading text-bo-11 font-semibold md:text-bo-h2">
+            <h1 className="m-0">
               {product.title}
             </h1>
 
@@ -138,7 +138,7 @@ const ProductTemplate = ({
         </div>
 
       <section className="px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
+        <h2 className="m-0 mb-4">
           Technische Daten
         </h2>
         <BikeOneSpecTable product={product} />
@@ -150,7 +150,7 @@ const ProductTemplate = ({
 
       {product.description && (
         <section className="px-4 py-7 md:px-6 md:py-9">
-          <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
+          <h2 className="m-0 mb-4">
             Produktbeschreibung
           </h2>
           <p className="max-w-[70ch] whitespace-pre-line text-bo-base leading-relaxed text-bo-ink-muted">
@@ -160,7 +160,7 @@ const ProductTemplate = ({
       )}
 
       <section id="versand" className="scroll-mt-24 px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
+        <h2 className="m-0 mb-4">
           Versand &amp; Rückgabe
         </h2>
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
@@ -196,7 +196,7 @@ const ProductTemplate = ({
               key={item.title}
               className="rounded border border-bo-line bg-bo-surface p-3.5"
             >
-              <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
+              <h3 className="m-0 mb-1 text-bo-8">
                 {item.title}
               </h3>
               <p className="m-0 text-bo-2 leading-relaxed text-bo-ink-muted">
@@ -208,7 +208,7 @@ const ProductTemplate = ({
       </section>
 
       <section className="px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
+        <h2 className="m-0 mb-4">
           Das könnte dir auch gefallen
         </h2>
         <Suspense fallback={null}>

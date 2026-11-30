@@ -27,7 +27,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
         <p className="m-0 mb-0.5 text-bo-base text-bo-ink-faint">
           Hallo, {customer.first_name} 👋
         </p>
-        <h1 className="m-0 font-heading text-bo-11 font-semibold leading-tight md:text-bo-h2">
+        <h1 className="m-0">
           Mein Konto
         </h1>
       </div>

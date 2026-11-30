@@ -15,7 +15,7 @@ export default function StandortePage() {
       <PlpBreadcrumb items={[{ label: "Start", href: "/" }, { label: "Standorte" }]} />
 
       <div className="px-4 pt-3.5 md:px-6">
-        <h1 className="m-0 font-heading text-bo-11 font-semibold leading-tight md:text-bo-h2">
+        <h1 className="m-0">
           Standorte
         </h1>
         <p className="mt-1.5 max-w-[60ch] text-bo-base leading-relaxed text-bo-ink-muted">

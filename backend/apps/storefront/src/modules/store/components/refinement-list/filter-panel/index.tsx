@@ -51,7 +51,7 @@ const Group = ({
     open={open}
     className="group/facet mb-2 rounded border border-bo-line bg-bo-surface"
   >
-    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded px-3.5 py-3 font-heading text-bo-base font-semibold uppercase tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-bo-accent [&::-webkit-details-marker]:hidden">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded px-3.5 py-3 font-heading text-bo-base font-bold uppercase tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-bo-accent [&::-webkit-details-marker]:hidden">
       <span>
         {title}
         {selectedCount > 0 && (

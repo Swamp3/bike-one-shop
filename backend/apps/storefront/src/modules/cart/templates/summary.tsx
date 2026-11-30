@@ -29,7 +29,7 @@ const Summary = ({ cart }: SummaryProps) => {
   return (
     <aside className="flex flex-col gap-3">
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 flex items-center justify-between font-heading text-bo-base font-semibold uppercase tracking-wide">
+        <div className="mb-3 flex items-center justify-between font-heading text-bo-base font-bold uppercase tracking-wide">
           Lieferart
         </div>
         <div className="flex items-start gap-2.5 rounded border-[1.5px] border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] p-3">
@@ -74,14 +74,14 @@ const Summary = ({ cart }: SummaryProps) => {
       </div>
 
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+        <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
           Gutscheincode
         </div>
         <DiscountCode cart={cart} />
       </div>
 
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+        <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
           Zwischensumme
         </div>
         <CartTotals totals={cart} itemCount={itemCount(cart)} />

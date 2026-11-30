@@ -31,7 +31,7 @@ const StepCard = ({
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2
           className={clx(
-            "m-0 flex items-center gap-2 font-heading text-bo-base font-semibold uppercase tracking-wide",
+            "m-0 flex items-center gap-2 text-bo-8",
             { "text-bo-ink-faint": !isOpen && !done }
           )}
         >

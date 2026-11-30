@@ -21,7 +21,7 @@ const ConfirmationHero = ({ order }: { order: HttpTypes.StoreOrder }) => {
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </div>
-      <h1 className="m-0 mb-1.5 font-heading text-bo-10 font-semibold">
+      <h1 className="m-0 mb-1.5">
         Danke für deine Bestellung!
       </h1>
       <div className="tabular-nums text-bo-base text-bo-ink-muted">

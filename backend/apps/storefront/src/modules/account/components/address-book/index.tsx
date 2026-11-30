@@ -34,7 +34,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
   return (
     <div className="mt-3 rounded-xl border border-bo-line bg-bo-surface p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="m-0 font-heading text-bo-base font-semibold">
+        <h3 className="m-0 text-bo-8">
           Adressbuch
         </h3>
         <AccountSecondaryButton small onClick={() => setAdding((v) => !v)}>

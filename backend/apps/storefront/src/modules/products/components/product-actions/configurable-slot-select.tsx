@@ -70,7 +70,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
       className="flex flex-col gap-y-2 rounded border-[1.5px] border-dashed border-bo-line-strong bg-bo-surface-2 p-3"
       data-testid={dataTestId}
     >
-      <span className="font-heading text-bo-base font-semibold uppercase tracking-wide">
+      <span className="font-heading text-bo-base font-bold uppercase tracking-wide">
         {slot.slot}
         <span className="ml-1.5 tabular-nums text-bo-1 font-normal normal-case text-bo-ink-faint">
           — Komponente wechseln

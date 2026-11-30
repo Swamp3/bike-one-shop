@@ -33,15 +33,31 @@
 }
 
 @layer base {
-  /* Body text like the website (guidelines 2, owner decision 12a): --text-base, line height 1.6. */
+  /* The website's type roles (guidelines 2, owner decision 12a): body --text-base / 1.6, headings Space Grotesk 700.
+     A heading takes its size from its level; a class on it only for a deliberate other role. */
   body {
     font-size: var(--text-base);
     line-height: 1.6;
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply font-heading;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: var(--text-h1);
+  }
+  h2 {
+    font-size: var(--text-h2);
+  }
+  h3 {
+    font-size: var(--text-9);
   }
 }
 

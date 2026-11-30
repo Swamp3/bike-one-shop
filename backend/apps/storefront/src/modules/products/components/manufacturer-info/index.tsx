@@ -58,7 +58,7 @@ export default function ManufacturerInfo({
 
   return (
     <section className="px-4 py-7 md:px-6 md:py-9" data-testid="manufacturer-info">
-      <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
+      <h2 className="m-0 mb-4">
         Herstellerinformationen
       </h2>
       <table className="w-full border-collapse text-bo-base">
@@ -75,7 +75,7 @@ export default function ManufacturerInfo({
       </table>
       {safety && (
         <div className="mt-4 max-w-[70ch]">
-          <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
+          <h3 className="m-0 mb-1 text-bo-8">
             Sicherheitshinweise
           </h3>
           <p className="m-0 whitespace-pre-line text-bo-base leading-relaxed text-bo-ink-muted">

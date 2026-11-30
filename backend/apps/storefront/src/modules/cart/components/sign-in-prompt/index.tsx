@@ -4,7 +4,7 @@ const SignInPrompt = () => {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bo-line bg-bo-surface p-4">
       <div>
-        <p className="m-0 font-heading text-bo-base font-semibold">
+        <p className="m-0 font-heading text-bo-base font-bold">
           Bereits Kunde bei BikeOne?
         </p>
         <p className="m-0 text-bo-base text-bo-ink-muted">

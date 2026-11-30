@@ -150,7 +150,7 @@ const RefinementList = ({
         aria-label="Filter"
         className="hidden md:sticky md:top-[100px] md:block md:max-h-[calc(100vh-110px)] md:w-[250px] md:shrink-0 md:overflow-y-auto md:pb-4 md:pr-1"
       >
-        <h2 className="m-0 mb-3 font-heading text-bo-7 font-semibold">
+        <h2 className="m-0 mb-3 text-bo-8">
           Filter
         </h2>
         <FilterPanel {...panelProps} />
@@ -209,7 +209,7 @@ const RefinementList = ({
         }`}
       >
         <div className="flex items-center justify-between border-b border-bo-line px-4 py-3.5">
-          <h2 className="m-0 font-heading text-bo-7 font-semibold">
+          <h2 className="m-0 text-bo-8">
             Filter
           </h2>
           <button

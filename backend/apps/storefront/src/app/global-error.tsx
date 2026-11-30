@@ -11,7 +11,7 @@ export default function GlobalError({
     <html lang="en">
       <body>
         <div className="flex flex-col gap-4 items-center justify-center min-h-screen">
-          <h1 className="text-2xl font-semibold">Something went wrong</h1>
+          <h1>Something went wrong</h1>
           <p className="text-sm text-gray-500">
             An unexpected error occurred. Please try again.
           </p>

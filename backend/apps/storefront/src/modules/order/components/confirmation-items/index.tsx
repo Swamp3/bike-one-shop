@@ -31,7 +31,7 @@ const ConfirmationItems = ({ order }: { order: HttpTypes.StoreOrder }) => {
         />
       </div>
       <div className="min-w-0 flex-1 text-bo-base">
-        <p className="m-0 truncate font-medium leading-tight">
+        <p className="m-0 truncate font-semibold leading-tight">
           {item.product_title}
         </p>
         {item.variant_title && (

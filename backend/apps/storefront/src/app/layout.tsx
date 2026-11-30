@@ -6,11 +6,9 @@ import "styles/globals.css"
 
 // Brand fonts: the design system's German-only cuts (synced copies), self-hosted. next/font hashes the family
 // names and adds an Arial fallback scaled to each font's metrics (adjustFontFallback), so the swap barely moves text.
+// Space Grotesk only in 700: headings and every other display text use 700 like the website (owner decision 2026-11-30).
 const display = localFont({
-  src: [
-    { path: "../styles/design-system/fonts/space-grotesk-de-600.woff2", weight: "600" },
-    { path: "../styles/design-system/fonts/space-grotesk-de-700.woff2", weight: "700" },
-  ],
+  src: [{ path: "../styles/design-system/fonts/space-grotesk-de-700.woff2", weight: "700" }],
   variable: "--font-brand-display",
   display: "swap",
 })

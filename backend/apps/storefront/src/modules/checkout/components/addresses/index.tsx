@@ -70,7 +70,7 @@ const Addresses = ({
 
           {!sameAsBilling && (
             <div className="mt-6">
-              <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+              <div className="mb-3 font-heading text-bo-base font-bold uppercase tracking-wide">
                 Rechnungsadresse
               </div>
               <BillingAddress cart={cart} />

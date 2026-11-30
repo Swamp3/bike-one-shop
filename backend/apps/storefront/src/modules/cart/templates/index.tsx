@@ -13,7 +13,7 @@ const CartTemplate = ({
 }) => {
   return (
     <div className="content-container py-6 md:py-8" data-testid="cart-container">
-      <h1 className="m-0 mb-4 font-heading text-bo-11 font-semibold md:text-bo-h2">
+      <h1 className="m-0 mb-4">
         Warenkorb
       </h1>
 

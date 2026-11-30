@@ -25,7 +25,7 @@ export default async function Footer() {
       {process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === "true" && (
         <div className="border-b border-bo-line bg-bo-surface-2 px-4 py-6 md:flex md:items-center md:gap-10 md:px-6 md:py-8">
           <div>
-            <h3 className="mb-1 font-heading text-lg font-semibold md:text-bo-8">
+            <h3 className="mb-1">
               Neuigkeiten, bevor sie im Laden stehen
             </h3>
             <p className="mb-3.5 max-w-[48ch] text-bo-base text-bo-ink-muted md:mb-0">

@@ -28,8 +28,8 @@ type OrderDetailsTemplateProps = {
 
 const CARD =
   "rounded-xl border border-bo-line bg-bo-surface p-5 print:break-inside-avoid print:rounded-none print:border-0 print:border-t print:border-black print:bg-transparent print:px-0 print:py-3"
-const CARD_TITLE =
-  "m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide"
+// card title role (--text-8); size, family and weight otherwise come from the h2 base style
+const CARD_TITLE = "m-0 mb-3 text-bo-8"
 const LINK = "underline underline-offset-2 hover:text-bo-ink"
 
 type Address = HttpTypes.StoreOrderAddress
@@ -106,7 +106,7 @@ const ItemRow = ({
         />
       </div>
       <div className="min-w-0 flex-1 text-bo-base">
-        <p className="m-0 font-medium leading-tight">
+        <p className="m-0 font-semibold leading-tight">
           {item.product_handle ? (
             <LocalizedClientLink
               href={`/products/${item.product_handle}`}
@@ -237,7 +237,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
         </p>
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
-            <h1 className="m-0 font-heading text-bo-9 font-semibold leading-tight md:text-bo-11">
+            <h1 className="m-0">
               Bestellung{" "}
               <span className="tabular-nums" data-testid="order-id">
                 #{order.display_id}

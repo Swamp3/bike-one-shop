@@ -19,7 +19,7 @@ const BuildGroupCard = ({ title, children }: BuildGroupCardProps) => {
         <span className="inline-flex h-[18px] shrink-0 items-center rounded-full bg-bo-accent-strong px-2 tabular-nums text-bo-1 font-bold uppercase tracking-wide text-bo-accent-ink">
           Custom-Build
         </span>
-        <span className="truncate font-heading text-bo-2 font-semibold">
+        <span className="truncate font-heading text-bo-2 font-bold">
           {title}
         </span>
       </div>

@@ -19,7 +19,7 @@ const Register = ({ setCurrentView }: Props) => {
 
   return (
     <div className="w-full max-w-sm" data-testid="register-page">
-      <h1 className="m-0 mb-1.5 font-heading text-bo-9 font-semibold">
+      <h1 className="m-0 mb-1.5">
         Konto erstellen
       </h1>
       <p className="mb-6 text-bo-base text-bo-ink-muted">

@@ -92,7 +92,7 @@ export default function BikeOneProductCard({
         <div className="h-[15px] truncate tabular-nums text-bo-1 uppercase leading-[15px] tracking-wide text-bo-ink-faint">
           {product.collection?.title}
         </div>
-        <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-bo-base font-medium leading-tight">
+        <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-bo-base font-bold leading-tight md:text-bo-8">
           {product.title}
         </p>
         <div className="h-[18px] truncate text-bo-2 leading-[18px] text-bo-ink-muted">
@@ -100,7 +100,7 @@ export default function BikeOneProductCard({
             ? `${groupsets.length} Ausstattungen`
             : groupsets[0]}
         </div>
-        <div className="mt-auto min-h-[28px] pt-1.5 text-bo-base font-extrabold leading-[22px] tabular-nums">
+        <div className="mt-auto min-h-[28px] pt-1.5 text-bo-base font-bold leading-[22px] tabular-nums">
           {cheapestPrice && (
             <>
               {hasPriceRange && (

@@ -51,7 +51,7 @@ const PersonalDataCard = ({ customer }: { customer: HttpTypes.StoreCustomer }) =
 
   return (
     <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-      <h3 className="m-0 mb-3 font-heading text-bo-base font-semibold">
+      <h3 className="m-0 mb-3 text-bo-8">
         Persönliche Daten
       </h3>
       <form

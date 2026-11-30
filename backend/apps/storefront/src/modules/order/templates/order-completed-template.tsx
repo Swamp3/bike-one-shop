@@ -70,7 +70,7 @@ export default async function OrderCompletedTemplate({
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 text-bo-8">
             Bestellübersicht
           </h2>
           <ConfirmationItems order={order} />
@@ -92,21 +92,21 @@ export default async function OrderCompletedTemplate({
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 text-bo-8">
             Lieferung
           </h2>
           <ConfirmationShipping order={order} />
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 text-bo-8">
             Zahlung
           </h2>
           <PaymentDetails order={order} />
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-2 font-heading text-bo-base font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-2 text-bo-8">
             Rückgabe &amp; Umtausch
           </h2>
           <p className="m-0 text-bo-base leading-relaxed text-bo-ink-muted">

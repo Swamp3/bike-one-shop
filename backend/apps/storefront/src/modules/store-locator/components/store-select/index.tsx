@@ -87,7 +87,7 @@ const StoreSelect = () => {
                 className="mt-0.5 h-[17px] w-[17px] shrink-0 accent-bo-accent"
               />
               <div className="min-w-0 flex-1">
-                <div className="font-heading text-bo-base font-semibold">
+                <div className="font-heading text-bo-base font-bold">
                   {s.name}
                 </div>
                 <div className="mt-0.5 text-bo-2 text-bo-ink-muted">

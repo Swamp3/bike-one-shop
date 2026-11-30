@@ -73,7 +73,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           />
         </LocalizedClientLink>
         <div className="min-w-0 flex-1">
-          <p className="m-0 truncate font-medium leading-tight">
+          <p className="m-0 truncate font-semibold leading-tight">
             {item.product_title}
           </p>
           {item.variant_title && (
@@ -115,7 +115,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         )}
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
-          className="m-0 font-heading text-bo-base font-medium leading-tight hover:text-bo-accent-strong"
+          className="m-0 font-heading text-bo-base font-bold leading-tight hover:text-bo-accent-strong"
           data-testid="product-title"
         >
           {item.product_title}
@@ -173,7 +173,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                 / Stk.
               </span>
             )}
-            <span className="tabular-nums text-bo-base font-extrabold tabular-nums">
+            <span className="tabular-nums text-bo-base font-bold tabular-nums">
               {convertToLocale({
                 amount: item.total ?? 0,
                 currency_code: currencyCode,

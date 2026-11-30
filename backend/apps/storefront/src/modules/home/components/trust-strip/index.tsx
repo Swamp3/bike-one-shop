@@ -57,7 +57,7 @@ const TrustStrip = () => {
               {item.icon}
             </div>
             <div>
-              <h3 className="m-0 mb-0.5 font-heading text-bo-base font-semibold">
+              <h3 className="m-0 mb-0.5 text-bo-8">
                 {item.title}
               </h3>
               <p className="m-0 text-bo-2 leading-relaxed text-bo-ink-muted">

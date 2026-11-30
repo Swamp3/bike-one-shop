@@ -47,7 +47,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
           </div>
         </div>
         <StatusPill status={status} />
-        <span className="whitespace-nowrap tabular-nums text-bo-base font-extrabold">
+        <span className="whitespace-nowrap tabular-nums text-bo-base font-bold">
           {convertToLocale({ amount: order.total, currency_code: order.currency_code })}
         </span>
         <ChevronIcon
