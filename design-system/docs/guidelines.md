@@ -19,8 +19,8 @@ Dieses Dokument erklärt, wann man was benutzt. Es wiederholt keine Werte, die d
 
 | Rolle | Token | Schrift | Gewichte im Einsatz | Wo |
 | --- | --- | --- | --- | --- |
-| Display | `--font-display` | Space Grotesk | 700 (Website). 600 liegt im Paket, ist unbenutzt (Shop) | h1 bis h4, Eyebrow, Navigation, Markenliste, Spaltentitel |
-| Fließtext | `--font-body` | Inter | 400 (Text), 700 (Buttons, `<strong>`, Öffnungszeiten-Labels). 600 liegt im Paket, ist unbenutzt (Shop) | Absätze, Buttons, Formulare |
+| Display | `--font-display` | Space Grotesk | 700 in Website und Shop (Entscheidung des Inhabers, 2026-11-30: Überschriften möglichst gleich). 600 liegt im Paket und wird nicht für Überschriften benutzt; 500 wird nicht ausgeliefert und nie verlangt | h1 bis h4, Eyebrow, Navigation, Markenliste, Spaltentitel, Produkttitel |
+| Fließtext | `--font-body` | Inter | 400 (Text), 700 (Buttons, `<strong>`, Öffnungszeiten-Labels). 600 nur, wo eine Abstufung zwischen 400 und 700 nötig ist (Shop: Navigation, Preise) | Absätze, Buttons, Formulare |
 | Mono | `--font-mono` | keine geladene Schrift, nur der Systemstack | nicht benutzt | Platz ist reserviert |
 | Ziffern | `--font-numeric` | `tabular-nums` | | Preise, Uhrzeiten, Öffnungszeiten, Tabellen |
 
@@ -320,6 +320,23 @@ Don't: keine Anglizismen, wo ein deutsches Wort geläufig ist; keine Ausrufezeic
 | Umbenennung, Entfernung oder eine Änderung, die Besucher sehen (Schrift, Farbe, Radius) | Major |
 
 7. Mit dem Dunkel-Schema: `tokens-dark.css` in die Sync-Liste, Theme-Schalter mit `data-theme`, jede Seite in Dunkel prüfen, Dunkel-Paare in den Check der App, `theme-color` für Dunkel, Entscheidung festhalten (README, Abschnitt "Dark scheme").
+
+## 12a. Shop: Entscheidungen des Inhabers (2026-11-30)
+
+Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Website, gilt diese Liste; Details und die gemessenen Unterschiede:
+`.working-files/design-system/gap-analysis.md`.
+
+| Thema | Entscheidung |
+| --- | --- |
+| Fuß | dunkel wie die Website (Rezept "Dunkle Chrome"), auch im Shop |
+| Kopf | dunkel; die Kategorie-Leiste unter dem Kopf ist ebenfalls dunkle Chrome (`--header-bg`, Text `--header-text`, aktive Kategorie mit dem `--accent`-Balken wie im Website-Menü) |
+| Grundschrift | dieselbe Skala wie die Website: Fließtext `--text-base` (16 px), Nebentext nicht unter `--text-1`. Wird es auf Listen- und Checkout-Seiten zu groß, wird später nachjustiert (dann als Entscheidung hier) |
+| Überschriften | Space Grotesk 700 wie auf der Website, dieselben Rollen (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, Kartentitel `--text-8`) |
+| Breite | Listen- und Katalogseiten (Produktliste, Kategorie, Suche) nutzen die volle Breite mit dem Seitenrand des Shops; Inhaltsseiten (Standorte, Rechtliches, Konto) den Container `--container` |
+| Ecken | nur `--radius`, `--radius-lg`, `--radius-pill`; Buttons nie eckig |
+| Buttons | Rezept aus Abschnitt 6, Beschriftung ohne Schlusspunkt |
+| Link zur Website | Logo führt zur Shop-Startseite; ein sichtbarer Link "Service & Termine" im Kopf, im mobilen Menü und im Fuß führt zur Website (Plan: `.working-files/shop-hero-and-website-link/plan.md`) |
+| Hero | dasselbe Foto und dieselbe Abdunklung wie die Website (Poster des Films, auf dem Handy der Hochformat-Ausschnitt) |
 
 ## 13. Offene Punkte (Inhaber)
 
