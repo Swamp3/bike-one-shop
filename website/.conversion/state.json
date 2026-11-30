@@ -807,6 +807,15 @@
       "reason": "a returning visitor should not download or even revalidate 0.5 MiB on every page view; a re-encode takes up to a day to reach a returning visitor",
       "costIfWrong": "a replaced film is served from the browser cache for up to a day; rename the files to bust it",
       "date": "2026-11-27"
+    },
+    {
+      "id": "d86",
+      "topic": "BikeOne icon set replaces the WordPress favicon",
+      "choice": "public/favicon.ico is a real ICO with 16, 32 and 48 px images of the red 1 on black (a tight crop of src/assets/brand/icon.png with the white N sliver masked out: the full wordmark is mush at 16 px); public/icon-192.png and icon-512.png are the full wordmark on black, opaque, square; apple-touch-icon.png (180x180) stays. Base.astro links /favicon.ico?v=2 (sizes 48x48), /icon-192.png (type, sizes 192x192) and the apple-touch-icon; the new icon paths get the one-day cache rule in public/_headers and the headers check asserts them. The old favicon.ico was the WordPress W (80x80 PNG under an .ico name, copied in by the import)",
+      "default": "the WordPress favicon with one bare link rel=icon",
+      "reason": "visitors saw the WordPress W in the tab; the query string and the new PNG names beat the days browsers and Google cache a favicon",
+      "costIfWrong": "a mark a designer may replace later (docs/TODO.md); browsers that already cached the old icon keep it for days, purge /favicon.ico and /apple-touch-icon.png in Cloudflare after the deploy",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},
