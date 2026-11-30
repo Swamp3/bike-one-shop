@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "sync": "node scripts/sync.mjs --app website && node scripts/sync.mjs --app storefront",
+    "sync": "node scripts/sync.mjs --app website && node scripts/sync.mjs --app storefront && node scripts/sync.mjs --app backend",
     "test": "node --test \"test/**/*.test.mjs\""
   }
 }

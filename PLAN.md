@@ -1710,13 +1710,17 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
 
 Plan: `.working-files/single-source-data/plan.md`.
 
-- Done 2026-11-30 (steps 1-3; not pushed): `business-data/` holds company, stores, regular and
-  special hours; `make data-sync` copies the generated module into the website and the shop
-  (`src/lib/data/business.generated.ts`).
+- Done 2026-11-30 (steps 1-4; not pushed): `business-data/` holds company, stores, regular and
+  special hours; `make data-sync` copies the generated module into the website, the shop
+  (`src/lib/data/business.generated.ts`) and the backend (`src/lib/business.generated.ts`).
   Shop: `stores.ts`, `company.ts`, footer, picker, `/standorte`, `/kontakt` read it, special
   hours from today (Europe/Berlin) up to 60 days ahead; the (main) pages render per request
   (the layout reads cookies), so special hours follow the date without a deploy. Website links
   (Impressum, Datenschutz, Termin buchen) by `NEXT_PUBLIC_SITE_ENV=dev|prod` (default dev).
   `npm run design` fails on a stale copy or a store fact written as a literal in `src/`.
+- Backend: the order and activation e-mails take company and seller data from the module, the
+  seed its stock locations (`src/lib/store-locations.ts`); `make sync-locations` updates the
+  stock locations of an existing database (address, phone, `metadata.email`, matched by name;
+  never creates or deletes). Not yet run against the dev database.
 - Company phone: none exists (owner); legal texts and the printed order use the Oldenburg
   (seat) store number, the order help text both store numbers. Reviewer to confirm.

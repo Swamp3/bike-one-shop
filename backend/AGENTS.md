@@ -142,7 +142,8 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp # or agent 
 
 ## Store and company facts
 
-- Addresses, phones, e-mails, opening and special hours, company and register data, and the website/shop origins come from `../business-data/` (repo root). `apps/storefront/src/lib/data/business.generated.ts` is a synced copy: never edit them; change `business-data/data/*.json`, then `make data-sync`. Read them through `lib/data/stores.ts` / `company.ts`; never write such a fact as a literal (`npm run design` fails).
+- Addresses, phones, e-mails, opening and special hours, company and register data, and the website/shop origins come from `../business-data/` (repo root). `apps/storefront/src/lib/data/business.generated.ts` and `apps/backend/src/lib/business.generated.ts` are synced copies: never edit them; change `business-data/data/*.json`, then `make data-sync`. Read them through `lib/data/stores.ts` / `company.ts` (storefront) or import the module (backend); never write such a fact as a literal (`npm run design` and the backend unit tests fail).
+- Existing databases do not pick up a changed store address or phone by themselves: `make sync-locations` updates the stock locations (never creates or deletes).
 - The shop links the website by `NEXT_PUBLIC_SITE_ENV` (`prod` on the production shop, otherwise dev).
 
 ## Common Mistakes

@@ -26,6 +26,8 @@ import {
   linkSalesChannelsToStockLocationWorkflow,
   updateProductsWorkflow,
 } from "@medusajs/medusa/core-flows";
+import { STORES } from "../lib/business.generated";
+import { stockLocationInput, stockLocationName } from "../lib/store-locations";
 
 // A generic (non-brand-specific) color name, used when a bike's real current
 // colorway names could not be confirmed against the manufacturer's own site
@@ -213,51 +215,23 @@ export default async function initial_data_seed({
   logger.info("Finished seeding tax regions.");
 
   // Two real BikeOne stores (schema-design.md: "2 fixed physical
-  // locations", not a simplification to revisit later). Addresses/phone
-  // match the storefront footer exactly. `email` has no native
-  // stock_location field yet (that's the not-yet-built `store-profile`
-  // module — see PLAN.md Task 12 §2) so it's stashed in `metadata` for now.
+  // locations", not a simplification to revisit later). Address, phone and
+  // `metadata.email` come from business-data/ (lib/store-locations.ts);
+  // `make sync-locations` brings an existing database up to date.
   logger.info("Seeding stock location data...");
   const { result: stockLocationResult } = await createStockLocationsWorkflow(
     container
   ).run({
     input: {
-      locations: [
-        {
-          name: "BikeOne Oldenburg",
-          address: {
-            address_1: "Rheinstr. 16",
-            city: "Oldenburg",
-            postal_code: "26135",
-            country_code: "de",
-            phone: "0441 984 894 83",
-          },
-          metadata: {
-            email: "OL@bike-one.de",
-          },
-        },
-        {
-          name: "BikeOne Osnabrück",
-          address: {
-            address_1: "Lengericher Landstraße 30",
-            city: "Osnabrück",
-            postal_code: "49078",
-            country_code: "de",
-            phone: "0541 440 952 84",
-          },
-          metadata: {
-            email: "OS@bike-one.de",
-          },
-        },
-      ],
+      locations: STORES.map(stockLocationInput),
     },
   });
-  const oldenburg = stockLocationResult.find(
-    (l) => l.name === "BikeOne Oldenburg"
-  )!;
-  const osnabrueck = stockLocationResult.find(
-    (l) => l.name === "BikeOne Osnabrück"
-  )!;
+  const locationOf = (id: string) =>
+    stockLocationResult.find(
+      (l) => l.name === stockLocationName(STORES.find((s) => s.id === id)!)
+    )!;
+  const oldenburg = locationOf("oldenburg");
+  const osnabrueck = locationOf("osnabrueck");
 
   // Both locations get a fulfillment *provider* link — either one could end
   // up holding the reserved stock for an order (Medusa reserves inventory
