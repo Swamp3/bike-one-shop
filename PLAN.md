@@ -1709,7 +1709,7 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   5.47, ghost 15.94 (need 4.5, h1 3). Screenshots `backend/apps/storefront/review/hero/`.
 - Link to the website (same plan): the logo stays the shop home; "Service & Termine" in the
   desktop header (left of search) and at the top of the mobile menu, the website host in the
-  footer's bottom row, all `WEBSITE_URL` (`NEXT_PUBLIC_SITE_ENV`). `npm run links` checks them on
+  footer's bottom row, all `WEBSITE_URL` (picked by the shop's `NEXT_PUBLIC_BASE_URL`, see below). `npm run links` checks them on
   a running shop (dev and prod origin verified 2026-11-30).
 - Aligned with the website (2026-11-30, owner decisions in `design-system/docs/guidelines.md` 12a; notes
   `.working-files/design-system/notes-stage2-align.md`; this closes 2.4): Tailwind `text-*`/`rounded-*` map onto
@@ -1732,7 +1732,9 @@ Plan: `.working-files/single-source-data/plan.md`.
   Shop: `stores.ts`, `company.ts`, footer, picker, `/standorte`, `/kontakt` read it, special
   hours from today (Europe/Berlin) up to 60 days ahead; the (main) pages render per request
   (the layout reads cookies), so special hours follow the date without a deploy. Website links
-  (Impressum, Datenschutz, Termin buchen) by `NEXT_PUBLIC_SITE_ENV=dev|prod` (default dev).
+  (Impressum, Datenschutz, Termin buchen) follow the shop's `NEXT_PUBLIC_BASE_URL`: the production shop
+  origin links the production website, any other the dev one (was `NEXT_PUBLIC_SITE_ENV` until the
+  legal-security review: a production build without it linked the noindex dev site from Impressum).
   `npm run design` fails on a stale copy or a store fact written as a literal in `src/`.
 - Backend: the order and activation e-mails take company and seller data from the module, the
   seed its stock locations (`src/lib/store-locations.ts`); `make sync-locations` updates the

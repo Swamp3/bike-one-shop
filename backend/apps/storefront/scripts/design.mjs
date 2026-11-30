@@ -11,7 +11,7 @@
 //      in src/ writes a store fact as a literal (phone numbers in any spacing, store e-mails, the streets, opening time ranges):
 //      they come from that module, so a change in business-data/ reaches every page. No allowlist.
 //  (e) no website origin (bike-one.org, bike-one.dev) written in src/: links use WEBSITE_URL (lib/data/legal-links.ts), which
-//      picks the origin by NEXT_PUBLIC_SITE_ENV. Self-check of the rendered links: scripts/check-website-links.mjs.
+//      picks the origin by the shop's own NEXT_PUBLIC_BASE_URL. Self-check of the rendered links: scripts/check-website-links.mjs.
 // No dependency; pure node. Self-check: scripts/check-design.mjs.
 import fs from "node:fs"
 import path from "node:path"

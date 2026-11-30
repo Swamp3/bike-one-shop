@@ -1,14 +1,16 @@
 // `node scripts/check-website-links.mjs [base]` against a running shop (default http://localhost:8000): the header, the mobile menu
-// and the footer link the website origin from business-data/ that NEXT_PUBLIC_SITE_ENV picks (prod, otherwise dev), and so do the
-// Impressum and Datenschutz links. Set NEXT_PUBLIC_SITE_ENV as the server was started. No dependency.
+// and the footer link the website origin from business-data/ that the shop's origin picks (production shop -> production website,
+// any other -> dev website, as src/lib/data/legal-links.ts), and so do the Impressum and Datenschutz links. The shop's origin is
+// NEXT_PUBLIC_BASE_URL as the server was started, otherwise the base fetched. No dependency.
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const { sites } = JSON.parse(fs.readFileSync(path.join(APP, "../../../business-data/data/company.json"), "utf8"))
-const origin = sites.website[process.env.NEXT_PUBLIC_SITE_ENV === "prod" ? "prod" : "dev"]
 const base = (process.argv[2] || "http://localhost:8000").replace(/\/$/, "")
+const shop = new URL(process.env.NEXT_PUBLIC_BASE_URL || base).origin
+const origin = sites.website[shop === new URL(sites.shop.prod).origin ? "prod" : "dev"]
 
 const html = await (await fetch(`${base}/de`)).text()
 const problems = []

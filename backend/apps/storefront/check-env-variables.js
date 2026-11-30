@@ -8,7 +8,7 @@ const requiredEnvs = [
   {
     key: "NEXT_PUBLIC_BASE_URL",
     description:
-      "Public URL of this storefront. Canonical URLs and the sitemap use it.",
+      "Public URL of this storefront. Canonical URLs and the sitemap use it, and it picks the website the shop links: the production shop origin links the production website, any other the dev one (src/lib/data/legal-links.ts).",
   },
   {
     key: "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
@@ -19,17 +19,6 @@ const requiredEnvs = [
 ];
 
 function checkEnvVariables() {
-  // Optional, defaults to dev (src/lib/data/legal-links.ts); a typo must not silently mean dev on production.
-  const siteEnv = process.env.NEXT_PUBLIC_SITE_ENV
-  if (siteEnv && siteEnv !== "dev" && siteEnv !== "prod") {
-    console.error(
-      c.red.bold(
-        `\nNEXT_PUBLIC_SITE_ENV is "${siteEnv}": use dev or prod (unset means dev).\n`
-      )
-    );
-    process.exit(1);
-  }
-
   const missingEnvs = requiredEnvs.filter(function (env) {
     c;
     return !process.env[env.key];

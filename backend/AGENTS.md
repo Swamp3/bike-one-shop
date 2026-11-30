@@ -144,7 +144,7 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp # or agent 
 
 - Addresses, phones, e-mails, opening and special hours, company and register data, and the website/shop origins come from `../business-data/` (repo root). `apps/storefront/src/lib/data/business.generated.ts` and `apps/backend/src/lib/business.generated.ts` are synced copies: never edit them; change `business-data/data/*.json`, then `make data-sync`. Read them through `lib/data/stores.ts` / `company.ts` (storefront) or import the module (backend); never write such a fact as a literal (`npm run design` and the backend unit tests fail).
 - Existing databases do not pick up a changed store address or phone by themselves: `make sync-locations` updates the stock locations (never creates or deletes).
-- The shop links the website by `NEXT_PUBLIC_SITE_ENV` (`prod` on the production shop, otherwise dev) through `WEBSITE_URL` (`lib/data/legal-links.ts`): header "Service & Termine", mobile menu, footer, legal links, hero booking button. `npm run design` rejects a written `bike-one.org`/`.dev` in `src/`; `npm run links -- <base>` checks the rendered links of a running shop.
+- The shop links the website through `WEBSITE_URL`, picked by its own `NEXT_PUBLIC_BASE_URL` (the production shop origin from `business-data/` links the production website, any other origin the dev one) (`lib/data/legal-links.ts`): header "Service & Termine", mobile menu, footer, legal links, hero booking button. `npm run design` rejects a written `bike-one.org`/`.dev` in `src/`; `npm run links -- <base>` checks the rendered links of a running shop.
 
 ## Common Mistakes
 
