@@ -58,13 +58,13 @@ const nodes = [articleNode(origin, { path: postPath(post), headline: d.title, de
   .meta { color: var(--ink-muted); margin: 0 0 var(--space-5); }
   .post :global(.cover-pic), .post :global(.cover) { display: block; width: 100%; }
   .post :global(.cover) { aspect-ratio: 16 / 9; object-fit: cover; height: auto; border-radius: var(--radius-lg); }
-  .prose { max-width: 46rem; margin-top: var(--space-6); font-size: 1.075rem; overflow-wrap: break-word; }
-  .prose :global(h2) { font-size: 1.6rem; margin: var(--space-7) 0 var(--space-3); }
-  .prose :global(h3) { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); }
+  .prose { max-width: 46rem; margin-top: var(--space-6); font-size: var(--text-5); overflow-wrap: break-word; }
+  .prose :global(h2) { font-size: var(--text-11); margin: var(--space-7) 0 var(--space-3); }
+  .prose :global(h3) { font-size: var(--text-8); margin: var(--space-5) 0 var(--space-2); }
   .prose :global(ul) { margin: 0 0 var(--space-4); }
   .prose :global(li) { margin-bottom: var(--space-2); }
   .next { max-width: 46rem; margin-top: var(--space-7); padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
-  .next h2 { font-size: 1.5rem; }
+  .next h2 { font-size: var(--text-10); }
   .cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .more { background: var(--surface); border-block: 1px solid var(--line); padding-block: var(--space-7); }
   .posts { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }

@@ -2,12 +2,14 @@
 // Document shell of every native page: head (fonts, styles, SEO), skip link, header, main landmark, footer.
 import '../styles/fonts.css';
 import '../styles/tokens.css';
+import '../styles/interim-fonts.css';
 import '../styles/base.css';
 import condensed700 from '../assets/fonts/roboto-condensed-de-700.woff2?url';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BLOG_LABEL, SITE_NAME } from '../lib/site.mjs';
+import { tokens } from '../styles/tokens.mjs';
 
 type Preload = { srcset: string; sizes: string; media?: string };
 interface Props {
@@ -32,7 +34,7 @@ const { preload, ...props } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content={tokens['--header-bg']} />
     {/* icons: the ICO holds 16, 32 and 48 px (the red 1); ?v=2 beats the days browsers cache a favicon (decision d86) */}
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />

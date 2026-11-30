@@ -1,0 +1,7 @@
+/* interim until Stage 1c (d96): Roboto. The design system's font tokens are Space Grotesk and Inter, the site still ships Roboto and
+   Roboto Condensed (d36, docs/fonts.md), so these two custom properties pin today's stacks after tokens.css. Stage 1c deletes this file and
+   its import in layouts/Base.astro. The `design` check allows this one marked file to set custom properties, and only these two. */
+:root {
+  --font-display: 'Roboto Condensed', 'Roboto Condensed Fallback', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Roboto', 'Roboto Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
