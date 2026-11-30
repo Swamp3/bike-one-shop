@@ -3,13 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { SITES } from '../../src/lib/business.mjs';
 import { DEV_ORIGIN } from '../dev-origin.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DIST = path.join(ROOT, 'dist');
 export const RELEASE = process.env.PUBLIC_INDEXABLE === 'true';
-export const ORIGIN = RELEASE ? 'https://bike-one.org' : (process.env.SITE_ORIGIN || DEV_ORIGIN).replace(/\/+$/, '');
-export const SHOP = RELEASE ? 'https://shop.bike-one.org/' : 'https://shop.bike-one.dev/';
+export const ORIGIN = RELEASE ? SITES.website.prod : (process.env.SITE_ORIGIN || DEV_ORIGIN).replace(/\/+$/, '');
+export const SHOP = `${RELEASE ? SITES.shop.prod : SITES.shop.dev}/`;
 
 export function need(cond, msg) { if (!cond) { console.error(msg); process.exit(2); } }
 
@@ -52,6 +53,16 @@ export function resolveBuilt(urlPath) {
   }
   const rewrite = rewrites().find((r) => r.from === `/${clean}`);
   return rewrite ? resolveBuilt(rewrite.to) : null;
+}
+
+/** The JS and CSS files of dist/_astro that no page names in a <script src> or <link rel=stylesheet>: they load on demand only
+ *  (today the Leaflet chunk and stylesheet of the store map, decision d102). [{ url: '/_astro/x.js', file, bytes }] */
+export function lazyAssets() {
+  const named = new Set();
+  const isAsset = (n) => (n.tagName === 'script' && attr(n, 'src')) || (n.tagName === 'link' && attr(n, 'rel') === 'stylesheet');
+  for (const p of pages()) for (const n of find(parseHtml(p.file), isAsset)) named.add(attr(n, 'src') ?? attr(n, 'href'));
+  return fs.readdirSync(path.join(DIST, '_astro')).filter((f) => /\.(js|css)$/.test(f)).map((f) => `/_astro/${f}`).filter((url) => !named.has(url))
+    .map((url) => ({ url, file: path.join(DIST, url), bytes: fs.statSync(path.join(DIST, url)).size }));
 }
 
 // --- HTML ---

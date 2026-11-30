@@ -99,7 +99,7 @@ const CartDropdown = ({
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
             {totalItems > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-bo-accent px-[3px] font-mono text-[10px] font-bold text-bo-accent-ink">
+              <span className="absolute -right-1.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-bo-accent-strong px-[3px] tabular-nums text-[10px] font-bold text-bo-accent-ink">
                 {totalItems}
               </span>
             )}

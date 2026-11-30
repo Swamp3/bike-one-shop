@@ -26,7 +26,7 @@ const PaymentDetails = async ({ order }: PaymentDetailsProps) => {
           : getPaymentMethodLabel(payment.provider_id, labelOverrides)}
       </p>
       <p
-        className="m-0 mt-1 font-mono text-bo-ink-muted"
+        className="m-0 mt-1 tabular-nums text-bo-ink-muted"
         data-testid="payment-amount"
       >
         {isStripeLike(payment.provider_id) && payment.data?.card_last4

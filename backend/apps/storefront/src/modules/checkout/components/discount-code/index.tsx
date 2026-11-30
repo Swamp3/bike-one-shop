@@ -72,7 +72,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           type="text"
           placeholder="z. B. BIKEONE10"
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-[7px] border border-bo-line bg-bo-surface px-3 py-2.5 font-mono text-[13.5px] uppercase text-bo-ink placeholder:normal-case placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none"
+          className="min-w-0 flex-1 rounded-[7px] border border-bo-line bg-bo-surface px-3 py-2.5 tabular-nums text-[13.5px] uppercase text-bo-ink placeholder:normal-case placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none"
           data-testid="discount-input"
         />
         <ApplyButton />
@@ -80,7 +80,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
       {errorMessage && (
         <p
-          className="mt-2 text-[12.5px] font-semibold text-bo-accent"
+          className="mt-2 text-[12.5px] font-semibold text-bo-accent-strong"
           data-testid="discount-error-message"
         >
           {errorMessage}
@@ -102,7 +102,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
             >
               <span className="text-bo-ok">
                 <span
-                  className="font-mono font-bold uppercase"
+                  className="tabular-nums font-bold uppercase"
                   data-testid="discount-code"
                 >
                   {promotion.code}
@@ -126,7 +126,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               {!promotion.is_automatic && (
                 <button
                   type="button"
-                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
                   onClick={() => {
                     if (!promotion.code) return
                     removePromotionCode(promotion.code)

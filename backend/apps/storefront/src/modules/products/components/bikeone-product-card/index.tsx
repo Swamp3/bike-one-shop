@@ -81,7 +81,7 @@ export default function BikeOneProductCard({
               {colors.length > MAX_DOTS && (
                 <li
                   aria-hidden
-                  className="font-mono text-[10.5px] text-bo-ink-muted"
+                  className="tabular-nums text-[10.5px] text-bo-ink-muted"
                 >
                   +{colors.length - MAX_DOTS}
                 </li>
@@ -89,7 +89,7 @@ export default function BikeOneProductCard({
             </ul>
           )}
         </div>
-        <div className="h-[15px] truncate font-mono text-[10px] uppercase leading-[15px] tracking-wide text-bo-ink-faint">
+        <div className="h-[15px] truncate tabular-nums text-[10px] uppercase leading-[15px] tracking-wide text-bo-ink-faint">
           {product.collection?.title}
         </div>
         <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-[15px] font-medium leading-tight">

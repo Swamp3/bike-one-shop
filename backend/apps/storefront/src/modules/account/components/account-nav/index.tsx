@@ -71,8 +71,8 @@ const AccountNav = ({
       <LocalizedClientLink
         href="/account/logout"
         className={clx(
-          "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] px-3.5 py-2.5 text-[13px] font-semibold text-bo-accent md:mt-3 md:rounded-none md:border-0 md:border-t md:border-bo-line md:bg-transparent md:px-3 md:pb-0 md:pt-4",
-          route.startsWith("/account/logout") && "bg-bo-accent text-bo-accent-ink md:bg-transparent md:text-bo-accent"
+          "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] px-3.5 py-2.5 text-[13px] font-semibold text-bo-accent-strong md:mt-3 md:rounded-none md:border-0 md:border-t md:border-bo-line md:bg-transparent md:px-3 md:pb-0 md:pt-4",
+          route.startsWith("/account/logout") && "bg-bo-accent-strong text-bo-accent-ink md:bg-transparent md:text-bo-accent-strong"
         )}
       >
         <LogoutIcon />

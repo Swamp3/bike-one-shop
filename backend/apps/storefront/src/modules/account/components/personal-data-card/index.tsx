@@ -92,7 +92,7 @@ const PersonalDataCard = ({ customer }: { customer: HttpTypes.StoreCustomer }) =
           defaultValue={customer.phone ?? ""}
         />
         {state.error && (
-          <p className="m-0 text-[12.5px] text-bo-accent">{state.error}</p>
+          <p className="m-0 text-[12.5px] text-bo-accent-strong">{state.error}</p>
         )}
         <AccountSubmitButton small className="mt-1 self-start">
           Speichern

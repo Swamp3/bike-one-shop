@@ -4,11 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { attr, DIST, find, isMain, nativePages, ORIGIN, parseHtml, RELEASE, report, resolveBuilt, SHOP } from '../lib/dist.mjs';
 
-// Hosts a page may link to (a href only; nothing is requested from them while rendering): the shop, and the two
-// "open in a new page" fallbacks next to the click-to-load embeds.
-const LINK_HOSTS = new Set([new URL(SHOP).host, 'www.etermin.net', 'bike-leasing-calculator.jobrad.org']);
-// Hosts an iframe may point to (click-to-load embeds; the CSP frame-src names the same three).
-const EMBED_HOSTS = new Set(['www.etermin.net', 'www.google.com', 'bike-leasing-calculator.jobrad.org']);
+// Hosts a page may link to (a href only; nothing is requested from them while rendering): the shop, the two
+// "open in a new page" fallbacks next to the click-to-load embeds, and the maps of the store cards and the map's popups
+// (openstreetmap.org, the Google Maps and Apple Maps route links; decision d102).
+const LINK_HOSTS = new Set([new URL(SHOP).host, 'www.etermin.net', 'bike-leasing-calculator.jobrad.org', 'www.openstreetmap.org', 'www.google.com', 'maps.apple.com']);
+// Hosts an iframe may point to (click-to-load embeds; the CSP frame-src names the same two).
+const EMBED_HOSTS = new Set(['www.etermin.net', 'bike-leasing-calculator.jobrad.org']);
 
 const refs = (doc) => {
   const out = [];
@@ -45,7 +46,7 @@ export function run() {
         continue;
       }
       try { target = new URL(value, `${ORIGIN}${page.url}`); } catch { problems.push(`${page.url}: ${kind} ${value} is not a URL`); continue; }
-      if (kind === 'embed') { if (!EMBED_HOSTS.has(target.host)) problems.push(`${page.url}: embed host ${target.host} is not one of the three allowed`); continue; }
+      if (kind === 'embed') { if (!EMBED_HOSTS.has(target.host)) problems.push(`${page.url}: embed host ${target.host} is not one of the two allowed`); continue; }
       if (target.host !== originHost) {
         if (kind === 'a' && LINK_HOSTS.has(target.host)) continue;
         problems.push(`${page.url}: ${kind} to ${target.href}${kind === 'a' ? ' (host not in the link allowlist)' : ' (a third-party request)'}`);

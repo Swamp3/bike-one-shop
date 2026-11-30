@@ -1,76 +1,61 @@
+/* Design tokens: synced copies of design-system/dist (never edit design-system/*, run `npm run design:sync`).
+   The dark scheme is screen only, so print always takes the light values.
+   They come first: Tailwind expands its imports into rules, and an @import after a rule is invalid CSS. */
+@import "./design-system/tokens.css";
+@import "./design-system/tokens-dark.css" screen;
+
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-/* BikeOne design tokens, ported from wireframes/*.html's :root block.
-   --bo-header-* stay constant across light/dark — the header chrome is
-   always dark, matching the wireframe (site header != page theme). */
+/* The components still use the older --bo-* names: aliases of the tokens. */
 :root {
-  --bo-bg: #f8f9fa;
-  --bo-surface: #ffffff;
-  --bo-surface-2: #f1f3f5;
-  --bo-line: #dee2e6;
-  --bo-line-strong: #adb5bd;
-  --bo-ink: #212529;
-  --bo-ink-muted: #495057;
-  --bo-ink-faint: #868e96;
-  --bo-accent: #e63946;
-  --bo-accent-ink: #ffffff;
-  --bo-ok: #2b8a3e;
-  --bo-ok-bg: #ebfbee;
-  --bo-wait: #e67700;
-  --bo-wait-bg: #fff3bf;
-  --bo-header-bg: #121212;
-  --bo-header-text: #ffffff;
-  --bo-header-line: #333333;
-  --bo-header-surface: #1e1e1e;
-  --bo-header-surface-2: #222222;
-  --bo-header-muted: #888888;
+  --bo-bg: var(--bg);
+  --bo-surface: var(--surface);
+  --bo-surface-2: var(--surface-2);
+  --bo-line: var(--line);
+  --bo-line-strong: var(--line-strong);
+  --bo-ink: var(--ink);
+  --bo-ink-muted: var(--ink-muted);
+  --bo-ink-faint: var(--ink-faint);
+  --bo-accent: var(--accent);
+  --bo-accent-ink: var(--accent-ink);
+  --bo-ok: var(--ok);
+  --bo-ok-bg: var(--ok-bg);
+  --bo-wait: var(--wait);
+  --bo-wait-bg: var(--wait-bg);
+  --bo-header-bg: var(--header-bg);
+  --bo-header-text: var(--header-text);
+  --bo-header-line: var(--header-line);
+  --bo-header-surface: var(--header-surface);
+  --bo-header-surface-2: var(--header-surface-2);
+  --bo-header-muted: var(--header-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bo-bg: #121212;
-    --bo-surface: #1e1e1e;
-    --bo-surface-2: #2c2c2c;
-    --bo-line: #3d3d3d;
-    --bo-line-strong: #606060;
-    --bo-ink: #f8f9fa;
-    --bo-ink-muted: #ced4da;
-    --bo-ink-faint: #868e96;
-    --bo-ok: #51cf66;
-    --bo-ok-bg: #193420;
-    --bo-wait: #fcc419;
-    --bo-wait-bg: #3b2d0d;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
   }
 }
 
-:root[data-theme="dark"] {
-  --bo-bg: #121212;
-  --bo-surface: #1e1e1e;
-  --bo-surface-2: #2c2c2c;
-  --bo-line: #3d3d3d;
-  --bo-line-strong: #606060;
-  --bo-ink: #f8f9fa;
-  --bo-ink-muted: #ced4da;
-  --bo-ink-faint: #868e96;
-  --bo-ok: #51cf66;
-  --bo-ok-bg: #193420;
-  --bo-wait: #fcc419;
-  --bo-wait-bg: #3b2d0d;
+@layer components {
+  /* Medusa's txt-* classes name the family "Inter" literally; the shop's Inter is self-hosted under a hashed name. */
+  [class*="txt-"] {
+    @apply font-sans;
+  }
 }
 
 @media print {
   /* Always print light, whatever theme the screen uses. */
   :root:root:root {
-    --bo-bg: #ffffff;
-    --bo-surface: #ffffff;
-    --bo-surface-2: #ffffff;
-    --bo-line: #dee2e6;
-    --bo-line-strong: #adb5bd;
-    --bo-ink: #000000;
-    --bo-ink-muted: #000000;
-    --bo-ink-faint: #333333;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --ink: #000000;
+    --ink-muted: #000000;
+    --ink-faint: #333333;
   }
   body {
     background: #ffffff;

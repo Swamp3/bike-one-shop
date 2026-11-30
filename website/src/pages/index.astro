@@ -109,16 +109,16 @@ const services = [
 </Base>
 
 <style>
-  .hero { position: relative; isolation: isolate; background: var(--header-bg); color: #fff; min-height: min(78vh, 46rem); display: grid; align-items: end; overflow: hidden; }
+  .hero { position: relative; isolation: isolate; background: var(--header-bg); color: var(--header-text); min-height: min(78vh, 46rem); display: grid; align-items: end; overflow: hidden; }
   .hero :global(.bg-pic), .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero :global(.bg) { object-fit: cover; z-index: -2; }
-  .hero :global(.bg-pic) { z-index: -2; } /* a positioned z-index:auto box would paint above the copy and swallow every click on the buttons */
+  .hero :global(.bg) { object-fit: cover; z-index: var(--z-under); }
+  .hero :global(.bg-pic) { z-index: var(--z-under); } /* a positioned z-index:auto box would paint above the copy and swallow every click on the buttons */
   /* the shade is strongest where the text is: from the bottom on a phone, from the bottom left on a wide screen, so the photo stays visible */
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #12121250 0%, #121212bb 50%, #121212f0 100%); }
-  @media (min-width: 48rem) { .hero::after { background: linear-gradient(90deg, #121212e6 0%, #121212b3 38%, #12121233 75%), linear-gradient(180deg, #12121233 0%, #1212121f 35%, #121212d9 100%); } }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: var(--z-shade); background: linear-gradient(180deg, var(--scrim-31) 0%, var(--scrim-73) 50%, var(--scrim-94) 100%); }
+  @media (min-width: 48rem) { .hero::after { background: linear-gradient(90deg, var(--scrim-90) 0%, var(--scrim-70) 38%, var(--scrim-20) 75%), linear-gradient(180deg, var(--scrim-20) 0%, var(--scrim-12) 35%, var(--scrim-85) 100%); } }
   .copy { padding-block: var(--space-8) var(--space-7); }
-  .eyebrow-light { font: 700 0.9rem/1 var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: #fff; margin: 0 0 var(--space-3); }
-  .hero h1 { max-width: 18ch; color: #fff; margin-bottom: var(--space-5); }
+  .eyebrow-light { font: 700 var(--text-2)/1 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--header-text); margin: 0 0 var(--space-3); }
+  .hero h1 { max-width: 11.7em; color: var(--header-text); margin-bottom: var(--space-5); }
   .cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
   .alt { background: var(--surface); border-block: 1px solid var(--line); }
@@ -129,7 +129,7 @@ const services = [
   .more { margin: var(--space-6) 0 0; }
 
   .brands { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .brands li { padding: 0.6rem 1.1rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; font: 700 1.1rem/1 var(--font-head); }
+  .brands li { padding: 0.6rem 1.1rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-pill); font: 700 var(--text-6)/1 var(--font-display); }
 
   .posts { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 </style>

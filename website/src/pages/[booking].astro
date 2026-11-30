@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Embed from '../components/Embed.astro';
-import { getStores, shortHours } from '../lib/stores';
+import { getStores, shortHours, specialRows } from '../lib/stores';
 import { breadcrumbNode, storeNode } from '../lib/schema';
 
 export async function getStaticPaths() {
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 }
 const { store, other } = Astro.props;
 const d = store.data;
+const special = specialRows(store);
 const origin = Astro.site!.href;
 const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Termin buchen', path: '/termin-buchen/' }, { name: d.name, path: d.bookingPath }];
 ---
@@ -37,6 +38,12 @@ const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Termin buchen', path
           {d.hours.map((h) => (<><dt>{h.label}</dt><dd>{h.opens}–{h.closes} Uhr</dd></>))}
           <dt>{d.closed}</dt><dd>geschlossen</dd>
         </dl>
+        {special.length > 0 && (
+          <div data-special>
+            <p class="label">Abweichende Öffnungszeiten</p>
+            <dl class="hours">{special.map((e) => (<div data-until={e.until}><dt>{e.dates}</dt><dd>{e.what}</dd></div>))}</dl>
+          </div>
+        )}
       </div>
     </div>
     <Embed src={d.bookingUrl} title={`Terminbuchung BikeOne ${d.name}`} provider="eTermin" subject="Die Terminbuchung" label="Terminbuchung laden" ratio="app" openUrl={d.bookingUrl} openLabel="Terminbuchung bei eTermin öffnen" />
@@ -52,8 +59,8 @@ const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Termin buchen', path
   .page { padding-block: var(--space-6) var(--space-8); }
   .facts { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: var(--space-6); }
   address { line-height: 1.7; }
-  .label { font: 700 0.85rem/1 var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-2); }
-  .hours { margin: 0; }
+  .label { font: 700 var(--text-1)/1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-2); }
+  .hours { margin: 0; font-variant-numeric: var(--font-numeric); }
   .hours dt { font-weight: 700; }
   .hours dd { margin: 0 0 var(--space-2); }
   .links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: var(--space-5) 0 0; }

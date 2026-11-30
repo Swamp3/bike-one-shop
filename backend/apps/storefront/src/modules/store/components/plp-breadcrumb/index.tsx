@@ -11,7 +11,7 @@ const PlpBreadcrumb = ({ items }: { items: Crumb[] }) => {
           {item.href ? (
             <LocalizedClientLink
               href={item.href}
-              className="hover:text-bo-accent hover:underline"
+              className="hover:text-bo-accent-strong hover:underline"
             >
               {item.label}
             </LocalizedClientLink>

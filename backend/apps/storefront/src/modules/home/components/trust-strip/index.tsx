@@ -53,7 +53,7 @@ const TrustStrip = () => {
             key={item.title}
             className="flex items-start gap-3 rounded-[10px] border border-bo-line bg-bo-surface p-3.5"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-bo-line bg-bo-surface-2 text-bo-accent [&>svg]:h-[18px] [&>svg]:w-[18px]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-bo-line bg-bo-surface-2 text-bo-accent-strong [&>svg]:h-[18px] [&>svg]:w-[18px]">
               {item.icon}
             </div>
             <div>

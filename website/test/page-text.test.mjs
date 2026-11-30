@@ -33,10 +33,15 @@ t('home: five service blocks, each with a title and a text', () => {
   for (const c of copy) for (const tag of ['h3', 'p']) assert.ok(squash(text(find(c, (x) => x.tagName === tag)[0])).length > 20, tag);
 });
 
-t('Ueber uns: phone numbers, e-mail addresses and hours are on the page', () => {
+// the expected values are the store files of the content collection (the synced copy of business-data, d103), not literals
+const stores = fs.readdirSync(path.join(ROOT, 'src/content/stores')).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(md('stores', f)));
+
+t('Ueber uns: every store\'s address, phone, e-mail and hours are on the page', () => {
+  assert.equal(stores.length, 2);
   const page = squash(text(find(parseHtml(dist('ueber-uns')), (n) => n.tagName === 'main')[0]));
-  for (const v of ['0441 984 894 83', 'OL@bike-one.de', '0541 440 952 84', 'OS@bike-one.de', '10:00–18:00 Uhr', '10:00–14:00 Uhr', 'Montag bis Freitag', 'Dienstag bis Freitag', '26135 Oldenburg', '49078 Osnabrück']) {
-    assert.ok(page.includes(v), `${v} is not on the page`);
+  for (const s of stores) {
+    const values = [s.street, `${s.postalCode} ${s.city}`, s.phone, s.email, s.closed, ...s.hours.flatMap((h) => [h.label, `${h.opens}–${h.closes} Uhr`])];
+    for (const v of values) assert.ok(page.includes(v), `${v} (${s.name}) is not on the page`);
   }
 });
 

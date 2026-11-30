@@ -19,7 +19,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
       <div className={clx("flex flex-col gap-1.5", wrapperClassName)}>
         <label htmlFor={name} className="text-[12.5px] font-semibold text-bo-ink-muted">
           {label}
-          {props.required && <span className="text-bo-accent"> *</span>}
+          {props.required && <span className="text-bo-accent-strong"> *</span>}
         </label>
         <input
           ref={ref}
@@ -45,7 +45,7 @@ export const SelectField = React.forwardRef<
     <div className="flex flex-col gap-1.5">
       <label htmlFor={name} className="text-[12.5px] font-semibold text-bo-ink-muted">
         {label}
-        {props.required && <span className="text-bo-accent"> *</span>}
+        {props.required && <span className="text-bo-accent-strong"> *</span>}
       </label>
       <select
         ref={ref}

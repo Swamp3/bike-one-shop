@@ -2,7 +2,11 @@ const path = require("path")
 
 module.exports = {
   darkMode: "class",
-  presets: [require("@medusajs/ui-preset")],
+  // The design-system preset after Medusa's: colours, fonts, spacing of the shared tokens (bo-* keys, synced copy).
+  presets: [
+    require("@medusajs/ui-preset"),
+    require("./src/styles/design-system/tailwind-preset.cjs"),
+  ],
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx}",
     "./src/pages/**/*.{js,ts,jsx,tsx}",
@@ -33,30 +37,9 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
-        // BikeOne design tokens — see wireframes/*.html. Backed by CSS custom
-        // properties (src/styles/globals.css) so light/dark mode and the
-        // dark-chrome header (which never follows the page theme) both work.
+        // bo.* comes from the design-system preset; this key is the shop's older name of header-bg.
         bo: {
-          bg: "var(--bo-bg)",
-          surface: "var(--bo-surface)",
-          "surface-2": "var(--bo-surface-2)",
-          line: "var(--bo-line)",
-          "line-strong": "var(--bo-line-strong)",
-          ink: "var(--bo-ink)",
-          "ink-muted": "var(--bo-ink-muted)",
-          "ink-faint": "var(--bo-ink-faint)",
-          accent: "var(--bo-accent)",
-          "accent-ink": "var(--bo-accent-ink)",
-          ok: "var(--bo-ok)",
-          "ok-bg": "var(--bo-ok-bg)",
-          wait: "var(--bo-wait)",
-          "wait-bg": "var(--bo-wait-bg)",
-          header: "var(--bo-header-bg)",
-          "header-text": "var(--bo-header-text)",
-          "header-line": "var(--bo-header-line)",
-          "header-surface": "var(--bo-header-surface)",
-          "header-surface-2": "var(--bo-header-surface-2)",
-          "header-muted": "var(--bo-header-muted)",
+          header: "var(--header-bg)",
         },
       },
       borderRadius: {
@@ -82,25 +65,11 @@ module.exports = {
       fontSize: {
         "3xl": "2rem",
       },
+      // next/font/local (src/app/layout.tsx) sets --font-brand-*; the design-system stack follows as the fallback.
+      // Prices and other numbers: tabular-nums (no mono face).
       fontFamily: {
-        sans: [
-          "var(--font-inter)",
-          "Inter",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Ubuntu",
-          "sans-serif",
-        ],
-        heading: ["var(--font-oswald)", "Oswald", "Inter", "sans-serif"],
-        mono: [
-          "var(--font-jetbrains-mono)",
-          "JetBrains Mono",
-          "ui-monospace",
-          "monospace",
-        ],
+        sans: ["var(--font-brand-body)", "var(--font-body)"],
+        heading: ["var(--font-brand-display)", "var(--font-display)"],
       },
       keyframes: {
         ring: {

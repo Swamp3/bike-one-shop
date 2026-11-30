@@ -82,7 +82,7 @@ const StorePicker = ({
               </span>
             </span>
             {s.name === current.name && (
-              <span className="shrink-0 text-[14px] text-bo-accent" aria-hidden="true">
+              <span className="shrink-0 text-[14px] text-bo-header-accent" aria-hidden="true">
                 ✓
               </span>
             )}
@@ -91,7 +91,7 @@ const StorePicker = ({
         <LocalizedClientLink
           href="/standorte"
           onClick={() => setOpen(false)}
-          className="mt-1 block rounded-[7px] border-t border-bo-header-line px-2.5 pt-2.5 text-[12px] font-semibold text-bo-accent"
+          className="mt-1 block rounded-[7px] border-t border-bo-header-line px-2.5 pt-2.5 text-[12px] font-semibold text-bo-header-accent"
         >
           Alle Filialen &amp; Öffnungszeiten →
         </LocalizedClientLink>
@@ -128,7 +128,7 @@ const StorePicker = ({
           onClick={() => setOpen((v) => !v)}
           className="flex h-[38px] items-center gap-1.5 rounded-lg border border-bo-header-line bg-bo-header-surface px-2.5 text-[12.5px] font-semibold text-bo-header-text"
         >
-          <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-accent" />
+          <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-accent" />
           <span className="max-w-[120px] truncate">{current.name}</span>
           <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-muted" />
         </button>
@@ -139,7 +139,7 @@ const StorePicker = ({
 
   return (
     <div className="relative hidden items-center gap-2 md:flex">
-      <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-accent" />
+      <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-accent" />
       <span className="text-bo-header-muted">Abholung:</span>
       <span className="font-semibold text-bo-header-text">
         {current.name}, {current.address}
@@ -147,7 +147,7 @@ const StorePicker = ({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto text-bo-accent underline decoration-dashed underline-offset-[3px]"
+        className="ml-auto text-bo-header-accent underline decoration-dashed underline-offset-[3px]"
       >
         ändern
       </button>

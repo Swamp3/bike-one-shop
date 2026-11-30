@@ -110,7 +110,7 @@ const StoreSelect = () => {
           <button
             type="button"
             onClick={save}
-            className="rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink"
+            className="rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
           >
             Als bevorzugte Filiale speichern
           </button>

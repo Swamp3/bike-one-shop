@@ -1,24 +1,26 @@
 import { getBaseURL } from "@lib/util/env"
-import { Metadata } from "next"
-import { Inter, JetBrains_Mono, Oswald } from "next/font/google"
+import { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
 import { Toaster } from "sonner"
 import "styles/globals.css"
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+// Brand fonts: the design system's German-only cuts (synced copies), self-hosted. next/font hashes the family
+// names and adds an Arial fallback scaled to each font's metrics (adjustFontFallback), so the swap barely moves text.
+const display = localFont({
+  src: [
+    { path: "../styles/design-system/fonts/space-grotesk-de-600.woff2", weight: "600" },
+    { path: "../styles/design-system/fonts/space-grotesk-de-700.woff2", weight: "700" },
+  ],
+  variable: "--font-brand-display",
   display: "swap",
 })
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-oswald",
-  display: "swap",
-})
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+const body = localFont({
+  src: [
+    { path: "../styles/design-system/fonts/inter-de-400.woff2", weight: "400" },
+    { path: "../styles/design-system/fonts/inter-de-600.woff2", weight: "600" },
+    { path: "../styles/design-system/fonts/inter-de-700.woff2", weight: "700" },
+  ],
+  variable: "--font-brand-body",
   display: "swap",
 })
 
@@ -27,14 +29,25 @@ export const metadata: Metadata = {
   applicationName: "BikeOne",
   // A page's own openGraph block replaces this one, it does not merge: such pages must repeat siteName/locale.
   openGraph: { siteName: "BikeOne", locale: "de_DE", type: "website" },
+  // The website's icon set (the red 1); the share image is src/app/opengraph-image.png (the website's og-default).
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 }
+
+// header-bg of the design system: the chrome is dark in both schemes.
+export const viewport: Viewport = { themeColor: "#121212" }
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html
       lang="de"
       data-mode="light"
-      className={`${inter.variable} ${oswald.variable} ${jetbrainsMono.variable}`}
+      className={`${display.variable} ${body.variable}`}
     >
       <body className="bg-bo-bg text-bo-ink font-sans antialiased">
         <main className="relative">{props.children}</main>

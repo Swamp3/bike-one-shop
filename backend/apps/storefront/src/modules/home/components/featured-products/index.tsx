@@ -28,7 +28,7 @@ export default async function FeaturedProducts({
         <h2 className="m-0 font-heading text-[22px] font-semibold">
           Empfohlen für dich
         </h2>
-        <span className="font-mono text-[11.5px] text-bo-ink-faint">
+        <span className="tabular-nums text-[11.5px] text-bo-ink-faint">
           {products.length} Produkte
         </span>
       </div>

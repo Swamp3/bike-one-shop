@@ -2,23 +2,29 @@
 // and JavaScript under 10 KB (uncompressed), nothing inline. Image rules (CLS and LCP): every img has width and height,
 // content images are AVIF and WebP in a picture with a srcset, lazy unless they are the one fetchpriority=high image,
 // which is preloaded with exactly its AVIF srcset. Fonts: one preload (crossorigin, a file a @font-face names), every
-// @font-face swaps, and every character a page shows that the old latin font covered is covered by the German subset.
+// @font-face swaps, every character a page shows that a full latin font covers is in the German subset's unicode-range AND really mapped by
+// each subset file (its cmap is read from the woff2), so no such character falls back to a system font; the rest is named in the note.
 // Video (decision d83): only the home hero film. Every video file in dist/ is at most 1.0 MiB and named by the home page's <video>
 // (data-webm, data-mp4); that <video> is muted, loop, playsinline, preload=none, without autoplay, src or source children; the mp4 is
 // H.264 (avc1), faststart, without an audio track; no other page has a video, and no page has audio.
+// Lazily loaded files (lazyAssets: JS and CSS of dist/_astro that no page names, today the Leaflet chunk and stylesheet of the store map,
+// decision d102) count for no page and have their own budget: JS 160 KB, CSS 16 KB.
 // Prints the home page's static transfer budget.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { info as mp4Info } from '../mp4-info.mjs';
-import { attr, byTag, DIST, find, isMain, nativePages, nodes, parseHtml, report, walk } from '../lib/dist.mjs';
+import { woff2CodePoints, woff2Names } from '../lib/woff2-cmap.mjs';
+import { attr, byTag, DIST, find, isMain, lazyAssets, nativePages, nodes, parseHtml, report, walk } from '../lib/dist.mjs';
 
 const MAX_FILE = 20 * 1024 * 1024;
 const MAX_VIDEO = 1024 * 1024;
 const CSS_BUDGET = 30 * 1024;
 const JS_BUDGET = 10 * 1024;
-// The `latin` font files of @fontsource covered this range; src/assets/fonts/*-de-*.woff2 are German-only subsets of them (docs/fonts.md).
-// No character the old file covered may fall back to a system font now.
+const LAZY_JS_BUDGET = 160 * 1024; // Leaflet 1.9.4 minified is 146 KB
+const LAZY_CSS_BUDGET = 16 * 1024;
+// The `latin` font files of @fontsource cover this range; src/assets/brand-fonts/fonts/*-de-*.woff2 are German-only subsets of them (docs/fonts.md).
+// No character a latin file covers may fall back to a system font.
 const OLD_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const ranges = (list) => list.split(',').map((r) => r.trim().replace(/^U\+/i, '').split('-').map((h) => parseInt(h, 16))).map(([a, b]) => [a, b ?? a]);
 const OLD = ranges(OLD_LATIN);
@@ -68,6 +74,8 @@ export function run() {
   const local2 = (v) => (v?.startsWith('/') && !v.startsWith('//') ? path.join(DIST, v.split(/[?#]/)[0]) : null);
   const fontFaces = new Set();
   const subset = [];
+  const subsetFiles = new Set(); // the German subset files (dist paths), their cmap is read below
+  const used = new Set(); // every character the pages and the stylesheets show
   const cssChars = new Set(); // characters a stylesheet draws with `content` (the breadcrumb arrow)
   for (const f of fs.readdirSync(path.join(DIST, '_astro')).filter((n) => n.endsWith('.css')).map((n) => path.join(DIST, '_astro', n))) {
     const css = fs.readFileSync(f, 'utf8');
@@ -76,9 +84,10 @@ export function run() {
       if (/url\(/.test(m[1]) && !/font-display:\s*swap/.test(m[1])) problems.push(`${path.basename(f)}: an @font-face without font-display: swap`);
       for (const u of m[1].matchAll(/url\(([^)]+)\)/g)) fontFaces.add(u[1].replace(/["']/g, '').replace(/^.*\/_astro\//, '/_astro/'));
       const range = /unicode-range:\s*([^;}]+)/.exec(m[1])?.[1];
-      if (range && /-de-\d+\.[\w-]*\.?woff2/.test(m[1])) subset.push(...ranges(range));
+      if (range && /-de-\d+\.[\w-]*\.?woff2/.test(m[1])) { subset.push(...ranges(range)); for (const u of m[1].matchAll(/url\(([^)]+)\)/g)) subsetFiles.add(path.join(DIST, u[1].replace(/["']/g, '').replace(/^.*\/_astro\//, '_astro/'))); }
     }
   }
+  for (const ch of cssChars) used.add(ch.codePointAt(0));
   const cssMissing = [...cssChars].filter((ch) => covered(OLD, ch.codePointAt(0)) && !covered(subset, ch.codePointAt(0)) && ch.codePointAt(0) > 32);
   if (cssMissing.length) problems.push(`CSS content characters the German subset fonts do not cover: ${cssMissing.join(' ')}`);
   for (const page of nativePages()) {
@@ -123,13 +132,31 @@ export function run() {
     const missing = new Set();
     for (const n of nodes(pdoc)) {
       if (n.nodeName !== '#text' || ['script', 'style'].includes(n.parentNode?.tagName)) continue;
-      for (const ch of n.value) { const c = ch.codePointAt(0); if (covered(OLD, c) && !covered(subset, c) && c > 32) missing.add(`${ch} (U+${c.toString(16).toUpperCase().padStart(4, '0')})`); }
+      for (const ch of n.value) { const c = ch.codePointAt(0); if (c > 32) used.add(c); if (covered(OLD, c) && !covered(subset, c) && c > 32) missing.add(`${ch} (U+${c.toString(16).toUpperCase().padStart(4, '0')})`); }
     }
     if (missing.size) at(`text characters the German subset fonts do not cover (they fall back to a system font): ${[...missing].join(', ')}`);
     for (const tag of ['video', 'audio', 'source']) for (const n of byTag(pdoc, tag)) if (tag === 'audio' || (tag === 'video' && page.url !== '/') || (tag === 'source' && n.parentNode.tagName !== 'picture')) at(`<${tag}> element: only the home hero has a video, no page has audio`);
   }
+  // the unicode-range promises a character, the file must map it (a font that lacks a glyph falls back for that character)
+  const hex = (c) => `${String.fromCodePoint(c)} (U+${c.toString(16).toUpperCase().padStart(4, '0')})`;
+  if (!subsetFiles.size) problems.push('no German subset font file found in the stylesheets (@font-face with a -de- woff2 and a unicode-range)');
+  for (const f of subsetFiles) {
+    const have = woff2CodePoints(fs.readFileSync(f)), lacks = [...used].filter((c) => c > 32 && covered(subset, c) && !have.has(c));
+    if (lacks.length) problems.push(`${path.basename(f)} has no glyph for ${lacks.map(hex).join(', ')}, which pages show (the character falls back to a system font)`);
+  }
+  const lazy = lazyAssets();
+  const lazyBytes = (ext) => lazy.filter((a) => a.url.endsWith(ext)).reduce((n, a) => n + a.bytes, 0);
+  if (lazyBytes('.js') > LAZY_JS_BUDGET) problems.push(`lazily loaded JS is ${kb(lazyBytes('.js'))} (budget ${kb(LAZY_JS_BUDGET)}): ${lazy.map((a) => a.url).join(', ')}`);
+  if (lazyBytes('.css') > LAZY_CSS_BUDGET) problems.push(`lazily loaded CSS is ${kb(lazyBytes('.css'))} (budget ${kb(LAZY_CSS_BUDGET)})`);
+  // Leaflet is BSD-2-Clause: the minifier strips its notice, astro.config.mjs puts the LICENSE text back into the chunk
+  const leafletJs = lazy.filter((a) => a.url.endsWith('.js'));
+  if (!leafletJs.length) problems.push('no lazily loaded Leaflet chunk in dist/_astro');
+  for (const a of leafletJs) for (const want of ['Agafonkin', 'BSD 2-Clause', 'Redistribution and use in source and binary forms', 'THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS']) if (!fs.readFileSync(a.file, 'utf8').includes(want)) problems.push(`${a.url} has no "${want}": the Leaflet licence notice (BSD-2-Clause) must ship inside the chunk`);
+  // the OFL name records (0 copyright, 14 licence URL) must survive the font cut (design-system/scripts/subset.mjs, --name-IDs=*)
+  for (const f of subsetFiles) { const n = woff2Names(fs.readFileSync(f)); if (!/Copyright/.test(n.get(0) ?? '') || !/OFL|openfontlicense/i.test(n.get(14) ?? '')) problems.push(`${path.basename(f)} lacks its OFL name records (ID 0 copyright, ID 14 licence URL): re-cut with npm run fonts in design-system`); }
+  const outside = [...used].filter((c) => c > 32 && !covered(subset, c)).map(hex);
   const gz = (f) => zlib.gzipSync(fs.readFileSync(f)).length;
-  const note = `home: HTML ${kb(htmlBytes)} (gzip ${kb(zlib.gzipSync(fs.readFileSync(home)).length)}), CSS ${kb(cssBytes)} in ${css.length} file(s) (gzip ${kb(css.reduce((n, f) => n + gz(f), 0))}), JS ${kb(jsBytes)} in ${js.length} file(s)`;
+  const note = `home: HTML ${kb(htmlBytes)} (gzip ${kb(zlib.gzipSync(fs.readFileSync(home)).length)}), CSS ${kb(cssBytes)} in ${css.length} file(s) (gzip ${kb(css.reduce((n, f) => n + gz(f), 0))}), JS ${kb(jsBytes)} in ${js.length} file(s); lazily loaded JS ${kb(lazyBytes('.js'))} (gzip ${kb(lazy.filter((a) => a.url.endsWith('.js')).reduce((n, a) => n + gz(a.file), 0))}), CSS ${kb(lazyBytes('.css'))} in ${lazy.length} file(s); fonts: ${subsetFiles.size} German subset files${outside.length ? `, ${outside.join(' ')} outside the subset (system font)` : ''}`;
   return { problems, note };
 }
 

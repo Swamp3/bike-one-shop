@@ -5,15 +5,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITES } from '../src/lib/business.mjs';
 
-export const DEV_ORIGIN = 'https://bike-one.dev';
+export const DEV_ORIGIN = SITES.website.dev;
 const TEXT = /\.(html|xml|txt|json|xsl|js|css)$/i;
 const NO_EXT = new Set(['_redirects', '_headers']);
 const SKIP = new Set(['uploads', '.prerender']);
 // scheme + host: plain, protocol-relative or JSON-escaped (https:\/\/host)
-const URL_FORM = /(?:https?:)?(\\?\/){2}(?:www\.)?bike-one\.org/gi;
+// the production host comes from business-data (one value), escaped for the patterns
+const PROD_HOST = new URL(SITES.website.prod).host.replace(/\./g, '\\.');
+const URL_FORM = new RegExp(`(?:https?:)?(\\\\?\\/){2}(?:www\\.)?${PROD_HOST}`, 'gi');
 // whatever is left: URL-encoded (https%3A%2F%2Fhost) and bare mentions; not shop.bike-one.org or a@bike-one.org
-const BARE = /(?:(?<=%[0-9A-F]{2})|(?<![\w.@-]))(?:www\.)?bike-one\.org/gi;
+const BARE = new RegExp(`(?:(?<=%[0-9A-F]{2})|(?<![\\w.@-]))(?:www\\.)?${PROD_HOST}`, 'gi');
 
 export function rewrite(text, origin = DEV_ORIGIN) {
   const host = new URL(origin).host;

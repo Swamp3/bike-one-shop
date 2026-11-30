@@ -14,7 +14,7 @@ const Hero = () => {
         />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#121210_0%,rgba(18,16,14,.45)_45%,rgba(18,16,14,.1)_100%)]" />
         <div className="relative z-[1] max-w-[640px] px-[18px] pb-[30px] pt-8 md:px-12 md:pb-14">
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-bo-accent">
+          <div className="tabular-nums text-[11px] font-semibold uppercase tracking-[.1em] text-bo-accent">
             Herbst-Saison 2026
           </div>
           <h1 className="mt-2.5 max-w-[16ch] text-balance font-heading text-[30px] font-semibold leading-[1.08] text-[#f5f5f5] md:text-[46px]">
@@ -28,7 +28,7 @@ const Hero = () => {
           <div className="mt-5 flex flex-wrap gap-2.5">
             <a
               href="#empfohlen"
-              className="inline-flex items-center gap-2 rounded border-[1.5px] border-bo-accent bg-bo-accent px-[22px] py-[13px] text-[14.5px] font-semibold text-bo-accent-ink hover:border-[#f5f5f5] hover:bg-[#f5f5f5] hover:text-[#121212]"
+              className="inline-flex items-center gap-2 rounded border-[1.5px] border-bo-accent-strong bg-bo-accent-strong px-[22px] py-[13px] text-[14.5px] font-semibold text-bo-accent-ink hover:border-[#f5f5f5] hover:bg-[#f5f5f5] hover:text-[#121212]"
             >
               Bikes entdecken.
             </a>

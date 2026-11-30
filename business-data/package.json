@@ -1,0 +1,16 @@
+{
+  "name": "@bikeone/business-data",
+  "version": "1.0.0",
+  "description": "BikeOne company and store facts: one source (data/*.json), generated copies for the website, the shop and the backend",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.22.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "sync": "node scripts/sync.mjs --app website",
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

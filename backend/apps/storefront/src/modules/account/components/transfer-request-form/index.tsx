@@ -47,7 +47,7 @@ export default function TransferRequestForm() {
         </AccountSubmitButton>
       </form>
       {!state.success && state.error && (
-        <p className="m-0 text-[12.5px] text-bo-accent">{state.error}</p>
+        <p className="m-0 text-[12.5px] text-bo-accent-strong">{state.error}</p>
       )}
       {showSuccess && (
         <div className="flex items-start justify-between gap-3 rounded-[9px] bg-bo-ok-bg p-3">

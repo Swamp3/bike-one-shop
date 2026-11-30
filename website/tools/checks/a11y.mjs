@@ -3,22 +3,16 @@
 // controls, unique ids, valid popover targets, and the contrast of every colour pair the stylesheets use (text 4.5:1,
 // controls and the focus ring 3:1). What needs a browser (focus rings, touch targets, keyboard use, text on photos) is
 // in `ui`.
-import { attr, byTag, find, isMain, nativePages, parseHtml, report, squash, text } from '../lib/dist.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { attr, byTag, find, isMain, nativePages, need, parseHtml, report, ROOT, squash, text } from '../lib/dist.mjs';
 import { ratio, tokens } from '../lib/contrast.mjs';
 
-// [foreground, background, minimum, where it is used]; a name starting with -- is a token of tokens.css
-const PAIRS = [
-  ...['--bg', '--surface', '--surface-2'].flatMap((bg) => [
-    ['--ink', bg, 4.5, 'body text'], ['--ink-muted', bg, 4.5, 'lead text, dates, breadcrumbs'],
-    ['--accent-strong', bg, 4.5, 'links and eyebrows'], ['--accent-strong-hover', bg, 4.5, 'link hover'],
-    ['--focus', bg, 3, 'focus ring on light surfaces'], ['--line-strong', bg, 3, 'ghost button border'],
-  ]),
-  ['--accent-ink', '--accent-strong', 4.5, 'button label'], ['--accent-ink', '--accent-strong-hover', 4.5, 'button label on hover'],
-  ['--header-text', '--header-bg', 4.5, 'header and footer text'], ['--header-text', '--header-surface', 4.5, 'menu panel'],
-  ['--header-muted', '--header-bg', 4.5, 'footer secondary text'], ['--header-muted', '--header-surface', 4.5, 'menu hover'],
-  ['--header-text', '--header-bg', 3, 'focus ring on dark surfaces (white)'], ['--accent', '--header-bg', 3, 'current page bar in the menu'],
-  ['#6b6b6b', '--header-bg', 3, 'menu button border and ghost button border on dark'],
-];
+// [foreground, background, minimum, where it is used]: the shared list of the design system (design-system/pairs.json, which also checks every pair
+// in the dark scheme); a name starting with -- is a token of tokens.css. Light is tested here against the tokens this site ships.
+const PAIRS_FILE = path.join(ROOT, '../design-system/pairs.json');
+need(fs.existsSync(PAIRS_FILE), 'design-system/pairs.json is missing (the contrast pairs live there)');
+const PAIRS = JSON.parse(fs.readFileSync(PAIRS_FILE, 'utf8')).map(({ fg, bg, min, use }) => [fg, bg, min, use]);
 const DECORATIVE_CLASSES = new Set(['bg', 'thumb']); // hero and banner photos behind text, post thumbnails beside their linked title
 const NOT_A_NAME = /\.(jpe?g|png|webp|avif|gif)\b|^(bild|foto|image|img|photo|picture)\d*$/i;
 

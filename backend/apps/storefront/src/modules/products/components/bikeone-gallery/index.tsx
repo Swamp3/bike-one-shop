@@ -71,7 +71,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
 
   if (images.length > 0) {
     const arrow =
-      "absolute top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-bo-line bg-bo-surface/90 text-bo-ink shadow-sm hover:border-bo-accent hover:text-bo-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-bo-line disabled:hover:text-bo-ink md:flex"
+      "absolute top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-bo-line bg-bo-surface/90 text-bo-ink shadow-sm hover:border-bo-accent hover:text-bo-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-bo-line disabled:hover:text-bo-ink md:flex"
 
     return (
       <div className="md:sticky md:top-[140px]">
@@ -137,7 +137,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
               </button>
               <span
                 aria-live="polite"
-                className="absolute bottom-2 right-2 rounded-full bg-bo-ink/70 px-2 py-0.5 font-mono text-[11px] text-bo-bg md:hidden"
+                className="absolute bottom-2 right-2 rounded-full bg-[color-mix(in_srgb,var(--bo-ink)_70%,transparent)] px-2 py-0.5 tabular-nums text-[11px] text-bo-bg md:hidden"
               >
                 {active + 1} / {images.length}
               </span>
@@ -177,7 +177,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
   return (
     <div className="md:sticky md:top-[140px]">
       <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-bo-line bg-bo-surface-2 [background-image:repeating-linear-gradient(135deg,var(--bo-line)_0px,var(--bo-line)_1px,transparent_1px,transparent_9px)]">
-        <div className="text-center font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+        <div className="text-center tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
           <svg
             viewBox="0 0 20 20"
             fill="none"

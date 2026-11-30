@@ -29,7 +29,7 @@ export const AccountSubmitButton = ({
       disabled={pending}
       data-testid={dataTestId}
       className={clx(
-        "inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint",
+        "inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint",
         small ? "px-3.5 py-2 text-[13px]" : "px-[18px] py-3 text-[14px]",
         className
       )}

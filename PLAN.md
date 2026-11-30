@@ -1689,3 +1689,19 @@ provider comparison: `EMAIL_SETUP.md`.
   `AUTH_CLEANUP_DRY_RUN=true`) and `notification-retention` (activation mails,
   7 days). Open items: `TODO.md`.
 
+
+### Task 18 — Design system in the storefront (design-system Stage 2)
+
+Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.md`.
+
+- Done 2026-11-30 (Stage 2.1, 2.2, 2.3, 2.5, 2.6, 2.7; not pushed): the shop takes
+  its tokens, dark scheme, Tailwind preset and fonts from `design-system/` (1.2.0) as
+  synced copies in `src/styles/design-system/` (`npm run design:sync`); `--bo-*` are
+  aliases. WCAG AA colour fixes (axe: 204 contrast failures on 20 views before, 0 after,
+  light and dark). Fonts: Space Grotesk + Inter via `next/font/local`, no Google fonts,
+  `font-mono` became `tabular-nums`. Icons and share image from the website, theme-color
+  `#121212`. `npm run lint` starts with `scripts/design.mjs` (synced copies, no Google
+  fonts, colour ratchet `design-baseline.json`); `make shop-design`.
+- Open: 2.4 (type scale and radius ratchet), the hero text on the photo (no scrim, fails
+  in both versions), the owner's look at `backend/apps/storefront/review/design-stage2/`
+  (git-ignored), and `next lint`'s 11 older errors (untouched files).

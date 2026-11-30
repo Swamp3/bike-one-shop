@@ -66,7 +66,7 @@ const OrderTimeline = ({ order }: { order: HttpTypes.StoreOrder }) => {
                 step.done && !step.bad
                   ? "bg-bo-ok print:bg-black"
                   : "bg-bo-line print:bg-neutral-400",
-                step.bad && "bg-bo-accent print:bg-black"
+                step.bad && "bg-bo-accent-strong print:bg-black"
               )}
             />
           )}
@@ -74,7 +74,7 @@ const OrderTimeline = ({ order }: { order: HttpTypes.StoreOrder }) => {
             className={clx(
               "relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[12px] font-bold",
               step.bad
-                ? "border-bo-accent bg-bo-accent text-bo-accent-ink print:border-black print:bg-black print:text-white"
+                ? "border-bo-accent-strong bg-bo-accent-strong text-bo-accent-ink print:border-black print:bg-black print:text-white"
                 : step.done
                 ? "border-bo-ok bg-bo-ok text-bo-surface print:border-black print:bg-black print:text-white"
                 : i === current

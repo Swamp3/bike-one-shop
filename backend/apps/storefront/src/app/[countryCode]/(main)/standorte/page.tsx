@@ -24,7 +24,7 @@ export default function StandortePage() {
         </p>
 
         <div className="mt-3 inline-flex items-start gap-2 rounded-[9px] border border-bo-line bg-bo-wait-bg px-3 py-2.5 text-[12.5px] leading-snug text-bo-wait">
-          <span className="mt-[1px] font-mono text-[10px] font-bold uppercase tracking-wide">
+          <span className="mt-[1px] tabular-nums text-[10px] font-bold uppercase tracking-wide">
             Bald verfügbar
           </span>
           <span className="text-bo-ink-muted">

@@ -24,7 +24,7 @@ const pinIcon = (L: typeof Leaflet, isSelected: boolean) =>
   L.divIcon({
     html: PIN_SVG,
     className: isSelected
-      ? "text-bo-accent drop-shadow"
+      ? "text-bo-accent-strong drop-shadow"
       : "text-bo-line-strong drop-shadow",
     iconSize: [30, 30],
     iconAnchor: [15, 29],
@@ -134,7 +134,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
                 href={DATENSCHUTZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-accent underline"
+                className="text-bo-accent-strong underline"
               >
                 Datenschutzerklärung
               </a>{" "}
@@ -143,7 +143,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
                 href={OSMF_PRIVACY_POLICY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bo-accent underline"
+                className="text-bo-accent-strong underline"
               >
                 Datenschutzerklärung der OpenStreetMap Foundation
               </a>
@@ -152,7 +152,7 @@ const StoreMap = ({ selected, onSelect }: StoreMapProps) => {
             <button
               type="button"
               onClick={() => setConsented(true)}
-              className="mt-3 rounded border-[1.5px] border-bo-ink bg-bo-ink px-4 py-2.5 text-[13px] font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink"
+              className="mt-3 rounded border-[1.5px] border-bo-ink bg-bo-ink px-4 py-2.5 text-[13px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
             >
               Karte laden
             </button>

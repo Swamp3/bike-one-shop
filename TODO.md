@@ -321,6 +321,13 @@ MVP) landed.
 
 ## Known gaps, no external blocker — just not built yet
 
+- **Design system in the shop (PLAN.md Task 18).** Stage 2 done except 2.4 (type
+  scale, radius). Open: owner look at the screenshots
+  (`backend/apps/storefront/review/design-stage2/`, git-ignored); a scrim or another
+  colour for the home hero's text on the photo (eyebrow and headline fail contrast on
+  the fog, before and after); `next lint` has 11 older errors. Notes:
+  `.working-files/design-system/notes-stage2.md`.
+
 - **Category structure Fahrräder / Komponenten / Zubehör (PLAN.md Task 15).**
   Implemented, awaiting review (not committed). Open: decide whether to publish
   the drafted seed wheelsets (Miche, Zipp 303) so Komponenten appears in the

@@ -39,7 +39,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
         className="flex w-full flex-wrap items-center gap-2 gap-x-3.5 p-4 text-left"
       >
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[13.5px] font-bold">
+          <div className="tabular-nums text-[13.5px] font-bold">
             #{order.display_id}
           </div>
           <div className="mt-0.5 text-[12px] text-bo-ink-faint">
@@ -47,7 +47,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
           </div>
         </div>
         <StatusPill status={status} />
-        <span className="whitespace-nowrap font-mono text-[15px] font-extrabold">
+        <span className="whitespace-nowrap tabular-nums text-[15px] font-extrabold">
           {convertToLocale({ amount: order.total, currency_code: order.currency_code })}
         </span>
         <ChevronIcon
@@ -92,14 +92,14 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
               Informationen zum Widerruf findest du unter{" "}
               <LocalizedClientLink
                 href="/widerrufsrecht"
-                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
               >
                 Widerrufsrecht
               </LocalizedClientLink>
               . Bei Fragen schreib uns an{" "}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
               >
                 {COMPANY.email}
               </a>
@@ -107,7 +107,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
             </span>
             <LocalizedClientLink
               href={`/account/orders/details/${order.id}`}
-              className="mt-2 self-start text-[12.5px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+              className="mt-2 self-start text-[12.5px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
             >
               Alle Bestelldetails ansehen →
             </LocalizedClientLink>
@@ -127,7 +127,7 @@ const OrderList = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         </p>
         <LocalizedClientLink
           href="/"
-          className="text-[13px] font-semibold text-bo-accent underline decoration-dashed underline-offset-[3px]"
+          className="text-[13px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
         >
           Jetzt stöbern →
         </LocalizedClientLink>

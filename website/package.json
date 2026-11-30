@@ -28,13 +28,16 @@
     "perf": "node tools/perf.mjs",
     "screens": "node tools/screens.mjs",
     "a11y": "node tools/checks/a11y.mjs",
+    "design": "node tools/checks/design.mjs",
+    "design:sync": "node ../design-system/scripts/sync.mjs --app website --fonts",
+    "data:sync": "node ../business-data/scripts/sync.mjs --app website",
+    "business": "node tools/checks/business.mjs",
     "redirects:build": "node tools/redirects-build.mjs",
     "review:serve": "node scripts/review-serve.mjs"
   },
   "devDependencies": {
-    "@fontsource/roboto": "5.3.0",
-    "@fontsource/roboto-condensed": "5.3.0",
     "astro": "7.4.13",
+    "leaflet": "1.9.4",
     "parse5": "8.0.1",
     "pngjs": "7.0.0"
   }

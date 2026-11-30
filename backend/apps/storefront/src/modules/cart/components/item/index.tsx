@@ -82,7 +82,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             </p>
           )}
         </div>
-        <span className="whitespace-nowrap font-mono text-bo-ink-muted">
+        <span className="whitespace-nowrap tabular-nums text-bo-ink-muted">
           {item.quantity} ×{" "}
           {convertToLocale({ amount: unitPrice, currency_code: currencyCode })}
         </span>
@@ -109,13 +109,13 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {brand && (
-          <div className="font-mono text-[10px] uppercase tracking-wide text-bo-ink-faint">
+          <div className="tabular-nums text-[10px] uppercase tracking-wide text-bo-ink-faint">
             {brand}
           </div>
         )}
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
-          className="m-0 font-heading text-[15px] font-medium leading-tight hover:text-bo-accent"
+          className="m-0 font-heading text-[15px] font-medium leading-tight hover:text-bo-accent-strong"
           data-testid="product-title"
         >
           {item.product_title}
@@ -144,7 +144,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               >
                 −
               </button>
-              <span className="w-8 text-center font-mono text-[13px] font-semibold">
+              <span className="w-8 text-center tabular-nums text-[13px] font-semibold">
                 {item.quantity}
               </span>
               <button
@@ -165,7 +165,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
             data-testid="product-price"
           >
             {item.quantity > 1 && (
-              <span className="font-mono text-[11.5px] text-bo-ink-faint">
+              <span className="tabular-nums text-[11.5px] text-bo-ink-faint">
                 {convertToLocale({
                   amount: unitPrice,
                   currency_code: currencyCode,
@@ -173,7 +173,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                 / Stk.
               </span>
             )}
-            <span className="font-mono text-[15px] font-extrabold tabular-nums">
+            <span className="tabular-nums text-[15px] font-extrabold tabular-nums">
               {convertToLocale({
                 amount: item.total ?? 0,
                 currency_code: currencyCode,
@@ -187,7 +187,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           onClick={handleDelete}
           disabled={deleting}
           data-testid="product-delete-button"
-          className="mt-1.5 self-start text-[12.5px] text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent disabled:cursor-not-allowed"
+          className="mt-1.5 self-start text-[12.5px] text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:cursor-not-allowed"
         >
           {deleting ? "Wird entfernt …" : "Entfernen"}
         </button>

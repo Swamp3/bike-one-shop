@@ -53,7 +53,7 @@ const StepCard = ({
             type="button"
             onClick={onEdit}
             data-testid={editTestId}
-            className="shrink-0 text-[13px] font-semibold text-bo-accent underline decoration-dashed underline-offset-[3px]"
+            className="shrink-0 text-[13px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
           >
             Ändern
           </button>

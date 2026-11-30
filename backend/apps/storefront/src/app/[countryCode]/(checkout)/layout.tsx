@@ -71,7 +71,7 @@ export default function CheckoutLayout({
             href={IMPRESSUM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-bo-accent hover:underline"
+            className="hover:text-bo-accent-strong hover:underline"
           >
             Impressum
           </a>
@@ -79,17 +79,17 @@ export default function CheckoutLayout({
             href={DATENSCHUTZ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-bo-accent hover:underline"
+            className="hover:text-bo-accent-strong hover:underline"
           >
             Datenschutz
           </a>
-          <LocalizedClientLink href="/agb" target="_blank" className="hover:text-bo-accent hover:underline">
+          <LocalizedClientLink href="/agb" target="_blank" className="hover:text-bo-accent-strong hover:underline">
             AGB
           </LocalizedClientLink>
-          <LocalizedClientLink href="/widerrufsrecht" target="_blank" className="hover:text-bo-accent hover:underline">
+          <LocalizedClientLink href="/widerrufsrecht" target="_blank" className="hover:text-bo-accent-strong hover:underline">
             Widerrufsrecht
           </LocalizedClientLink>
-          <LocalizedClientLink href="/kontakt" target="_blank" className="hover:text-bo-accent hover:underline">
+          <LocalizedClientLink href="/kontakt" target="_blank" className="hover:text-bo-accent-strong hover:underline">
             Kontakt
           </LocalizedClientLink>
         </nav>

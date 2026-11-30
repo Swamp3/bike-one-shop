@@ -1,7 +1,7 @@
 // Check `headers`: dist/_headers and dist/_redirects as Cloudflare Pages reads them, and mixed content in dist/.
-//  - the /* rule has nosniff, a Referrer-Policy, a Permissions-Policy with camera, microphone and geolocation off, a CSP
-//  - the CSP: everything 'self', no unsafe-inline, unsafe-eval, wildcard or http: source, frame-src exactly the three embed
-//    hosts, object-src 'none', base-uri, form-action and frame-ancestors set
+//  - the /* rule has nosniff, a Referrer-Policy that sends the origin to other hosts (the OpenStreetMap tile policy wants a Referer), a Permissions-Policy with camera, microphone and geolocation off, a CSP
+//  - the CSP: everything 'self', no unsafe-inline, unsafe-eval, wildcard or http: source, frame-src exactly the two embed
+//    hosts, img-src 'self' data: and the OpenStreetMap tile server only (decision d102), object-src 'none', base-uri, form-action and frame-ancestors set
 //  - X-Robots-Tag: noindex for https://bike-one.dev/* and https://*.pages.dev/*
 //  - speculation rules: the /* rule names /speculation-rules.json (Speculation-Rules header), the file is typed
 //    application/speculationrules+json and holds prefetch rules only: conservative, same-origin paths, no host, no prerender
@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DIST, isMain, report, walk } from '../lib/dist.mjs';
 
-const FRAME_HOSTS = ['https://www.etermin.net', 'https://www.google.com/maps', 'https://www.google.com/maps/', 'https://bike-leasing-calculator.jobrad.org'];
+const FRAME_HOSTS = ['https://www.etermin.net', 'https://bike-leasing-calculator.jobrad.org'];
+const IMG_SRC = "'self' data: https://tile.openstreetmap.org";
 const NAMESPACES = /^http:\/\/(www\.w3\.org|www\.sitemaps\.org|purl\.org|www\.rssboard\.org)\//;
 
 export function run() {
@@ -32,7 +33,7 @@ export function run() {
   if (!all) problems.push('_headers has no /* rule');
   else {
     if (all['x-content-type-options'] !== 'nosniff') problems.push('X-Content-Type-Options: nosniff is missing');
-    if (!/^(no-referrer|same-origin|strict-origin|strict-origin-when-cross-origin)$/.test(all['referrer-policy'] ?? '')) problems.push(`Referrer-Policy is ${all['referrer-policy']}`);
+    if (!/^(strict-origin|strict-origin-when-cross-origin)$/.test(all['referrer-policy'] ?? '')) problems.push(`Referrer-Policy is ${all['referrer-policy']}, want strict-origin(-when-cross-origin): tile.openstreetmap.org needs a Referer`);
     for (const f of ['camera=()', 'microphone=()', 'geolocation=()']) if (!(all['permissions-policy'] ?? '').includes(f)) problems.push(`Permissions-Policy lacks ${f}`);
     if (!all['x-frame-options'] && !/frame-ancestors/.test(all['content-security-policy'] ?? '')) problems.push('no X-Frame-Options and no frame-ancestors');
     const csp = Object.fromEntries((all['content-security-policy'] ?? '').split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const [name, ...v] = d.split(/\s+/); return [name, v]; }));
@@ -42,7 +43,7 @@ export function run() {
       if (v.some((s) => s.startsWith('http://'))) problems.push(`CSP ${name} names an http:// source`);
     }
     for (const d of ['default-src', 'script-src', 'style-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (csp[d]?.join(' ') !== "'self'") problems.push(`CSP ${d} is "${csp[d]?.join(' ')}", want 'self'`);
-    if (csp['img-src']?.join(' ') !== "'self' data:") problems.push(`CSP img-src is "${csp['img-src']?.join(' ')}"`);
+    if (csp['img-src']?.join(' ') !== IMG_SRC) problems.push(`CSP img-src is "${csp['img-src']?.join(' ')}", want ${IMG_SRC}`);
     if (csp['object-src']?.join(' ') !== "'none'") problems.push('CSP object-src is not none');
     if (!csp['frame-ancestors']) problems.push('CSP has no frame-ancestors');
     const frames = csp['frame-src'] ?? [];
