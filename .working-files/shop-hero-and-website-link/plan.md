@@ -34,7 +34,7 @@ breaks the back button habit). A separate, visible link goes to the website, mir
 - Mobile menu: the same entry at the top of the side menu.
 - Footer: a link "bike-one.org" (the website's origin from business-data, dev: bike-one.dev) in the bottom row next to the copyright, and the
   existing legal links stay.
-- URL from `SITES.website` by `NEXT_PUBLIC_SITE_ENV` (business-data step 3): dev shop links `https://bike-one.dev/`, production
+- URL from `SITES.website` from the shop's own `NEXT_PUBLIC_BASE_URL` (the production shop origin picks the production website; `NEXT_PUBLIC_SITE_ENV` was dropped after the legal-security review): dev shop links `https://bike-one.dev/`, production
   `https://bike-one.org/`.
 - Checks: a unit or render test that the header and footer link equal the configured website origin; the storefront design check rejects a
   hard-coded `bike-one.org`/`bike-one.dev` in `src/` outside the generated module.

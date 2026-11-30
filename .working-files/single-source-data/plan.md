@@ -143,7 +143,7 @@ Street per store (owner): Oldenburg `Rheinstraße 16`, Osnabrück `Lengericher L
 | App | Copy | Replaces |
 |---|---|---|
 | website | `src/content/stores/*.json` (same collection, same schema plus the formatted labels) and `src/lib/business.mjs` (company, sites) | the hand-written store JSON; `LEGAL_NAME`, `INFO_EMAIL`, `ORIGIN`, `SHOP_URL` origins in `site.mjs` (the switch by `PUBLIC_INDEXABLE` stays there) |
-| storefront | `src/lib/data/business.generated.ts` (typed) | `STORES` data in `stores.ts` (the type and the localStorage key stay), `COMPANY` in `company.ts`, the footer's text, the `bike-one.org` URLs in the hero and `legal-links.ts`. Owner: dev shop links bike-one.dev, production shop the production website. The storefront has no variable for that today: new `NEXT_PUBLIC_SITE_ENV=dev|prod` (default `dev`, so a forgotten variable never points a dev shop at production), picks `sites.website.dev` or `.prod`; `.env.template` and `check-env-variables.js` updated |
+| storefront | `src/lib/data/business.generated.ts` (typed) | `STORES` data in `stores.ts` (the type and the localStorage key stay), `COMPANY` in `company.ts`, the footer's text, the `bike-one.org` URLs in the hero and `legal-links.ts`. Owner: dev shop links bike-one.dev, production shop the production website. Implemented (c409466): the website origin follows the shop's own `NEXT_PUBLIC_BASE_URL` (production shop origin: production website, anything else: dev); an earlier `NEXT_PUBLIC_SITE_ENV` was dropped after the legal-security review |
 | backend | `src/lib/business.generated.ts` | `COMPANY` and `SELLER` in `build-email.ts`, the stock location data in the seed |
 
 ### Checks
