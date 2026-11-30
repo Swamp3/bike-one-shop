@@ -41,7 +41,7 @@ npm test
     source, `redirects.csv` is what the generator writes, the frozen list agrees with `tools/redirect-map.mjs`.
   - `links`: every internal link and asset reference resolves to a built file. `seo`: titles, descriptions, claims, JSON-LD types and facts,
     breadcrumbs, Open Graph, link text, inbound links, sitemap, RSS. `a11y`: HTML rules and the contrast of every colour pair of the tokens.
-  - `ui` (Chrome): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
+  - `ui` (Chrome; the focus walk and Enter on the hero button also in WebKit with Option+Tab, d93): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
     poster against the film's first frame (at most 6 of 255), white text on the photos (pixel measurement of the hero poster, frames of the film
     and the Ueber uns banner), no horizontal scrolling.
   - `size`: budgets, image, preload (one per AVIF `<source>`) and font rules (and that no page character falls back from the German font subset) on
