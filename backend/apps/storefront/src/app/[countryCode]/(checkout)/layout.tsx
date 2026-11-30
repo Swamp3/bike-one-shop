@@ -29,7 +29,7 @@ export default function CheckoutLayout({
               className="h-6 w-auto md:h-7"
             />
           </LocalizedClientLink>
-          <span className="ml-4 hidden items-center gap-1.5 text-[12px] text-bo-header-muted md:flex">
+          <span className="ml-4 hidden items-center gap-1.5 text-bo-2 text-bo-header-muted md:flex">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -44,7 +44,7 @@ export default function CheckoutLayout({
           </span>
           <LocalizedClientLink
             href="/cart"
-            className="ml-auto flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-bo-header-line bg-bo-header-surface px-3 py-2 text-[13px] font-semibold text-bo-header-text hover:border-bo-header-muted"
+            className="ml-auto flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-bo-header-line bg-bo-header-surface px-3 py-2 text-bo-base font-semibold text-bo-header-text hover:border-bo-header-muted"
             data-testid="back-to-cart-link"
           >
             <svg
@@ -65,7 +65,7 @@ export default function CheckoutLayout({
       <footer className="border-t border-bo-line bg-bo-surface">
         <nav
           aria-label="Rechtliches"
-          className="content-container flex flex-wrap gap-x-5 gap-y-2 py-4 text-[12.5px] text-bo-ink-muted"
+          className="content-container flex flex-wrap gap-x-5 gap-y-2 py-4 text-bo-2 text-bo-ink-muted"
         >
           <a
             href={IMPRESSUM_URL}

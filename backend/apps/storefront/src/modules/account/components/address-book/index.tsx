@@ -34,7 +34,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
   return (
     <div className="mt-3 rounded-xl border border-bo-line bg-bo-surface p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="m-0 font-heading text-[15px] font-semibold">
+        <h3 className="m-0 font-heading text-bo-base font-semibold">
           Adressbuch
         </h3>
         <AccountSecondaryButton small onClick={() => setAdding((v) => !v)}>
@@ -43,7 +43,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
       </div>
 
       {addresses.length === 0 && !adding && (
-        <p className="m-0 text-[13px] text-bo-ink-faint">
+        <p className="m-0 text-bo-base text-bo-ink-faint">
           Noch keine Adresse gespeichert.
         </p>
       )}
@@ -62,7 +62,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
           <form action={formAction}>
             <AddressFields region={region} />
             {state.error && (
-              <p className="m-0 mt-2 text-[12.5px] text-bo-accent-strong">{state.error}</p>
+              <p className="m-0 mt-2 text-bo-2 text-bo-accent-strong">{state.error}</p>
             )}
             <AccountSubmitButton small className="mt-3">
               Adresse speichern

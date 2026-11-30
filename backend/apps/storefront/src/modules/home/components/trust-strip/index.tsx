@@ -51,16 +51,16 @@ const TrustStrip = () => {
         {items.map((item) => (
           <div
             key={item.title}
-            className="flex items-start gap-3 rounded-[10px] border border-bo-line bg-bo-surface p-3.5"
+            className="flex items-start gap-3 rounded border border-bo-line bg-bo-surface p-3.5"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-bo-line bg-bo-surface-2 text-bo-accent-strong [&>svg]:h-[18px] [&>svg]:w-[18px]">
               {item.icon}
             </div>
             <div>
-              <h3 className="m-0 mb-0.5 font-heading text-[14.5px] font-semibold">
+              <h3 className="m-0 mb-0.5 font-heading text-bo-base font-semibold">
                 {item.title}
               </h3>
-              <p className="m-0 text-[12.5px] leading-relaxed text-bo-ink-muted">
+              <p className="m-0 text-bo-2 leading-relaxed text-bo-ink-muted">
                 {item.body}
               </p>
             </div>

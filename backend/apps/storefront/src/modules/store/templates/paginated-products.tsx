@@ -82,7 +82,7 @@ export default async function PaginatedProducts({
   return (
     <RefinementList sortBy={sortBy} facets={facets} count={count}>
       {products.length === 0 ? (
-        <div className="rounded-[10px] border border-dashed border-bo-line-strong px-4 py-12 text-center text-[14px] text-bo-ink-muted">
+        <div className="rounded border border-dashed border-bo-line-strong px-4 py-12 text-center text-bo-base text-bo-ink-muted">
           {q
             ? `Keine Ergebnisse für „${q}“.`
             : "Keine Produkte gefunden. Versuch's mit weniger Filtern."}

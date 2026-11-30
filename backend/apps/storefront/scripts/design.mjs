@@ -2,8 +2,10 @@
 //  (a) src/styles/design-system/ holds exactly the synced copies of design-system/dist (tokens, dark scheme, Tailwind preset, fonts):
 //      byte-equal, no other file. Fix: `npm run design:sync`, never edit them by hand.
 //  (b) no font from Google (next/font/google, fonts.googleapis.com, fonts.gstatic.com) in src/ or the app config.
-//  (c) ratchet: the hard-coded colours in src/ (#hex, rgb()/hsl(), Tailwind arbitrary colour classes such as bg-[#...]) may not
-//      exceed design-baseline.json; when a count drops, lower the baseline to it in the same change.
+//  (c) ratchet: the hard-coded colours in src/ (#hex, rgb()/hsl(), Tailwind arbitrary colour classes such as bg-[#...]), font sizes
+//      (text-[13px], Medusa's fixed txt-* classes, a CSS font-size number) and radii (rounded-[7px], a CSS border-radius number) may
+//      not exceed design-baseline.json; when a count drops, lower the baseline to it in the same change. Sizes and radii come from
+//      the tokens: text-bo-* or text-xs ... text-6xl (tailwind.config.js maps them onto --text-*), rounded / -lg / -full (--radius*).
 //  (d) src/lib/data/business.generated.ts is byte-equal to business-data/dist/storefront (fix: `make data-sync`), and no other file
 //      in src/ writes a store fact as a literal (phone numbers in any spacing, store e-mails, the streets, opening time ranges):
 //      they come from that module, so a change in business-data/ reaches every page. No allowlist.
@@ -24,11 +26,15 @@ export const RULES = {
   hex: /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi,
   colorFunction: /\b(?:rgba?|hsla?)\(/gi,
   arbitraryColor: /\b[a-z-]+-\[(?:#|rgba?\(|hsla?\()/gi,
+  fontSize: /\btext-\[\d*\.?\d+(?:px|r?em)\]|\btxt-[a-z]|font-size:\s*\.?\d/gi,
+  radius: /\brounded(?:-[trblse]{1,2})?-\[|border-radius:\s*\.?\d/gi,
 }
+const WHAT = { hex: "colours", colorFunction: "colours", arbitraryColor: "colours", fontSize: "font sizes", radius: "radii" }
+const FIX = { colours: "a token (bo-* class or var(--...))", "font sizes": "a token size (text-bo-*, text-sm ...)", radii: "rounded, rounded-lg or rounded-full (--radius*)" }
 export const WEBSITE_HOST = /bike-one\.(?:org|dev)\b/i
 export const GOOGLE_FONTS = /next\/font\/google|fonts\.(?:googleapis|gstatic)\.com/
 
-/** { hex: n, colorFunction: n, arbitraryColor: n } for one file's text. */
+/** { hex: n, colorFunction: n, arbitraryColor: n, fontSize: n, radius: n } for one file's text. */
 export const count = (text) =>
   Object.fromEntries(Object.entries(RULES).map(([k, re]) => [k, (text.match(re) ?? []).length]))
 
@@ -37,8 +43,8 @@ export function ratchet(counts, baseline) {
   const problems = []
   for (const k of Object.keys(RULES)) {
     const have = counts[k] ?? 0, base = baseline[k] ?? 0
-    if (have > base) problems.push(`${k}: ${have} hard-coded colours in src/, the baseline allows ${base}: use a token (bo-* class or var(--...)) instead`)
-    if (have < base) problems.push(`${k}: ${have} hard-coded colours in src/, below the baseline ${base}: lower "${k}" in design-baseline.json to ${have}`)
+    if (have > base) problems.push(`${k}: ${have} hard-coded ${WHAT[k]} in src/, the baseline allows ${base}: use ${FIX[WHAT[k]]} instead`)
+    if (have < base) problems.push(`${k}: ${have} hard-coded ${WHAT[k]} in src/, below the baseline ${base}: lower "${k}" in design-baseline.json to ${have}`)
   }
   return problems
 }
@@ -88,18 +94,20 @@ function run() {
     if (f !== GENERATED) for (const [what, re] of facts) if (re.test(text)) problems.push(`${rel}: writes ${what} as a literal; use STORES from src/lib/data/stores.ts (business-data/)`)
     if (GOOGLE_FONTS.test(text)) problems.push(`${rel}: loads a font from Google; the fonts are self-hosted (next/font/local on src/styles/design-system/fonts)`)
     for (const k of Object.keys(RULES)) totals[k] += c[k]
-    perFile.push([rel, c.hex + c.colorFunction + c.arbitraryColor])
+    perFile.push([rel, c])
   }
   for (const f of ["next.config.js", "tailwind.config.js"]) if (GOOGLE_FONTS.test(fs.readFileSync(path.join(APP, f), "utf8"))) problems.push(`${f}: loads a font from Google`)
   const baseline = JSON.parse(fs.readFileSync(path.join(APP, "design-baseline.json"), "utf8"))
   const over = ratchet(totals, baseline)
   problems.push(...over)
-  if (over.some((p) => p.includes("the baseline allows"))) {
-    const top = perFile.filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f, n]) => `${f} ${n}`)
-    problems.push(`most colours: ${top.join(", ")}`)
+  for (const what of new Set(Object.values(WHAT))) {
+    const keys = Object.keys(WHAT).filter((k) => WHAT[k] === what)
+    if (!over.some((p) => p.includes(`hard-coded ${what}`) && p.includes("the baseline allows"))) continue
+    const top = perFile.map(([f, c]) => [f, keys.reduce((n, k) => n + c[k], 0)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f, n]) => `${f} ${n}`)
+    problems.push(`most ${what}: ${top.join(", ")}`)
   }
   for (const p of problems) console.error(`  ${p}`)
-  console.log(`design: ${problems.length ? `FAILED (${problems.length})` : "ok"} (${files.length} files; colours hex ${totals.hex}, rgb/hsl ${totals.colorFunction}, arbitrary classes ${totals.arbitraryColor})`)
+  console.log(`design: ${problems.length ? `FAILED (${problems.length})` : "ok"} (${files.length} files; colours hex ${totals.hex}, rgb/hsl ${totals.colorFunction}, arbitrary classes ${totals.arbitraryColor}; font sizes ${totals.fontSize}; radii ${totals.radius})`)
   return problems.length ? 1 : 0
 }
 

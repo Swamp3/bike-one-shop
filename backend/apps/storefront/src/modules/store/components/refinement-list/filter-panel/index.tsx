@@ -49,13 +49,13 @@ const Group = ({
 }) => (
   <details
     open={open}
-    className="group/facet mb-2 rounded-[10px] border border-bo-line bg-bo-surface"
+    className="group/facet mb-2 rounded border border-bo-line bg-bo-surface"
   >
-    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-[10px] px-3.5 py-3 font-heading text-[13.5px] font-semibold uppercase tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-bo-accent [&::-webkit-details-marker]:hidden">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded px-3.5 py-3 font-heading text-bo-base font-semibold uppercase tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-bo-accent [&::-webkit-details-marker]:hidden">
       <span>
         {title}
         {selectedCount > 0 && (
-          <span className="ml-1.5 tabular-nums text-[11px] font-normal text-bo-accent-strong">
+          <span className="ml-1.5 tabular-nums text-bo-1 font-normal text-bo-accent-strong">
             ({selectedCount})
           </span>
         )}
@@ -98,7 +98,7 @@ const CheckboxGroup = ({
             key={v.value}
             className={hiddenOnMobile.has(v.value) ? "max-md:hidden" : undefined}
           >
-            <label className="flex cursor-pointer items-center gap-2.5 rounded py-1.5 text-[13.5px] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bo-accent has-[:focus-visible]:[outline-offset:-2px]">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded py-1.5 text-bo-base has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bo-accent has-[:focus-visible]:[outline-offset:-2px]">
               <input
                 type="checkbox"
                 checked={selected.includes(v.value)}
@@ -113,7 +113,7 @@ const CheckboxGroup = ({
                 />
               )}
               <span className="min-w-0 flex-1 truncate">{v.label}</span>
-              <span className="tabular-nums text-[11.5px] text-bo-ink-faint">
+              <span className="tabular-nums text-bo-2 text-bo-ink-faint">
                 {v.count}
               </span>
             </label>
@@ -125,7 +125,7 @@ const CheckboxGroup = ({
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className={`mt-1 text-[12.5px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px] ${
+          className={`mt-1 text-bo-2 font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px] ${
             showAllOnDesktop ? "md:hidden" : ""
           }`}
         >
@@ -159,7 +159,7 @@ const PriceInputs = ({
   }
 
   const inputClass =
-    "w-full min-w-0 rounded-[7px] border border-bo-line bg-bo-surface px-2.5 py-2 text-[13px] tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent"
+    "w-full min-w-0 rounded border border-bo-line bg-bo-surface px-2.5 py-2 text-bo-base tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent"
 
   return (
     <form
@@ -168,7 +168,7 @@ const PriceInputs = ({
       onSubmit={onSubmit}
       className="flex items-end gap-2"
     >
-      <label htmlFor={`${id}-min`} className="flex-1 text-[11.5px] text-bo-ink-muted">
+      <label htmlFor={`${id}-min`} className="flex-1 text-bo-2 text-bo-ink-muted">
         Von (€)
         <input
           id={`${id}-min`}
@@ -182,7 +182,7 @@ const PriceInputs = ({
           className={inputClass}
         />
       </label>
-      <label htmlFor={`${id}-max`} className="flex-1 text-[11.5px] text-bo-ink-muted">
+      <label htmlFor={`${id}-max`} className="flex-1 text-bo-2 text-bo-ink-muted">
         Bis (€)
         <input
           id={`${id}-max`}
@@ -198,7 +198,7 @@ const PriceInputs = ({
       </label>
       <button
         type="submit"
-        className="rounded-[7px] border border-bo-ink bg-bo-ink px-2.5 py-2 text-[12.5px] font-semibold text-bo-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-accent"
+        className="rounded border border-bo-ink bg-bo-ink px-2.5 py-2 text-bo-2 font-semibold text-bo-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-accent"
       >
         OK
       </button>
@@ -256,14 +256,14 @@ const FilterPanel = ({
           {chips.map((chip) => (
             <div
               key={chip.id}
-              className="flex items-center gap-1.5 rounded-full border border-bo-line-strong bg-bo-surface-2 py-1 pl-3 pr-1.5 text-[12.5px]"
+              className="flex items-center gap-1.5 rounded-full border border-bo-line-strong bg-bo-surface-2 py-1 pl-3 pr-1.5 text-bo-2"
             >
               <span>{chip.label}</span>
               <button
                 type="button"
                 aria-label={`Filter entfernen: ${chip.label}`}
                 onClick={chip.remove}
-                className="flex h-4 w-4 items-center justify-center rounded-full bg-bo-line-strong text-[11px] leading-none text-bo-surface hover:bg-bo-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent"
+                className="flex h-4 w-4 items-center justify-center rounded-full bg-bo-line-strong text-bo-1 leading-none text-bo-surface hover:bg-bo-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent"
               >
                 ✕
               </button>
@@ -272,7 +272,7 @@ const FilterPanel = ({
           <button
             type="button"
             onClick={clearAll}
-            className="text-[12.5px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+            className="text-bo-2 font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
           >
             Alle zurücksetzen
           </button>

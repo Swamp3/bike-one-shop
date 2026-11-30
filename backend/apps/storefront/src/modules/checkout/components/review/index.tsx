@@ -32,7 +32,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
     <StepCard title="Bestellung prüfen" isOpen={isOpen} done={false}>
       {isOpen && previousStepsCompleted && (
         <>
-          <p className="m-0 mb-4 text-[13px] text-bo-ink-muted">
+          <p className="m-0 mb-4 text-bo-base text-bo-ink-muted">
             Mit Klick auf „Zahlungspflichtig bestellen“ gibst du eine
             verbindliche Bestellung ab. Es gelten unsere{" "}
             <LocalizedClientLink href="/agb" {...newTab} className={link}>

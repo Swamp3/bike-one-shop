@@ -57,7 +57,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
             classNames: {
               toast:
                 "!rounded-lg !border !border-bo-line !bg-bo-ink !text-bo-bg !shadow-lg",
-              title: "!font-sans !text-[13.5px] !font-semibold",
+              title: "!font-sans !text-bo-base !font-semibold",
             },
           }}
         />

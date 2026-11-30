@@ -72,7 +72,7 @@ const OrderTimeline = ({ order }: { order: HttpTypes.StoreOrder }) => {
           )}
           <span
             className={clx(
-              "relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[12px] font-bold",
+              "relative z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 text-bo-2 font-bold",
               step.bad
                 ? "border-bo-accent-strong bg-bo-accent-strong text-bo-accent-ink print:border-black print:bg-black print:text-white"
                 : step.done
@@ -86,7 +86,7 @@ const OrderTimeline = ({ order }: { order: HttpTypes.StoreOrder }) => {
           </span>
           <span
             className={clx(
-              "mt-1.5 text-[12px] leading-tight",
+              "mt-1.5 text-bo-2 leading-tight",
               step.done || i === current
                 ? "font-semibold text-bo-ink"
                 : "text-bo-ink-faint"
@@ -95,7 +95,7 @@ const OrderTimeline = ({ order }: { order: HttpTypes.StoreOrder }) => {
             {step.label}
           </span>
           {step.date && (
-            <span className="mt-0.5 text-[11px] text-bo-ink-faint print:text-black">
+            <span className="mt-0.5 text-bo-1 text-bo-ink-faint print:text-black">
               {step.date}
             </span>
           )}

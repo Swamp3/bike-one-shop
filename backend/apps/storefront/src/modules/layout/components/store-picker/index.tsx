@@ -65,7 +65,7 @@ const StorePicker = ({
     <>
       <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
       <div
-        className={`absolute top-full z-40 mt-1.5 rounded-[10px] border border-bo-header-line bg-bo-header-surface p-2 shadow-2xl ${
+        className={`absolute top-full z-40 mt-1.5 rounded border border-bo-header-line bg-bo-header-surface p-2 shadow-2xl ${
           // Mobile: no `relative` wrapper, so this spans the header row (like the mobile search panel).
           variant === "mobile"
             ? "left-4 right-4"
@@ -78,27 +78,27 @@ const StorePicker = ({
             type="button"
             onClick={() => choose(s.name)}
             aria-pressed={s.name === current.name}
-            className="flex w-full items-center justify-between gap-2.5 rounded-[7px] px-2.5 py-2.5 text-left text-[13px] text-bo-header-text hover:bg-bo-header-surface-2"
+            className="flex w-full items-center justify-between gap-2.5 rounded px-2.5 py-2.5 text-left text-bo-base text-bo-header-text hover:bg-bo-header-surface-2"
           >
             <span>
               <span className="block font-semibold">{s.name}</span>
-              <span className="block text-[11.5px] text-bo-header-muted">
+              <span className="block text-bo-2 text-bo-header-muted">
                 {s.address}
               </span>
-              <span className="block text-[11.5px] tabular-nums text-bo-header-muted">
+              <span className="block text-bo-2 tabular-nums text-bo-header-muted">
                 {hoursLine(s)}
               </span>
               {specialLines(s).map((line) => (
                 <span
                   key={line}
-                  className="block text-[11.5px] tabular-nums text-bo-header-text"
+                  className="block text-bo-2 tabular-nums text-bo-header-text"
                 >
                   Abweichend: {line}
                 </span>
               ))}
             </span>
             {s.name === current.name && (
-              <span className="shrink-0 text-[14px] text-bo-header-accent" aria-hidden="true">
+              <span className="shrink-0 text-bo-base text-bo-header-accent" aria-hidden="true">
                 ✓
               </span>
             )}
@@ -107,7 +107,7 @@ const StorePicker = ({
         <LocalizedClientLink
           href="/standorte"
           onClick={() => setOpen(false)}
-          className="mt-1 block rounded-[7px] border-t border-bo-header-line px-2.5 pt-2.5 text-[12px] font-semibold text-bo-header-accent"
+          className="mt-1 block rounded border-t border-bo-header-line px-2.5 pt-2.5 text-bo-2 font-semibold text-bo-header-accent"
         >
           Alle Filialen &amp; Öffnungszeiten →
         </LocalizedClientLink>
@@ -142,7 +142,7 @@ const StorePicker = ({
           type="button"
           aria-label={`Filiale wählen: ${current.name}, ${current.address}`}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[38px] items-center gap-1.5 rounded-lg border border-bo-header-line bg-bo-header-surface px-2.5 text-[12.5px] font-semibold text-bo-header-text"
+          className="flex h-[38px] items-center gap-1.5 rounded-lg border border-bo-header-line bg-bo-header-surface px-2.5 text-bo-2 font-semibold text-bo-header-text"
         >
           <PinIcon className="h-3.5 w-3.5 shrink-0 text-bo-header-accent" />
           <span className="max-w-[120px] truncate">{current.name}</span>

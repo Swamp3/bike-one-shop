@@ -65,11 +65,11 @@ const ProductTemplate = ({
 
           <div className="flex flex-col gap-3.5">
             {product.collection?.title && (
-              <div className="tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+              <div className="tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
                 {product.collection.title}
               </div>
             )}
-            <h1 className="m-0 font-heading text-[28px] font-semibold md:text-[32px]">
+            <h1 className="m-0 font-heading text-bo-11 font-semibold md:text-bo-h2">
               {product.title}
             </h1>
 
@@ -81,7 +81,7 @@ const ProductTemplate = ({
               <ProductActionsWrapper id={product.id} region={region} />
             </Suspense>
 
-            <div className="flex items-start gap-2 pt-1 text-[12px] text-bo-ink-muted">
+            <div className="flex items-start gap-2 pt-1 text-bo-2 text-bo-ink-muted">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -102,7 +102,7 @@ const ProductTemplate = ({
             </div>
 
             <div className="mt-1 flex flex-col gap-2 border-t border-bo-line pt-3">
-              <div className="flex items-center gap-2 text-[12.5px] text-bo-ink-muted">
+              <div className="flex items-center gap-2 text-bo-2 text-bo-ink-muted">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -115,7 +115,7 @@ const ProductTemplate = ({
                 </svg>
                 Bikefitting vor Ort — Oldenburg &amp; Osnabrück
               </div>
-              <div className="flex items-center gap-2 text-[12.5px] text-bo-ink-muted">
+              <div className="flex items-center gap-2 text-bo-2 text-bo-ink-muted">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -138,7 +138,7 @@ const ProductTemplate = ({
         </div>
 
       <section className="px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-[20px] font-semibold">
+        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
           Technische Daten
         </h2>
         <BikeOneSpecTable product={product} />
@@ -150,17 +150,17 @@ const ProductTemplate = ({
 
       {product.description && (
         <section className="px-4 py-7 md:px-6 md:py-9">
-          <h2 className="m-0 mb-4 font-heading text-[20px] font-semibold">
+          <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
             Produktbeschreibung
           </h2>
-          <p className="max-w-[70ch] whitespace-pre-line text-[15px] leading-relaxed text-bo-ink-muted">
+          <p className="max-w-[70ch] whitespace-pre-line text-bo-base leading-relaxed text-bo-ink-muted">
             {product.description}
           </p>
         </section>
       )}
 
       <section id="versand" className="scroll-mt-24 px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-[20px] font-semibold">
+        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
           Versand &amp; Rückgabe
         </h2>
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
@@ -194,12 +194,12 @@ const ProductTemplate = ({
           ].map((item) => (
             <div
               key={item.title}
-              className="rounded-[10px] border border-bo-line bg-bo-surface p-3.5"
+              className="rounded border border-bo-line bg-bo-surface p-3.5"
             >
-              <h3 className="m-0 mb-1 font-heading text-[14px] font-semibold">
+              <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
                 {item.title}
               </h3>
-              <p className="m-0 text-[12.5px] leading-relaxed text-bo-ink-muted">
+              <p className="m-0 text-bo-2 leading-relaxed text-bo-ink-muted">
                 {item.body}
               </p>
             </div>
@@ -208,7 +208,7 @@ const ProductTemplate = ({
       </section>
 
       <section className="px-4 py-7 md:px-6 md:py-9">
-        <h2 className="m-0 mb-4 font-heading text-[20px] font-semibold">
+        <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
           Das könnte dir auch gefallen
         </h2>
         <Suspense fallback={null}>

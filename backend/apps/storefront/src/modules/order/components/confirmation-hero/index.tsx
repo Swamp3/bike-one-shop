@@ -21,16 +21,16 @@ const ConfirmationHero = ({ order }: { order: HttpTypes.StoreOrder }) => {
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </div>
-      <h1 className="m-0 mb-1.5 font-heading text-[24px] font-semibold">
+      <h1 className="m-0 mb-1.5 font-heading text-bo-10 font-semibold">
         Danke für deine Bestellung!
       </h1>
-      <div className="tabular-nums text-[13.5px] text-bo-ink-muted">
+      <div className="tabular-nums text-bo-base text-bo-ink-muted">
         Bestellnummer{" "}
         <b className="font-bold text-bo-ink" data-testid="order-id">
           {order.display_id}
         </b>
       </div>
-      <p className="m-0 mt-2 text-[13px] text-bo-ink-muted">
+      <p className="m-0 mt-2 text-bo-base text-bo-ink-muted">
         Wir senden die Bestellbestätigung an{" "}
         <span className="font-semibold text-bo-ink" data-testid="order-email">
           {order.email}

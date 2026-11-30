@@ -1,5 +1,7 @@
 {
   "hex": 62,
   "colorFunction": 1,
-  "arbitraryColor": 2
+  "arbitraryColor": 2,
+  "fontSize": 0,
+  "radius": 0
 }

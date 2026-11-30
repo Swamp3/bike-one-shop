@@ -14,6 +14,33 @@ module.exports = {
     "./src/modules/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // Sizes and radii only from the design tokens (owner decision 2026-11-30, guidelines 12a): Tailwind's names replace its own
+    // scale, so text-sm or rounded-lg can only mean a token. Body text is --text-base, nothing is smaller than --text-1.
+    // The bo-* names of the preset (text-bo-2, text-bo-h1, rounded-bo-radius ...) stay available through extend.
+    fontSize: {
+      xs: "var(--text-1)",
+      sm: "var(--text-2)",
+      base: "var(--text-base)",
+      lg: "var(--text-7)",
+      xl: "var(--text-8)",
+      "2xl": "var(--text-10)",
+      "3xl": "var(--text-h2)",
+      "4xl": "var(--text-h1)",
+      "5xl": "var(--text-h1)",
+      "6xl": "var(--text-h1)",
+    },
+    // rounded = rounded-sm/-md/-lg = --radius (controls), rounded-xl/-2xl/-3xl = --radius-lg (cards, photos), rounded-full = pill.
+    borderRadius: {
+      none: "0px",
+      DEFAULT: "var(--radius)",
+      sm: "var(--radius)",
+      md: "var(--radius)",
+      lg: "var(--radius)",
+      xl: "var(--radius-lg)",
+      "2xl": "var(--radius-lg)",
+      "3xl": "var(--radius-lg)",
+      full: "var(--radius-pill)",
+    },
     extend: {
       transitionProperty: {
         width: "width margin",
@@ -42,14 +69,6 @@ module.exports = {
           header: "var(--header-bg)",
         },
       },
-      borderRadius: {
-        none: "0px",
-        soft: "2px",
-        base: "4px",
-        rounded: "8px",
-        large: "16px",
-        circle: "9999px",
-      },
       maxWidth: {
         "8xl": "100rem",
       },
@@ -61,9 +80,6 @@ module.exports = {
         large: "1440px",
         xlarge: "1680px",
         "2xlarge": "1920px",
-      },
-      fontSize: {
-        "3xl": "2rem",
       },
       // next/font/local (src/app/layout.tsx) sets --font-brand-*; the design-system stack follows as the fallback.
       // Prices and other numbers: tabular-nums (no mono face).

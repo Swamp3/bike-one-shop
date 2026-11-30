@@ -83,7 +83,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             className="flex h-full w-full flex-col items-center justify-center gap-y-3 border-t border-bo-line bg-bo-surface p-4 text-bo-ink"
             data-testid="mobile-actions"
           >
-            <div className="flex items-center gap-x-2 text-[14px]">
+            <div className="flex items-center gap-x-2 text-bo-base">
               <span data-testid="mobile-title" className="font-semibold">
                 {product.title}
               </span>
@@ -105,7 +105,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   type="button"
                   onClick={open}
                   data-testid="mobile-actions-button"
-                  className="w-full rounded border-[1.5px] border-bo-line-strong bg-transparent px-3 py-2.5 text-[13.5px] font-semibold text-bo-ink"
+                  className="w-full rounded border-[1.5px] border-bo-line-strong bg-transparent px-3 py-2.5 text-bo-base font-semibold text-bo-ink"
                 >
                   <div className="flex w-full items-center justify-between">
                     <span>
@@ -122,7 +122,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 onClick={handleAddToCart}
                 disabled={!inStock || !variant || isAdding}
                 data-testid="mobile-cart-button"
-                className="w-full rounded border-[1.5px] border-bo-ink bg-bo-ink px-3 py-2.5 text-[13.5px] font-semibold text-bo-bg disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+                className="w-full rounded border-[1.5px] border-bo-ink bg-bo-ink px-3 py-2.5 text-bo-base font-semibold text-bo-bg disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
               >
                 {!variant
                   ? "Größe wählen"

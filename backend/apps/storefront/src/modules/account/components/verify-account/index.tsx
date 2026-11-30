@@ -24,18 +24,18 @@ const VerifyAccount = () => {
       className="mx-auto flex w-full max-w-sm flex-col gap-y-4 rounded-xl border border-bo-line bg-bo-surface p-8"
       data-testid="verify-account-page"
     >
-      <h1 className="m-0 text-center font-heading text-[20px] font-semibold uppercase">
+      <h1 className="m-0 text-center font-heading text-bo-8 font-semibold uppercase">
         Konto aktivieren
       </h1>
 
       {!token ? (
-        <p className="m-0 text-center text-[13.5px] text-bo-ink-muted">
+        <p className="m-0 text-center text-bo-base text-bo-ink-muted">
           Dieser Link ist unvollständig. Melde dich an, um einen neuen
           Bestätigungslink anzufordern.
         </p>
       ) : (
         <>
-          <p className="m-0 text-[13.5px] text-bo-ink-muted">
+          <p className="m-0 text-bo-base text-bo-ink-muted">
             Melde dich mit der E-Mail-Adresse und dem Passwort deiner
             Registrierung an, um dein Konto zu aktivieren. Das geht auf jedem
             Gerät.
@@ -72,7 +72,7 @@ const VerifyAccount = () => {
 
       <LocalizedClientLink
         href="/account"
-        className="text-center text-[13px] font-semibold text-bo-ink underline underline-offset-2"
+        className="text-center text-bo-base font-semibold text-bo-ink underline underline-offset-2"
       >
         Zur Anmeldung
       </LocalizedClientLink>

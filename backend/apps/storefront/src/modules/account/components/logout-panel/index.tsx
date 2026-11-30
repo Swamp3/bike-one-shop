@@ -33,13 +33,13 @@ const LogoutPanel = () => {
         <path d="M12 8v5" />
         <circle cx="12" cy="16" r=".5" fill="currentColor" />
       </svg>
-      <p className="m-0 mb-4 text-[14.5px] text-bo-ink-muted">
+      <p className="m-0 mb-4 text-bo-base text-bo-ink-muted">
         Möchtest du dich wirklich abmelden?
       </p>
       <div className="flex justify-center gap-2.5">
         <LocalizedClientLink
           href="/account/orders"
-          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-line-strong bg-transparent px-[18px] py-3 text-[14px] font-semibold text-bo-ink hover:border-bo-ink"
+          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-line-strong bg-transparent px-[18px] py-3 text-bo-base font-semibold text-bo-ink hover:border-bo-ink"
         >
           Abbrechen
         </LocalizedClientLink>
@@ -47,7 +47,7 @@ const LogoutPanel = () => {
           type="button"
           onClick={confirmLogout}
           disabled={pending || confirmed}
-          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
         >
           {confirmed ? "Wird abgemeldet…" : "Ja, abmelden"}
         </button>

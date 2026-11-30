@@ -74,7 +74,7 @@ const StoreSelect = () => {
             <label
               key={s.id}
               className={clx(
-                "flex cursor-pointer items-start gap-3 rounded-[10px] border-[1.5px] border-bo-line bg-bo-surface p-3.5",
+                "flex cursor-pointer items-start gap-3 rounded border-[1.5px] border-bo-line bg-bo-surface p-3.5",
                 selected === s.id &&
                   "border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))]"
               )}
@@ -87,13 +87,13 @@ const StoreSelect = () => {
                 className="mt-0.5 h-[17px] w-[17px] shrink-0 accent-bo-accent"
               />
               <div className="min-w-0 flex-1">
-                <div className="font-heading text-[16px] font-semibold">
+                <div className="font-heading text-bo-base font-semibold">
                   {s.name}
                 </div>
-                <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
+                <div className="mt-0.5 text-bo-2 text-bo-ink-muted">
                   {s.address}
                 </div>
-                <div className="mt-1.5 flex items-start gap-1.5 text-[12px] text-bo-ink-faint">
+                <div className="mt-1.5 flex items-start gap-1.5 text-bo-2 text-bo-ink-faint">
                   <ClockIcon className="mt-[2px] h-[13px] w-[13px] shrink-0" />
                   <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 tabular-nums">
                     {hoursRows(s).map((r) => (
@@ -105,7 +105,7 @@ const StoreSelect = () => {
                   </dl>
                 </div>
                 {specialLines(s).length > 0 && (
-                  <div className="mt-1.5 text-[12px] text-bo-ink-muted">
+                  <div className="mt-1.5 text-bo-2 text-bo-ink-muted">
                     <div className="font-semibold">Abweichende Öffnungszeiten</div>
                     <ul className="m-0 list-none p-0 tabular-nums">
                       {specialLines(s).map((line) => (
@@ -114,7 +114,7 @@ const StoreSelect = () => {
                     </ul>
                   </div>
                 )}
-                <div className="mt-1 text-[12px] text-bo-ink-faint">
+                <div className="mt-1 text-bo-2 text-bo-ink-faint">
                   {s.phone} · {s.email}
                 </div>
               </div>
@@ -125,20 +125,20 @@ const StoreSelect = () => {
         <div className="mt-auto flex flex-col gap-2 border-t border-dashed border-bo-line pt-3.5 sm:flex-row sm:items-center sm:justify-between">
           <LocalizedClientLink
             href="/"
-            className="rounded border-[1.5px] border-bo-line-strong px-[18px] py-3 text-center text-[14px] font-semibold text-bo-ink hover:border-bo-ink"
+            className="rounded border-[1.5px] border-bo-line-strong px-[18px] py-3 text-center text-bo-base font-semibold text-bo-ink hover:border-bo-ink"
           >
             ← Zurück
           </LocalizedClientLink>
           <button
             type="button"
             onClick={save}
-            className="rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+            className="rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
           >
             Als bevorzugte Filiale speichern
           </button>
         </div>
         {saved && (
-          <p className="text-[12.5px] font-semibold text-bo-ok">
+          <p className="text-bo-2 font-semibold text-bo-ok">
             ✓ Gespeichert — die Kopfzeile zeigt jetzt{" "}
             {STORES.find((s) => s.id === selected)?.name} als deine Filiale.
           </p>

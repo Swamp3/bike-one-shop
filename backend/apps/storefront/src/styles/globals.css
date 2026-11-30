@@ -33,17 +33,15 @@
 }
 
 @layer base {
+  /* Body text like the website (guidelines 2, owner decision 12a): --text-base, line height 1.6. */
+  body {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
   h1,
   h2,
   h3 {
     @apply font-heading;
-  }
-}
-
-@layer components {
-  /* Medusa's txt-* classes name the family "Inter" literally; the shop's Inter is self-hosted under a hashed name. */
-  [class*="txt-"] {
-    @apply font-sans;
   }
 }
 
@@ -123,7 +121,7 @@
   }
 
   .text-xsmall-regular {
-    @apply text-[10px] leading-4 font-normal;
+    @apply text-bo-1 leading-4 font-normal;
   }
 
   .text-small-regular {
@@ -159,18 +157,18 @@
   }
 
   .text-2xl-regular {
-    @apply text-[30px] leading-[48px] font-normal;
+    @apply text-bo-h2 leading-[48px] font-normal;
   }
 
   .text-2xl-semi {
-    @apply text-[30px] leading-[48px] font-semibold;
+    @apply text-bo-h2 leading-[48px] font-semibold;
   }
 
   .text-3xl-regular {
-    @apply text-[32px] leading-[44px] font-normal;
+    @apply text-bo-h2 leading-[44px] font-normal;
   }
 
   .text-3xl-semi {
-    @apply text-[32px] leading-[44px] font-semibold;
+    @apply text-bo-h2 leading-[44px] font-semibold;
   }
 }

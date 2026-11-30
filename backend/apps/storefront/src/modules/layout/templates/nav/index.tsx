@@ -99,7 +99,7 @@ export default async function Nav() {
                   <li className="mx-3">
                     <LocalizedClientLink
                       href={`/categories/${c.handle}`}
-                      className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-[13px] font-semibold uppercase tracking-wide text-bo-ink hover:border-bo-accent"
+                      className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-bo-base font-semibold uppercase tracking-wide text-bo-ink hover:border-bo-accent"
                     >
                       {c.name}
                     </LocalizedClientLink>
@@ -108,7 +108,7 @@ export default async function Nav() {
                     <li key={child.id} className="mx-3">
                       <LocalizedClientLink
                         href={`/categories/${child.handle}`}
-                        className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-[13px] font-medium uppercase tracking-wide text-bo-ink-muted hover:border-bo-accent hover:text-bo-ink"
+                        className="block whitespace-nowrap border-b-2 border-transparent py-1.5 font-heading text-bo-base font-medium uppercase tracking-wide text-bo-ink-muted hover:border-bo-accent hover:text-bo-ink"
                       >
                         {child.name}
                       </LocalizedClientLink>

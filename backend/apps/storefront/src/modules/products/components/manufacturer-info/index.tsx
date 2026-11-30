@@ -58,14 +58,14 @@ export default function ManufacturerInfo({
 
   return (
     <section className="px-4 py-7 md:px-6 md:py-9" data-testid="manufacturer-info">
-      <h2 className="m-0 mb-4 font-heading text-[20px] font-semibold">
+      <h2 className="m-0 mb-4 font-heading text-bo-8 font-semibold">
         Herstellerinformationen
       </h2>
-      <table className="w-full border-collapse text-[13.5px]">
+      <table className="w-full border-collapse text-bo-base">
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-bo-line last:border-b-0">
-              <th className="w-[42%] py-2.5 pr-3 text-left align-top tabular-nums text-[11.5px] font-semibold uppercase tracking-wide text-bo-ink-faint">
+              <th className="w-[42%] py-2.5 pr-3 text-left align-top tabular-nums text-bo-2 font-semibold uppercase tracking-wide text-bo-ink-faint">
                 {row.label}
               </th>
               <td className="py-2.5 text-bo-ink">{row.value}</td>
@@ -75,10 +75,10 @@ export default function ManufacturerInfo({
       </table>
       {safety && (
         <div className="mt-4 max-w-[70ch]">
-          <h3 className="m-0 mb-1 font-heading text-[14px] font-semibold">
+          <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
             Sicherheitshinweise
           </h3>
-          <p className="m-0 whitespace-pre-line text-[13.5px] leading-relaxed text-bo-ink-muted">
+          <p className="m-0 whitespace-pre-line text-bo-base leading-relaxed text-bo-ink-muted">
             {safety}
           </p>
         </div>

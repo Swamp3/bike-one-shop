@@ -31,7 +31,7 @@ const StepCard = ({
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2
           className={clx(
-            "m-0 flex items-center gap-2 font-heading text-[16px] font-semibold uppercase tracking-wide",
+            "m-0 flex items-center gap-2 font-heading text-bo-base font-semibold uppercase tracking-wide",
             { "text-bo-ink-faint": !isOpen && !done }
           )}
         >
@@ -53,7 +53,7 @@ const StepCard = ({
             type="button"
             onClick={onEdit}
             data-testid={editTestId}
-            className="shrink-0 text-[13px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+            className="shrink-0 text-bo-base font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
           >
             Ändern
           </button>

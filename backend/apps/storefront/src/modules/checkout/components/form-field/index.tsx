@@ -17,7 +17,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
   ({ label, name, className, wrapperClassName, ...props }, ref) => {
     return (
       <div className={clx("flex flex-col gap-1.5", wrapperClassName)}>
-        <label htmlFor={name} className="text-[12.5px] font-semibold text-bo-ink-muted">
+        <label htmlFor={name} className="text-bo-2 font-semibold text-bo-ink-muted">
           {label}
           {props.required && <span className="text-bo-accent-strong"> *</span>}
         </label>
@@ -26,7 +26,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
           id={name}
           name={name}
           className={clx(
-            "rounded-[7px] border border-bo-line bg-bo-surface px-3 py-2.5 text-[14px] text-bo-ink placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none",
+            "rounded border border-bo-line bg-bo-surface px-3 py-2.5 text-bo-base text-bo-ink placeholder:text-bo-ink-faint focus:border-bo-accent focus:outline-none",
             className
           )}
           {...props}
@@ -43,7 +43,7 @@ export const SelectField = React.forwardRef<
 >(({ label, name, children, ...props }, ref) => {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="text-[12.5px] font-semibold text-bo-ink-muted">
+      <label htmlFor={name} className="text-bo-2 font-semibold text-bo-ink-muted">
         {label}
         {props.required && <span className="text-bo-accent-strong"> *</span>}
       </label>
@@ -51,7 +51,7 @@ export const SelectField = React.forwardRef<
         ref={ref}
         id={name}
         name={name}
-        className="rounded-[7px] border border-bo-line bg-bo-surface px-3 py-2.5 text-[14px] text-bo-ink focus:border-bo-accent focus:outline-none"
+        className="rounded border border-bo-line bg-bo-surface px-3 py-2.5 text-bo-base text-bo-ink focus:border-bo-accent focus:outline-none"
         {...props}
       >
         {children}

@@ -39,7 +39,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
   return (
     <label
       className={clx(
-        "flex items-start gap-3 rounded-[10px] border-[1.5px] p-3.5",
+        "flex items-start gap-3 rounded border-[1.5px] p-3.5",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         active
           ? "border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))]"
@@ -56,12 +56,12 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
         data-testid="payment-container-radio"
       />
       <div className="flex-1">
-        <div className="text-[14px] font-semibold">
+        <div className="text-bo-base font-semibold">
           {label || paymentProviderId}
         </div>
         {isManual(paymentProviderId) && (
           <>
-            <p className="m-0 mt-1 text-[12.5px] text-bo-ink-muted">
+            <p className="m-0 mt-1 text-bo-2 text-bo-ink-muted">
               Schließt die Bestellung ohne echte Zahlungsabwicklung ab —
               aktuell ist noch kein produktiver Zahlungsanbieter angebunden.
             </p>

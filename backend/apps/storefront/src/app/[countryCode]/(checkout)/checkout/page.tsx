@@ -23,7 +23,7 @@ export default async function Checkout() {
 
   return (
     <div className="content-container py-6 md:py-8">
-      <h1 className="m-0 mb-1 font-heading text-[26px] font-semibold md:text-[30px]">
+      <h1 className="m-0 mb-1 font-heading text-bo-11 font-semibold md:text-bo-h2">
         Kasse
       </h1>
       <StepNav cart={cart} />

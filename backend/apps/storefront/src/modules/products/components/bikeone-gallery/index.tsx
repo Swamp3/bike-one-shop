@@ -137,7 +137,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
               </button>
               <span
                 aria-live="polite"
-                className="absolute bottom-2 right-2 rounded-full bg-[color-mix(in_srgb,var(--bo-ink)_70%,transparent)] px-2 py-0.5 tabular-nums text-[11px] text-bo-bg md:hidden"
+                className="absolute bottom-2 right-2 rounded-full bg-[color-mix(in_srgb,var(--bo-ink)_70%,transparent)] px-2 py-0.5 tabular-nums text-bo-1 text-bo-bg md:hidden"
               >
                 {active + 1} / {images.length}
               </span>
@@ -177,7 +177,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
   return (
     <div className="md:sticky md:top-[140px]">
       <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-bo-line bg-bo-surface-2 [background-image:repeating-linear-gradient(135deg,var(--bo-line)_0px,var(--bo-line)_1px,transparent_1px,transparent_9px)]">
-        <div className="text-center tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+        <div className="text-center tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
           <svg
             viewBox="0 0 20 20"
             fill="none"

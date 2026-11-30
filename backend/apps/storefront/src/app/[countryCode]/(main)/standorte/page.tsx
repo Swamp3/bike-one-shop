@@ -15,16 +15,16 @@ export default function StandortePage() {
       <PlpBreadcrumb items={[{ label: "Start", href: "/" }, { label: "Standorte" }]} />
 
       <div className="px-4 pt-3.5 md:px-6">
-        <h1 className="m-0 font-heading text-[26px] font-semibold leading-tight md:text-[30px]">
+        <h1 className="m-0 font-heading text-bo-11 font-semibold leading-tight md:text-bo-h2">
           Standorte
         </h1>
-        <p className="mt-1.5 max-w-[60ch] text-[13.5px] leading-relaxed text-bo-ink-muted">
+        <p className="mt-1.5 max-w-[60ch] text-bo-base leading-relaxed text-bo-ink-muted">
           Wähle deine bevorzugte BikeOne-Filiale — für Beratung vor Ort, den
           Werkstatt-Kontakt und um sie im Header vorausgewählt zu haben.
         </p>
 
-        <div className="mt-3 inline-flex items-start gap-2 rounded-[9px] border border-bo-line bg-bo-wait-bg px-3 py-2.5 text-[12.5px] leading-snug text-bo-wait">
-          <span className="mt-[1px] tabular-nums text-[10px] font-bold uppercase tracking-wide">
+        <div className="mt-3 inline-flex items-start gap-2 rounded border border-bo-line bg-bo-wait-bg px-3 py-2.5 text-bo-2 leading-snug text-bo-wait">
+          <span className="mt-[1px] tabular-nums text-bo-1 font-bold uppercase tracking-wide">
             Bald verfügbar
           </span>
           <span className="text-bo-ink-muted">

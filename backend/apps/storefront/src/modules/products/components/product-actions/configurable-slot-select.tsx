@@ -67,12 +67,12 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
 
   return (
     <div
-      className="flex flex-col gap-y-2 rounded-[10px] border-[1.5px] border-dashed border-bo-line-strong bg-bo-surface-2 p-3"
+      className="flex flex-col gap-y-2 rounded border-[1.5px] border-dashed border-bo-line-strong bg-bo-surface-2 p-3"
       data-testid={dataTestId}
     >
-      <span className="font-heading text-[13.5px] font-semibold uppercase tracking-wide">
+      <span className="font-heading text-bo-base font-semibold uppercase tracking-wide">
         {slot.slot}
-        <span className="ml-1.5 tabular-nums text-[10px] font-normal normal-case text-bo-ink-faint">
+        <span className="ml-1.5 tabular-nums text-bo-1 font-normal normal-case text-bo-ink-faint">
           — Komponente wechseln
         </span>
       </span>
@@ -92,7 +92,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
               disabled={disabled}
               data-testid="configurable-slot-option"
               className={clx(
-                "flex items-center gap-3 rounded-[8px] border-[1.5px] bg-bo-surface p-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+                "flex items-center gap-3 rounded border-[1.5px] bg-bo-surface p-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60",
                 isSelected
                   ? "border-bo-accent ring-1 ring-bo-accent"
                   : "border-bo-line hover:border-bo-line-strong"
@@ -110,11 +110,11 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold">
+                <span className="block truncate text-bo-base font-semibold">
                   {option.title}
                 </span>
                 {option.isDefault && (
-                  <span className="block tabular-nums text-[10px] text-bo-ink-faint">
+                  <span className="block tabular-nums text-bo-1 text-bo-ink-faint">
                     Standard, im Grundpreis enthalten
                   </span>
                 )}
@@ -123,7 +123,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
               {delta && (
                 <span
                   className={clx(
-                    "shrink-0 whitespace-nowrap tabular-nums text-[12px] font-bold",
+                    "shrink-0 whitespace-nowrap tabular-nums text-bo-2 font-bold",
                     option.isDefault ? "text-bo-ink-faint" : "text-bo-accent-strong"
                   )}
                 >
@@ -136,7 +136,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
       </div>
 
       {selectedOption && !selectedOption.isDefault && (
-        <p className="m-0 text-[11.5px] leading-snug text-bo-ink-faint">
+        <p className="m-0 text-bo-2 leading-snug text-bo-ink-faint">
           Hinweis: Das Produktfoto zeigt weiterhin die Standard-Ausstattung
           ({defaultOption?.title}) — eine Vorschau mit {selectedOption.title}{" "}
           folgt.

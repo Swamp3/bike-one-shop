@@ -38,7 +38,7 @@ export default async function OrderCompletedTemplate({
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
           <ConfirmationHero order={order} />
 
-          <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 border-t border-bo-line p-0 pt-4 text-[13.5px] text-bo-ink-muted">
+          <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 border-t border-bo-line p-0 pt-4 text-bo-base text-bo-ink-muted">
             <li className="flex gap-2.5">
               <CheckIcon />
               <span>
@@ -70,7 +70,7 @@ export default async function OrderCompletedTemplate({
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
             Bestellübersicht
           </h2>
           <ConfirmationItems order={order} />
@@ -92,24 +92,24 @@ export default async function OrderCompletedTemplate({
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
             Lieferung
           </h2>
           <ConfirmationShipping order={order} />
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
             Zahlung
           </h2>
           <PaymentDetails order={order} />
         </div>
 
         <div className="rounded-xl border border-bo-line bg-bo-surface p-5">
-          <h2 className="m-0 mb-2 font-heading text-[14px] font-semibold uppercase tracking-wide">
+          <h2 className="m-0 mb-2 font-heading text-bo-base font-semibold uppercase tracking-wide">
             Rückgabe &amp; Umtausch
           </h2>
-          <p className="m-0 text-[13.5px] leading-relaxed text-bo-ink-muted">
+          <p className="m-0 text-bo-base leading-relaxed text-bo-ink-muted">
             14 Tage Widerrufsrecht bei Online-Bestellungen. Alle Einzelheiten
             findest du in unserer{" "}
             <LocalizedClientLink
@@ -124,7 +124,7 @@ export default async function OrderCompletedTemplate({
 
         <LocalizedClientLink
           href="/store"
-          className="block w-full rounded border-[1.5px] border-bo-line-strong py-3 text-center text-[14.5px] font-semibold hover:border-bo-ink"
+          className="block w-full rounded border-[1.5px] border-bo-line-strong py-3 text-center text-bo-base font-semibold hover:border-bo-ink"
         >
           Weiter einkaufen
         </LocalizedClientLink>

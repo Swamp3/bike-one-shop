@@ -54,7 +54,7 @@ export default function CategoryTemplate({
       <PlpPageHead title={category.name} />
 
       {category.description && (
-        <p className="max-w-[70ch] px-4 pb-2 text-[13.5px] text-bo-ink-muted md:px-6">
+        <p className="max-w-[70ch] px-4 pb-2 text-bo-base text-bo-ink-muted md:px-6">
           {category.description}
         </p>
       )}
@@ -66,7 +66,7 @@ export default function CategoryTemplate({
             <li key={c.id}>
               <LocalizedClientLink
                 href={`/categories/${c.handle}`}
-                className="block rounded-full border border-bo-line-strong bg-bo-surface-2 px-3 py-1 text-[12.5px] hover:border-bo-accent hover:text-bo-accent-strong"
+                className="block rounded-full border border-bo-line-strong bg-bo-surface-2 px-3 py-1 text-bo-2 hover:border-bo-accent hover:text-bo-accent-strong"
               >
                 {c.name}
               </LocalizedClientLink>

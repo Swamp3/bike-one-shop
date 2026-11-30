@@ -34,13 +34,13 @@ const ResendActivation = () => {
         type="button"
         onClick={resend}
         disabled={seconds > 0}
-        className="text-[13px] font-semibold text-bo-ink underline underline-offset-2 disabled:cursor-not-allowed disabled:text-bo-ink-muted disabled:no-underline"
+        className="text-bo-base font-semibold text-bo-ink underline underline-offset-2 disabled:cursor-not-allowed disabled:text-bo-ink-muted disabled:no-underline"
       >
         {seconds > 0
           ? `Erneut senden in ${seconds} s`
           : "Bestätigungs-E-Mail erneut senden"}
       </button>
-      <p className="m-0 mt-1 text-[12.5px] text-bo-ink-muted" role="status" aria-live="polite">
+      <p className="m-0 mt-1 text-bo-2 text-bo-ink-muted" role="status" aria-live="polite">
         {sent && "Falls eine Bestätigung auf dich wartet, haben wir dir eine neue E-Mail geschickt. Prüfe auch den Spam-Ordner."}
       </p>
     </div>

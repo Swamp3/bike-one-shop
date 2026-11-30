@@ -25,10 +25,10 @@ export default async function Footer() {
       {process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === "true" && (
         <div className="border-b border-bo-line bg-bo-surface-2 px-4 py-6 md:flex md:items-center md:gap-10 md:px-6 md:py-8">
           <div>
-            <h3 className="mb-1 font-heading text-lg font-semibold md:text-[19px]">
+            <h3 className="mb-1 font-heading text-lg font-semibold md:text-bo-8">
               Neuigkeiten, bevor sie im Laden stehen
             </h3>
-            <p className="mb-3.5 max-w-[48ch] text-[13px] text-bo-ink-muted md:mb-0">
+            <p className="mb-3.5 max-w-[48ch] text-bo-base text-bo-ink-muted md:mb-0">
               Neue Modelle, Werkstatt-Termine und Filial-Events — max. zweimal
               im Monat, jederzeit abbestellbar.
             </p>
@@ -41,7 +41,7 @@ export default async function Footer() {
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 md:grid-cols-4 md:px-6 md:py-8">
         <div>
-          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
             Standorte
           </h4>
           {STORES.map((s) => {
@@ -49,9 +49,9 @@ export default async function Footer() {
             return (
               <div
                 key={s.id}
-                className="mb-2.5 text-[12.5px] leading-relaxed text-bo-ink-muted last:mb-0"
+                className="mb-2.5 text-bo-2 leading-relaxed text-bo-ink-muted last:mb-0"
               >
-                <b className="mb-0.5 block text-[13px] text-bo-ink">{s.name}</b>
+                <b className="mb-0.5 block text-bo-base text-bo-ink">{s.name}</b>
                 {s.address}
                 <br />
                 <span className="tabular-nums">{hoursLine(s)}</span>
@@ -75,7 +75,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
             {collections.length ? "Marken" : "Service"}
           </h4>
           <ul className="flex flex-col gap-2">
@@ -84,14 +84,14 @@ export default async function Footer() {
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/collections/${c.handle}`}
-                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                    className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
                   >
                     {c.title}
                   </LocalizedClientLink>
                 </li>
               ))
             ) : (
-              <li className="text-[13px] text-bo-ink-muted">
+              <li className="text-bo-base text-bo-ink-muted">
                 Bikefitting-Termin
               </li>
             )}
@@ -99,7 +99,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
             Kategorien
           </h4>
           <ul className="flex flex-col gap-2">
@@ -112,7 +112,7 @@ export default async function Footer() {
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/categories/${c.handle}`}
-                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                    className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
                   >
                     {c.name}
                   </LocalizedClientLink>
@@ -122,7 +122,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
             Rechtliches
           </h4>
           <ul className="flex flex-col gap-2">
@@ -131,7 +131,7 @@ export default async function Footer() {
                 href={IMPRESSUM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Impressum
               </a>
@@ -139,7 +139,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/agb"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 AGB
               </LocalizedClientLink>
@@ -149,7 +149,7 @@ export default async function Footer() {
                 href={DATENSCHUTZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Datenschutz
               </a>
@@ -157,7 +157,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/widerrufsrecht"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+                className="text-bo-base text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Widerrufsrecht
               </LocalizedClientLink>
@@ -166,7 +166,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-line px-4 py-4 text-[11.5px] text-bo-ink-faint md:px-6">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-line px-4 py-4 text-bo-2 text-bo-ink-faint md:px-6">
         <span className="tabular-nums">
           © {new Date().getFullYear()} {COMPANY.name}
         </span>

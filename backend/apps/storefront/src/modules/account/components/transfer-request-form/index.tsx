@@ -28,10 +28,10 @@ export default function TransferRequestForm() {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h3 className="m-0 mb-1 font-heading text-[14px] font-semibold">
+        <h3 className="m-0 mb-1 font-heading text-bo-base font-semibold">
           Bestellung übertragen
         </h3>
-        <p className="m-0 text-[12.5px] text-bo-ink-muted">
+        <p className="m-0 text-bo-2 text-bo-ink-muted">
           Bestellung nicht in der Übersicht? Verknüpfe sie mit deinem Konto.
         </p>
       </div>
@@ -47,11 +47,11 @@ export default function TransferRequestForm() {
         </AccountSubmitButton>
       </form>
       {!state.success && state.error && (
-        <p className="m-0 text-[12.5px] text-bo-accent-strong">{state.error}</p>
+        <p className="m-0 text-bo-2 text-bo-accent-strong">{state.error}</p>
       )}
       {showSuccess && (
-        <div className="flex items-start justify-between gap-3 rounded-[9px] bg-bo-ok-bg p-3">
-          <p className="m-0 text-[12.5px] text-bo-ok">
+        <div className="flex items-start justify-between gap-3 rounded bg-bo-ok-bg p-3">
+          <p className="m-0 text-bo-2 text-bo-ok">
             ✓ Übertragung für Bestellung {state.order?.id} angefragt — eine
             E-Mail wurde an {state.order?.email} gesendet.
           </p>

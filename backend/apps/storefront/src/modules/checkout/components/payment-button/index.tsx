@@ -15,7 +15,7 @@ type PaymentButtonProps = {
 }
 
 const primaryBtn =
-  "w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3.5 text-[15px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+  "w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3.5 text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
 
 const PaymentButton: React.FC<PaymentButtonProps> = ({
   cart,
@@ -258,7 +258,7 @@ const SumUpPaymentButton = ({
       >
         Zahlungspflichtig bestellen
       </button>
-      <p className="m-0 mt-2 text-center text-[12px] text-bo-ink-muted">
+      <p className="m-0 mt-2 text-center text-bo-2 text-bo-ink-muted">
         Du wirst zur Zahlung zu SumUp weitergeleitet.
       </p>
       <ErrorMessage

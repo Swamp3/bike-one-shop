@@ -31,18 +31,18 @@ export function Pagination({
         type="button"
         disabled={page <= 1}
         onClick={() => goTo(page - 1)}
-        className="rounded-[7px] border border-bo-line bg-bo-surface px-4 py-2.5 text-[13px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded border border-bo-line bg-bo-surface px-4 py-2.5 text-bo-base font-semibold disabled:cursor-not-allowed disabled:opacity-40"
       >
         ← Zurück
       </button>
-      <span className="tabular-nums text-[12px] text-bo-ink-muted">
+      <span className="tabular-nums text-bo-2 text-bo-ink-muted">
         Seite {page} von {totalPages}
       </span>
       <button
         type="button"
         disabled={page >= totalPages}
         onClick={() => goTo(page + 1)}
-        className="rounded-[7px] border border-bo-line bg-bo-surface px-4 py-2.5 text-[13px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded border border-bo-line bg-bo-surface px-4 py-2.5 text-bo-base font-semibold disabled:cursor-not-allowed disabled:opacity-40"
       >
         Weiter →
       </button>

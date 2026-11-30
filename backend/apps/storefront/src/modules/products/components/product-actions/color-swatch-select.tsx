@@ -34,10 +34,10 @@ const ColorSwatchSelect: React.FC<ColorSwatchSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-y-2.5">
-      <span className="font-heading text-[13.5px] font-semibold uppercase tracking-wide">
+      <span className="font-heading text-bo-base font-semibold uppercase tracking-wide">
         {title}
         {current && (
-          <span className="ml-1.5 tabular-nums text-[11px] font-normal normal-case text-bo-ink-muted">
+          <span className="ml-1.5 tabular-nums text-bo-1 font-normal normal-case text-bo-ink-muted">
             — {current}
           </span>
         )}

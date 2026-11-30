@@ -23,7 +23,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-y-2.5">
-      <span className="font-heading text-[13.5px] font-semibold uppercase tracking-wide">
+      <span className="font-heading text-bo-base font-semibold uppercase tracking-wide">
         {title}
       </span>
       <div
@@ -38,7 +38,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
               onClick={() => updateOption(option.id, v)}
               key={v}
               className={clx(
-                "rounded-[7px] border-[1.5px] px-1 py-2.5 text-center tabular-nums text-[12px] font-semibold",
+                "rounded border-[1.5px] px-1 py-2.5 text-center tabular-nums text-bo-2 font-semibold",
                 isSelected
                   ? "border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] text-bo-accent-strong"
                   : "border-bo-line bg-bo-surface text-bo-ink"

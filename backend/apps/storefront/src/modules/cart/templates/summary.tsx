@@ -29,10 +29,10 @@ const Summary = ({ cart }: SummaryProps) => {
   return (
     <aside className="flex flex-col gap-3">
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 flex items-center justify-between font-heading text-[14px] font-semibold uppercase tracking-wide">
+        <div className="mb-3 flex items-center justify-between font-heading text-bo-base font-semibold uppercase tracking-wide">
           Lieferart
         </div>
-        <div className="flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] p-3">
+        <div className="flex items-start gap-2.5 rounded border-[1.5px] border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_6%,var(--bo-surface))] p-3">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -46,14 +46,14 @@ const Summary = ({ cart }: SummaryProps) => {
             <circle cx="18.5" cy="18.5" r="2" />
           </svg>
           <div>
-            <div className="text-[14px] font-semibold">Versand</div>
-            <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
+            <div className="text-bo-base font-semibold">Versand</div>
+            <div className="mt-0.5 text-bo-2 text-bo-ink-muted">
               Spedition, Bike vormontiert &amp; fahrfertig eingestellt.{" "}
               {SHIPPING_COSTS_NOTE}
             </div>
           </div>
         </div>
-        <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-dashed border-bo-line p-3 text-bo-ink-muted">
+        <div className="mt-2 flex items-start gap-2.5 rounded border-[1.5px] border-dashed border-bo-line p-3 text-bo-ink-muted">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -65,8 +65,8 @@ const Summary = ({ cart }: SummaryProps) => {
             <circle cx="12" cy="10" r="2.5" />
           </svg>
           <div>
-            <div className="text-[14px] font-semibold">Click &amp; Collect</div>
-            <div className="mt-0.5 text-[12.5px] text-bo-ink-muted">
+            <div className="text-bo-base font-semibold">Click &amp; Collect</div>
+            <div className="mt-0.5 text-bo-2 text-bo-ink-muted">
               Bald verfügbar — Abholung in Oldenburg oder Osnabrück.
             </div>
           </div>
@@ -74,21 +74,21 @@ const Summary = ({ cart }: SummaryProps) => {
       </div>
 
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+        <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
           Gutscheincode
         </div>
         <DiscountCode cart={cart} />
       </div>
 
       <div className="rounded-xl border border-bo-line bg-bo-surface p-4">
-        <div className="mb-3 font-heading text-[14px] font-semibold uppercase tracking-wide">
+        <div className="mb-3 font-heading text-bo-base font-semibold uppercase tracking-wide">
           Zwischensumme
         </div>
         <CartTotals totals={cart} itemCount={itemCount(cart)} />
         <LocalizedClientLink
           href={"/checkout?step=" + step}
           data-testid="checkout-button"
-          className="mt-3.5 block w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-center text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+          className="mt-3.5 block w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-center text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
         >
           Weiter zur Kasse →
         </LocalizedClientLink>
