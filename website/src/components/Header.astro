@@ -3,13 +3,13 @@
 // screens, always visible from 48rem (author CSS overrides the UA's display:none of a closed popover).
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-white.png';
-import { SHOP_URL } from '../lib/site.mjs';
+import { BLOG_LABEL, SHOP_URL } from '../lib/site.mjs';
 
 const path = Astro.url.pathname;
 const links = [
   { href: '/termin-buchen/', label: 'Termin buchen' },
   { href: '/service/', label: 'Service' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/blog/', label: BLOG_LABEL },
   { href: '/ueber-uns/', label: 'Über uns' },
   { href: SHOP_URL, label: 'Shop', shop: true },
 ];

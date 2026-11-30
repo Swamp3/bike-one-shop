@@ -18,10 +18,10 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 
 | Old URL(s) | New | Notes |
 |---|---|---|
-| `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): tagline as h1, "Termin buchen", "Zum Shop"; the two stores, five service blocks, the seven brand names as text, the three newest posts. Product tiles are gone. |
-| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, blog and jobs. |
+| `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): the short tagline as h1 (d88), "Termin buchen", "Zum Shop"; then, alternating light and white: Service (five blocks), Marken (the seven brand names as text), Standorte (the two stores), Beiträge (the three newest posts) (d89). Product tiles are gone. |
+| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, Beiträge (the blog) and jobs. |
 | `/termin-buchen/`, `/termin-buchen-oldenburg/`, `/termin-buchen-osnabrueck/` | same URLs | Overview of both stores; the two booking pages embed etermin.net behind a click, with a plain link for visitors without JavaScript. |
-| `/blog/` and the 5 posts | same URLs and slugs | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. |
+| `/blog/` and the 5 posts | same URLs and slugs; the index is labelled "Beiträge" everywhere (menu, footer, breadcrumbs, home section, 404, RSS title "BikeOne Beiträge"), the URL stays `/blog/` (d90) | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. `BLOG_LABEL` in `src/lib/site.mjs` is the one source of the label; the `seo` check asserts it. |
 | `/impressum/`, `/datenschutz/` | same URLs | Text of the old site unchanged (legal review open, `TODO.md`). |
 | `/stellenangebote/` | same URL | The old job list grouped by location; no application contact is invented. |
 | `/main-bike/` | 301 `/service/` | New page from the old service copy: fitting, leasing (JobRad calculator behind a click), workshop, Canyon. |
@@ -58,10 +58,10 @@ src/content/      stores/, brands.json, legal/, blog/        (collections: src/c
 src/lib/          site.mjs (origin, shop URL, constants), schema.ts (JSON-LD), stores.ts, posts.ts, preload.ts
 src/styles/       tokens.css, base.css, fonts.css
 src/assets/       brand/ (logo, icon), photos/
-public/           _headers, favicon.ico, apple-touch-icon.png
+public/           _headers, favicon.ico (16/32/48 px), icon-192.png, icon-512.png, apple-touch-icon.png (180 px), hero.webm, hero.mp4, speculation-rules.json
 tools/            redirect-map.mjs, redirects-build.mjs, sitemap-build.mjs, dev-origin.mjs, verify.mjs, checks/, lib/, perf.mjs, screens.mjs, mp4-info.mjs
 scripts/          review-serve.mjs, state.mjs, build-redirects.mjs, lib/
-test/             unit tests (redirect map, structured data, page text, dev origin)
+test/             unit tests (redirect map, structured data, page text, dev origin, icon readers)
 docs/             this file, plan.md (ledger), third-party.md, LAUNCH.md, TODO.md, old-urls.json
 ```
 

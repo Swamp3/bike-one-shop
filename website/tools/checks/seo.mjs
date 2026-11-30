@@ -12,7 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { attr, byTag, DIST, find, isMain, nativePages, ORIGIN, parseHtml, RELEASE, report, resolveBuilt, ROOT, squash, text } from '../lib/dist.mjs';
+import { BLOG_LABEL } from '../../src/lib/site.mjs';
+import { attr, byTag, DIST, find, isMain, nativePages, nodes as walk, ORIGIN, parseHtml, RELEASE, report, resolveBuilt, ROOT, squash, text } from '../lib/dist.mjs';
 
 const sharp = createRequire(path.join(ROOT, 'package.json'))('sharp');
 const FORBIDDEN_LD_KEYS = ['geo', 'aggregateRating', 'review', 'priceRange', 'sameAs', 'hasMap'];
@@ -21,6 +22,8 @@ const OG_MAX_BYTES = 300 * 1024;
 const VAGUE = /^(hier|hier klicken|klicken sie hier|mehr|mehr erfahren|mehr lesen|mehr dazu|weiter|weiterlesen|lesen|link|details|jetzt|zur seite|seite)$/i;
 // Words that make a claim. In a title or description each one must occur in the text of the page itself.
 const CLAIMS = [/e-?bike/i, /rennrad|racebike|roadbike/i, /gravel/i, /leasing/i, /fitting/i, /werkstatt/i, /canyon/i, /konfiguration/i, /\bsale\b|rabatt|günstig/i, /\d\s?%/, /\d\s?€|\bab \d/, /bewertung|sterne|testsieger|bester|beste[rn]? /i, /trek|specialized|cerv[eé]lo|pinarello|ridley|wilier|factor/i];
+// "blog" as a word or at the start of a compound ("Blog-Übersicht"); element text runs together ("BlogÜber uns"), so no \b after it
+const BLOG_WORD = /(?<![a-zäöüß])blog/i;
 const SLUGLIKE = /^[a-z0-9]+(-[a-z0-9]+)+(\s|$)/;
 const HOME_BRAND_PAGES = new Set(['/impressum/', '/datenschutz/']); // reached from the footer only, on purpose
 
@@ -203,6 +206,22 @@ export async function run() {
       targets.set(label, key);
       if (target && target !== page.url && inMain.has(a) && !crumbNavs.has(a)) { const set = inbound.get(target) ?? new Set(); set.add(page.url); inbound.set(target, set); }
     }
+
+    // --- the blog is called BLOG_LABEL ("Beiträge") wherever a visitor or a crawler reads it; the URL stays /blog/ (d90)
+    const readable = [title, description, pageText, ...[...walk(doc)].filter((n) => n.nodeName === '#text' && !['script', 'style'].includes(n.parentNode?.tagName)).map((n) => n.value), ...find(doc, (n) => attr(n, 'aria-label') !== undefined || attr(n, 'alt') !== undefined || attr(n, 'title') !== undefined).flatMap((n) => [attr(n, 'aria-label'), attr(n, 'alt'), attr(n, 'title')]), JSON.stringify(nodes).replace(/\/blog\//g, '')].filter(Boolean);
+    for (const t of readable) if (BLOG_WORD.test(t)) at(`the word "Blog" is visible or machine-readable (use "${BLOG_LABEL}"): ${t.match(new RegExp(`.{0,30}${BLOG_WORD.source}.{0,30}`, 'i'))?.[0]}`);
+    for (const region of ['header', 'footer']) {
+      const labels = byTag(doc, region).flatMap((r) => byTag(r, 'a')).filter((a) => attr(a, 'href') === '/blog/').map((a) => squash(text(a)));
+      if (labels.length !== 1 || labels[0] !== BLOG_LABEL) at(`${region} links /blog/ as ${JSON.stringify(labels)}, want ["${BLOG_LABEL}"]`);
+    }
+    const crumbLabels = byTag(doc, 'nav').filter((x) => attr(x, 'aria-label') === 'Brotkrumen').flatMap((x) => byTag(x, 'a').filter((a) => attr(a, 'href') === '/blog/').map((a) => squash(text(a))));
+    if (page.url === '/blog/' || isPost) { const last = byTag(doc, 'nav').filter((x) => attr(x, 'aria-label') === 'Brotkrumen').flatMap((x) => byTag(x, 'li').map((li) => squash(text(li)).replace(/^›\s*/, ''))); if (!last.includes(BLOG_LABEL)) at(`the breadcrumb has no "${BLOG_LABEL}" crumb: ${JSON.stringify(last)}`); }
+    for (const l of crumbLabels) if (l !== BLOG_LABEL) at(`breadcrumb link to /blog/ is "${l}", want "${BLOG_LABEL}"`);
+    if (page.url === '/') {
+      const sec = find(doc, (n) => n.tagName === 'section' && attr(n, 'aria-labelledby') === 'blog-title')[0];
+      const eyebrow = sec && find(sec, (n) => n.tagName === 'p' && /\beyebrow\b/.test(attr(n, 'class') ?? ''))[0];
+      if (!eyebrow || squash(text(eyebrow)) !== BLOG_LABEL) at(`the home posts section eyebrow is not "${BLOG_LABEL}"`);
+    }
     page.noindex = noindex;
   }
 
@@ -248,6 +267,7 @@ export async function run() {
     const channel = xml.replace(/<item>[\s\S]*<\/item>/, '');
     if (!/<rss version="2\.0"/.test(xml)) problems.push('feed is not RSS 2.0');
     for (const t of ['title', 'link', 'description', 'language']) if (!tag(channel, t)) problems.push(`feed channel has no ${t}`);
+    if (!tag(channel, 'title')?.endsWith(BLOG_LABEL) || BLOG_WORD.test(xml.replace(/\/blog\//g, ''))) problems.push(`feed channel title "${tag(channel, 'title')}" does not end with "${BLOG_LABEL}", or the feed says Blog`);
     if (tag(channel, 'language') !== 'de-DE') problems.push('feed language is not de-DE');
     if (!channel.includes(`<atom:link href="${ORIGIN}/feed/" rel="self" type="application/rss+xml"`)) problems.push('feed atom:link self is not the feed URL');
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);

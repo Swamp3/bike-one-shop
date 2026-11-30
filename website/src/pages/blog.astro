@@ -5,19 +5,20 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib/posts';
 import { breadcrumbNode } from '../lib/schema';
+import { BLOG_LABEL } from '../lib/site.mjs';
 
 const posts = await getPosts();
-const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Blog', path: '/blog/' }];
+const crumbs = [{ name: 'Startseite', path: '/' }, { name: BLOG_LABEL, path: '/blog/' }];
 ---
 <Base
-  title="Blog: Technik, Fitting, E-Bikes und Service – BikeOne"
-  description="Der BikeOne-Blog: Technik-Insights, Bike-Fitting-Tipps, Hintergrundwissen zu E-Bikes und Service-News aus der Welt des Radsports."
+  title="Beiträge: Technik, Fitting, E-Bikes und Service – BikeOne"
+  description="Die BikeOne-Beiträge: Technik-Insights, Bike-Fitting-Tipps, Hintergrundwissen zu E-Bikes und Service-News aus der Welt des Radsports."
   nodes={[breadcrumbNode(Astro.site!.href, crumbs)]}
 >
   <div class="container intro">
     <Breadcrumbs crumbs={crumbs} />
-    <h1>Willkommen im BikeOne-Blog</h1>
-    <p class="lead">Herzlich willkommen auf der Blog-Übersicht von BikeOne in Oldenburg! Hier finden Sie eine kompakte Übersicht unserer neuesten Beiträge aus der Welt des Radsports. Egal ob Technik-Insights, Bike-Fitting-Tipps, Hintergrundwissen zu E-Bikes oder spannende Service-News – in unserem Blog teilen wir regelmäßig spannenden Content, der sowohl Anfänger:innen als auch Experten inspiriert.</p>
+    <h1>Willkommen bei den BikeOne-Beiträgen</h1>
+    <p class="lead">Herzlich willkommen auf der Beitragsübersicht von BikeOne in Oldenburg! Hier finden Sie eine kompakte Übersicht unserer neuesten Beiträge aus der Welt des Radsports. Egal ob Technik-Insights, Bike-Fitting-Tipps, Hintergrundwissen zu E-Bikes oder spannende Service-News – in unseren Beiträgen teilen wir regelmäßig spannenden Content, der sowohl Anfänger:innen als auch Experten inspiriert.</p>
   </div>
   <section class="container list" aria-labelledby="posts-title">
     <h2 id="posts-title" class="visually-hidden">Alle Beiträge</h2>
@@ -25,7 +26,7 @@ const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Blog', path: '/blog/
       {posts.map((p, i) => <li><PostCard post={p} image level={3} /></li>)}
     </ul>
     <p class="more">Persönlich beraten lassen? <a href="/termin-buchen/">Beratungstermin buchen</a> oder <a href="/service/">unseren Service kennenlernen</a>.</p>
-    <p class="feed"><a class="tap" href="/feed/">Blog als RSS-Feed abonnieren</a></p>
+    <p class="feed"><a class="tap" href="/feed/">Beiträge als RSS-Feed abonnieren</a></p>
   </section>
 </Base>
 
