@@ -1,0 +1,72 @@
+controls recorded 1389 skipped hidden 18 failures 6
+FAIL [chrome/mouse/1440 chrome/mouse/390] / | a "Termin buchen" -> /termin-buchen/ | COVERED by picture.bg-pic [pos=absolute z=auto pe=auto] click: click did not happen: locator.click: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('[data-audit="10"]')[22m | [2m    - locator resolved to <a class="btn" data-audit="10" href="/termin-buchen/" data-astro-cid-lcdefpme="">Termin buchen</a>[22m; mouse: no navigation (stayed on /)
+FAIL [chrome/mouse/1440 chrome/mouse/390] / | a "Zum Shop" -> https://shop.bike-one.dev/ | COVERED by picture.bg-pic [pos=absolute z=auto pe=auto] click: click did not happen: locator.click: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('[data-audit="11"]')[22m | [2m    - locator resolved to <a data-audit="11" class="btn btn--ghost" data-astro-cid-lcdefpme="" href="https://shop.bike-one.dev/">Zum Shop</a>[22m; mouse: no navigation request to https://shop.bike-one.dev/
+FAIL [chrome/touch/390] / | a "Termin buchen" -> /termin-buchen/ | COVERED by picture.bg-pic [pos=absolute z=auto pe=auto] tap: click did not happen: locator.tap: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('[data-audit="10"]')[22m | [2m    - locator resolved to <a class="btn" data-audit="10" href="/termin-buchen/" data-astro-cid-lcdefpme="">Termin buchen</a>[22m
+FAIL [chrome/touch/390] / | a "Zum Shop" -> https://shop.bike-one.dev/ | COVERED by picture.bg-pic [pos=absolute z=auto pe=auto] tap: click did not happen: locator.tap: Timeout 3000ms exceeded. | Call log: | [2m  - waiting for locator('[data-audit="11"]')[22m | [2m    - locator resolved to <a data-audit="11" class="btn btn--ghost" data-astro-cid-lcdefpme="" href="https://shop.bike-one.dev/">Zum Shop</a>[22m
+--- corner-only notes (center fine)
+chrome/mouse/1440 / | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 / | video "" corners tl,tr,bl,br covered: picture.bg-pic [pos=absolute z=auto pe=auto]
+chrome/mouse/1440 / | button "Hintergrundvideo anhalten" corners tl,tr,bl,br covered: picture.bg-pic [pos=absolute z=auto pe=auto]
+chrome/mouse/1440 /e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /sicherheit-auf-zwei-raedern-so-faehrst-du-entspannt-und-geschuetzt-durch-den-stadtverkehr/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /termin-buchen-osnabrueck/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 / | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 / | video "" corners tl,tr,bl,br covered: picture.bg-pic [pos=absolute z=auto pe=auto]
+chrome/mouse/390 /e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /sicherheit-auf-zwei-raedern-so-faehrst-du-entspannt-und-geschuetzt-durch-den-stadtverkehr/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /termin-buchen-osnabrueck/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /404.html | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /fahrrad-leasing-die-smarte-alternative-zum-autopendeln-und-warum-es-sich-jetzt-mehr-denn-je-lohnt/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /so-erkennst-du-fruehzeitig-fahrrad-ermuedungserscheinungen-und-wie-bikeone-vorbeugt/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /termin-buchen/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /404.html | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /fahrrad-leasing-die-smarte-alternative-zum-autopendeln-und-warum-es-sich-jetzt-mehr-denn-je-lohnt/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /so-erkennst-du-fruehzeitig-fahrrad-ermuedungserscheinungen-und-wie-bikeone-vorbeugt/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /termin-buchen/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /blog/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /impressum/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /stellenangebote/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /ueber-uns/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /blog/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /impressum/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /stellenangebote/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /ueber-uns/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /datenschutz/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /service/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /termin-buchen-oldenburg/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/1440 /wann-sich-ein-professioneller-fahrradservice-wirklich-lohnt-und-woran-du-ihn-erkennst/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /datenschutz/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /service/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /termin-buchen-oldenburg/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/mouse/390 /wann-sich-ein-professioneller-fahrradservice-wirklich-lohnt-und-woran-du-ihn-erkennst/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/touch/390 / | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/touch/390 / | video "" corners tl,tr,bl,br covered: picture.bg-pic [pos=absolute z=auto pe=auto]
+chrome/touch/390 /blog/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/touch/390 /e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+chrome/touch/390 /impressum/ | a "Zum Inhalt springen" -> #main corners tl,tr,bl,br covered: offscreen
+--- OK counts per page (key = browser/mode/width)
+/ {"chrome/mouse/1440":38,"chrome/mouse/390":38,"chrome/touch/390":38}
+/e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+/sicherheit-auf-zwei-raedern-so-faehrst-du-entspannt-und-geschuetzt-durch-den-stadtverkehr/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+/termin-buchen-osnabrueck/ {"chrome/mouse/1440":29,"chrome/mouse/390":30,"chrome/touch/390":30}
+/404.html {"chrome/mouse/1440":24,"chrome/mouse/390":25,"chrome/touch/390":25}
+/fahrrad-leasing-die-smarte-alternative-zum-autopendeln-und-warum-es-sich-jetzt-mehr-denn-je-lohnt/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+/so-erkennst-du-fruehzeitig-fahrrad-ermuedungserscheinungen-und-wie-bikeone-vorbeugt/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+/termin-buchen/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+/blog/ {"chrome/mouse/1440":29,"chrome/mouse/390":30,"chrome/touch/390":30}
+/impressum/ {"chrome/mouse/1440":22,"chrome/mouse/390":23,"chrome/touch/390":23}
+/stellenangebote/ {"chrome/mouse/1440":22,"chrome/mouse/390":23,"chrome/touch/390":23}
+/ueber-uns/ {"chrome/mouse/1440":32,"chrome/mouse/390":33,"chrome/touch/390":33}
+/datenschutz/ {"chrome/mouse/1440":21,"chrome/mouse/390":22,"chrome/touch/390":22}
+/service/ {"chrome/mouse/1440":31,"chrome/mouse/390":32,"chrome/touch/390":32}
+/termin-buchen-oldenburg/ {"chrome/mouse/1440":29,"chrome/mouse/390":30,"chrome/touch/390":30}
+/wann-sich-ein-professioneller-fahrradservice-wirklich-lohnt-und-woran-du-ihn-erkennst/ {"chrome/mouse/1440":28,"chrome/mouse/390":29,"chrome/touch/390":29}
+--- foreign requests attempted (all aborted):
+{
+ "https://shop.bike-one.dev/": 233,
+ "https://www.etermin.net/os1": 16,
+ "https://www.google.com/maps?q=Rheinstra%C3%9Fe%2016%2C%2026135%20Oldenburg&output=embed": 9,
+ "https://www.google.com/maps?q=Lengericher%20Landstra%C3%9Fe%2030%2C%2049078%20Osnabr%C3%BCck&output=embed": 9,
+ "https://bike-leasing-calculator.jobrad.org/": 16,
+ "https://www.etermin.net/bike-one": 16
+}

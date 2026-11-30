@@ -1,0 +1,21 @@
+chrome mouse 1440 /404.html
+chrome mouse 1440 /e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/
+chrome mouse 1440 /service/
+chrome mouse 1440 /stellenangebote/
+chrome mouse 1440 /termin-buchen/
+chrome mouse 390 /404.html
+chrome mouse 390 /e-bike-oder-klassisches-rad-welche-entscheidung-fuer-deine-mobilitaet-zaehlt-und-wie-bikeone-dich-optimal-begleitet/
+chrome mouse 390 /service/
+chrome mouse 390 /stellenangebote/
+chrome mouse 390 /termin-buchen/
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at act (/Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:119:77)
+    at async file:///Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:155:25 {
+  log: []
+}
+
+Node.js v22.23.4
