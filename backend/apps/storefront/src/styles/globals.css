@@ -1,11 +1,12 @@
+/* Design tokens: synced copies of design-system/dist (never edit design-system/*, run `npm run design:sync`).
+   The dark scheme is screen only, so print always takes the light values.
+   They come first: Tailwind expands its imports into rules, and an @import after a rule is invalid CSS. */
+@import "./design-system/tokens.css";
+@import "./design-system/tokens-dark.css" screen;
+
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
-
-/* Design tokens: synced copies of design-system/dist (never edit design-system/*, run `npm run design:sync`).
-   The dark scheme is screen only, so print always takes the light values. */
-@import "./design-system/tokens.css";
-@import "./design-system/tokens-dark.css" screen;
 
 /* The components still use the older --bo-* names: aliases of the tokens. */
 :root {
