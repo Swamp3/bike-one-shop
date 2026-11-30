@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { SHOP_URL } from '../lib/site.mjs';
 ---
-<Base title="Seite nicht gefunden – BikeOne" description="Diese Seite gibt es nicht (mehr). Weiter zur Startseite, zum Termin buchen, zum Blog oder zum Shop von BikeOne." noindex noCanonical>
+<Base title="Seite nicht gefunden – BikeOne" description="Diese Seite gibt es nicht (mehr). Weiter zur Startseite, zum Termin buchen, zu den Beiträgen oder zum Shop von BikeOne." noindex noCanonical>
   <div class="container page">
     <p class="eyebrow">Fehler 404</p>
     <h1>Seite nicht gefunden</h1>
@@ -11,7 +11,7 @@ import { SHOP_URL } from '../lib/site.mjs';
     <div class="cta-row">
       <a class="btn" href="/">Zur Startseite</a>
       <a class="btn btn--ghost" href="/termin-buchen/">Termin buchen</a>
-      <a class="btn btn--ghost" href="/blog/">Zum Blog</a>
+      <a class="btn btn--ghost" href="/blog/">Zu den Beiträgen</a>
       <a class="btn btn--ghost" href={SHOP_URL}>Zum Shop</a>
     </div>
   </div>

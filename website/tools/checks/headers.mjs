@@ -59,7 +59,7 @@ export function run() {
   } catch (error) { problems.push(`speculation-rules.json: ${error.message}`); }
   for (const host of ['https://bike-one.dev/*', 'https://*.pages.dev/*']) if (rules.find((r) => r.path === host)?.headers['x-robots-tag'] !== 'noindex') problems.push(`${host} has no X-Robots-Tag: noindex`);
   if (rules.find((r) => r.path === '/_astro/*')?.headers['cache-control'] !== 'public, max-age=31536000, immutable') problems.push('/_astro/* is not immutable');
-  for (const file of ['/favicon.ico', '/apple-touch-icon.png', '/hero.webm', '/hero.mp4']) if (rules.find((r) => r.path === file)?.headers['cache-control'] !== 'public, max-age=86400') problems.push(`${file} is not cached for one day`);
+  for (const file of ['/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/hero.webm', '/hero.mp4']) if (rules.find((r) => r.path === file)?.headers['cache-control'] !== 'public, max-age=86400') problems.push(`${file} is not cached for one day`);
 
   const redirects = fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
   const dynamic = redirects.filter((l) => /[*:]/.test(l.split(/\s+/)[0]) ).length;

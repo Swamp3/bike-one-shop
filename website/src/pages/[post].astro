@@ -9,6 +9,7 @@ import PostCard from '../components/PostCard.astro';
 import { formatDate, getPosts, postPath } from '../lib/posts';
 import { articleNode, breadcrumbNode } from '../lib/schema';
 import { POST, preloadAvif } from '../lib/preload';
+import { BLOG_LABEL } from '../lib/site.mjs';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -19,7 +20,7 @@ const { Content } = await render(post);
 const d = post.data;
 const origin = Astro.site!.href;
 const cover = await getImage({ src: d.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const crumbs = [{ name: 'Startseite', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: d.seoTitle, path: postPath(post) }];
+const crumbs = [{ name: 'Startseite', path: '/' }, { name: BLOG_LABEL, path: '/blog/' }, { name: d.seoTitle, path: postPath(post) }];
 const nodes = [articleNode(origin, { path: postPath(post), headline: d.title, description: d.description, published: d.date, modified: d.modified, image: new URL(cover.src, origin).href }), breadcrumbNode(origin, crumbs)];
 ---
 <Base title={d.seoTitle} description={d.description} image={d.image} imageAlt={d.imageAlt} type="article" published={d.date} modified={d.modified} nodes={nodes} preload={await preloadAvif(d.image, POST)}>
@@ -46,7 +47,7 @@ const nodes = [articleNode(origin, { path: postPath(post), headline: d.title, de
       <ul class="posts">
         {others.slice(0, 3).map((p) => <li><PostCard post={p} level={3} /></li>)}
       </ul>
-      <p><a class="tap" href="/blog/">Alle Beiträge im Blog</a></p>
+      <p><a class="tap" href="/blog/">Alle Beiträge</a></p>
     </div>
   </section>
 </Base>

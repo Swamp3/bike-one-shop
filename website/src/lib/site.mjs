@@ -5,8 +5,13 @@ export const ORIGIN = "https://bike-one.org";
 // The Shop menu item (decision d23): the shop is its own site. Local, dev and staging builds link to the dev shop,
 // the release build (PUBLIC_INDEXABLE=true) to the production shop.
 export const SHOP_URL = INDEXABLE ? 'https://shop.bike-one.org/' : 'https://shop.bike-one.dev/';
-// The footer tagline of the live site, reused as the home h1 and the organisation description.
+// The footer tagline of the live site, reused as the organisation description and the RSS description: the cities stay site-wide (local SEO).
 export const TAGLINE = 'Erstklassige Bikes, Beratung & Service in Oldenburg & Osnabrück.';
+// The home h1 (decision d88): the same line without the cities and the full stop.
+export const TAGLINE_SHORT = 'Erstklassige Bikes, Beratung & Service';
+// The blog is called Beiträge everywhere a visitor or a crawler reads it (decision d90); the URL stays /blog/. One constant for the
+// menu, the footer, the breadcrumbs, the home section, the 404 button and the feed, so the label cannot drift (the seo check asserts it).
+export const BLOG_LABEL = 'Beiträge';
 export const LEGAL_NAME = 'BikeOne GmbH';
 export const INFO_EMAIL = 'info@bike-one.de';
 

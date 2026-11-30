@@ -10,5 +10,5 @@ test('rewrites every origin form, leaves other hosts alone', () => {
   assert.equal(rewrite('"https:\\/\\/bike-one.org\\/x"', o), '"https:\\/\\/bike-one.dev\\/x"');
   assert.equal(rewrite('url=https%3A%2F%2Fbike-one.org%2F', o), 'url=https%3A%2F%2Fbike-one.dev%2F');
   assert.equal(rewrite('https://shop.bike-one.org/ info@bike-one.org', o), 'https://shop.bike-one.org/ info@bike-one.org');
-  assert.equal(rewrite('https://bike-one.dev/ https://bikeone.cvires.at/', o), 'https://bike-one.dev/ https://bikeone.cvires.at/');
+  assert.equal(rewrite('https://bike-one.dev/ https://example.org/', o), 'https://bike-one.dev/ https://example.org/');
 });

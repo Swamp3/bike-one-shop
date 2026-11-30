@@ -46,7 +46,7 @@ npm test
     and the Ueber uns banner), no horizontal scrolling.
   - `size`: budgets, image, preload (one per AVIF `<source>`) and font rules (and that no page character falls back from the German font subset) on
     every page; video: only the home hero's, each file at most 1.0 MiB, the mp4 H.264 faststart without audio, no audio anywhere.
-  - `headers`: `_headers`, `_redirects` limits, mixed content. `wp`: no trace of the old site's platform in `dist/` or `src/` (no allowlist; redirect
+  - `headers`: `_headers`, `_redirects` limits, mixed content. `wp`: no trace of the old site's platform or agency in `dist/` (every file, binaries and icons included, no WordPress style file name, no generator meta, `favicon.ico` a real 16/32/48 ICO that is no known WordPress icon, the PNG icons at their size, every page linking its icons), `src/`, and the text of `public/`, `tools/`, `test/` (only `tools/checks/wp.mjs` is exempt; no allowlist; redirect
     sources and `docs/` are not scanned).
   - `net` loads every page in Chrome and WebKit at 1440 and 390 wide against the review server, applies the CSP of `dist/_headers`, fails on any
     non-local request, any static file fetched twice, any console or page error, any video request outside the home hero's rules (none before
@@ -74,7 +74,7 @@ npm test
 
 ## Hosting
 - Target: Cloudflare Pages, static output. Headers in `public/_headers` (one `/*` rule: security headers, a CSP without third parties, `frame-src`
-  only the three embed hosts, and the `Speculation-Rules` header that names `/speculation-rules.json`; cache rules for `/_astro/*`, the icons, the film files and the rules
+  only the three embed hosts, and the `Speculation-Rules` header that names `/speculation-rules.json`; cache rules for `/_astro/*`, the icons (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), the film files and the rules
   file). Launch steps: `docs/LAUNCH.md`.
 
 ## Files
