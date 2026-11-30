@@ -183,7 +183,7 @@ const ShippingAddress = ({
           data-testid="shipping-province-input"
         />
       </div>
-      <label className="my-4 flex items-center gap-2.5 text-bo-base">
+      <label className="my-4 flex min-h-11 items-center gap-2.5 text-bo-base">
         <input
           type="checkbox"
           name="same_as_billing"

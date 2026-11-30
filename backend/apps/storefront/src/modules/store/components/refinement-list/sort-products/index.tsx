@@ -29,7 +29,7 @@ const SortProducts = ({
         data-testid={dataTestId}
         value={sortBy}
         onChange={(e) => setQueryParams("sortBy", e.target.value)}
-        className="min-w-0 max-w-full cursor-pointer rounded border border-bo-line bg-bo-surface px-2.5 py-2 text-bo-base text-bo-ink"
+        className="min-h-11 min-w-0 max-w-full cursor-pointer rounded border border-bo-line-strong bg-bo-surface px-2.5 py-2 text-bo-base text-bo-ink"
       >
         {sortOptions.map((o) => (
           <option key={o.value} value={o.value}>

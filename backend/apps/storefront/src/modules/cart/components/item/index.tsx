@@ -115,7 +115,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         )}
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
-          className="m-0 font-heading text-bo-base font-bold leading-tight hover:text-bo-accent-strong"
+          className="m-0 font-heading text-bo-base font-bold leading-tight hover:text-bo-accent-strong touch:flex touch:min-h-11 touch:items-center"
           data-testid="product-title"
         >
           {item.product_title}
@@ -140,7 +140,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                 aria-label="Menge verringern"
                 onClick={() => changeQuantity(item.quantity - 1)}
                 disabled={updating || deleting || item.quantity <= 1}
-                className="flex h-[30px] w-[30px] items-center justify-center bg-bo-surface-2 text-bo-base font-semibold hover:bg-bo-line disabled:cursor-not-allowed disabled:text-bo-ink-faint"
+                className="flex h-[30px] w-[30px] touch:h-11 touch:w-11 items-center justify-center bg-bo-surface-2 text-bo-base font-semibold hover:bg-bo-line disabled:cursor-not-allowed disabled:text-bo-ink-faint"
               >
                 −
               </button>
@@ -152,7 +152,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                 aria-label="Menge erhöhen"
                 onClick={() => changeQuantity(item.quantity + 1)}
                 disabled={updating || deleting || item.quantity >= maxQuantity}
-                className="flex h-[30px] w-[30px] items-center justify-center bg-bo-surface-2 text-bo-base font-semibold hover:bg-bo-line disabled:cursor-not-allowed disabled:text-bo-ink-faint"
+                className="flex h-[30px] w-[30px] touch:h-11 touch:w-11 items-center justify-center bg-bo-surface-2 text-bo-base font-semibold hover:bg-bo-line disabled:cursor-not-allowed disabled:text-bo-ink-faint"
               >
                 +
               </button>
@@ -187,7 +187,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           onClick={handleDelete}
           disabled={deleting}
           data-testid="product-delete-button"
-          className="link mt-1.5 self-start text-bo-2 disabled:cursor-not-allowed"
+          className="link mt-1.5 self-start text-bo-2 disabled:cursor-not-allowed touch:min-h-11"
         >
           {deleting ? "Wird entfernt …" : "Entfernen"}
         </button>

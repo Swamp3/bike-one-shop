@@ -56,7 +56,7 @@ const ColorSwatchSelect: React.FC<ColorSwatchSelectProps> = ({
               aria-pressed={isSelected}
               data-testid="option-color-swatch"
               className={clx(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-shadow",
+                "flex h-9 w-9 shrink-0 touch:h-11 touch:w-11 items-center justify-center rounded-full border-[1.5px] transition-shadow",
                 isSelected
                   ? "border-bo-accent ring-2 ring-bo-accent ring-offset-2 ring-offset-bo-bg"
                   : "border-bo-line hover:border-bo-line-strong"

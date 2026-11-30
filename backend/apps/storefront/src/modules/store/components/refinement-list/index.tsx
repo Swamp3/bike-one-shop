@@ -216,6 +216,7 @@ const RefinementList = ({
             type="button"
             aria-label="Filter schließen"
             onClick={() => setDrawerOpen(false)}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded hover:bg-bo-surface-2"
           >
             <svg
               viewBox="0 0 24 24"

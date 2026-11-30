@@ -26,7 +26,7 @@ export default async function Nav() {
           <MobileMenu categories={topLevelCategories ?? null} />
           <LocalizedClientLink
             href="/"
-            className="shrink-0 leading-none"
+            className="flex min-h-12 shrink-0 items-center leading-none"
             data-testid="nav-store-link"
           >
             <img

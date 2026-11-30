@@ -21,7 +21,7 @@ export default function CheckoutLayout({
         <div className="content-container flex items-center gap-3 py-3">
           <LocalizedClientLink
             href="/"
-            className="shrink-0 leading-none"
+            className="flex min-h-12 shrink-0 items-center leading-none"
             data-testid="store-link"
           >
             <img

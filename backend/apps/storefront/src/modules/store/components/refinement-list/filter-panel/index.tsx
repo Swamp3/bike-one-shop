@@ -98,7 +98,7 @@ const CheckboxGroup = ({
             key={v.value}
             className={hiddenOnMobile.has(v.value) ? "max-md:hidden" : undefined}
           >
-            <label className="flex cursor-pointer items-center gap-2.5 rounded py-1.5 text-bo-base has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bo-accent has-[:focus-visible]:[outline-offset:-2px]">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded py-1.5 text-bo-base touch:min-h-11 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bo-accent has-[:focus-visible]:[outline-offset:-2px]">
               <input
                 type="checkbox"
                 checked={selected.includes(v.value)}
@@ -125,7 +125,7 @@ const CheckboxGroup = ({
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className={`link mt-1 text-bo-2 font-semibold ${
+          className={`link mt-1 text-bo-2 font-semibold touch:min-h-11 ${
             showAllOnDesktop ? "md:hidden" : ""
           }`}
         >

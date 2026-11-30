@@ -128,7 +128,7 @@ const ProductTemplate = ({
                 </svg>
                 <LocalizedClientLink
                   href="/widerrufsrecht"
-                  className="link"
+                  className="link touch:inline-flex touch:min-h-11 touch:items-center"
                 >
                   14 Tage Widerrufsrecht bei Online-Bestellungen
                 </LocalizedClientLink>
