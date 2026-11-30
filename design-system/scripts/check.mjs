@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fontCuts, fontSources, render } from './build.mjs';
+import { licenceProblems } from './woff2-name.mjs';
 import { FONTS, fontFile, latinFile } from './specimen.mjs';
 import { evaluatePairs, flatten, isHex, isMain, readJson, ROOT, scheme } from './lib.mjs';
 
@@ -31,6 +32,7 @@ if (isMain(import.meta.url)) {
     const have = path.join(ROOT, 'dist/fonts', name);
     if (!fs.existsSync(have)) problems.push(`dist/fonts/${name} is missing: run npm run fonts`);
     else {
+      for (const p of licenceProblems(fs.readFileSync(have))) problems.push(`dist/fonts/${name}: ${p} (the SIL OFL asks for the notices to stay in the file): run npm run fonts`);
       const [f, w] = FONTS.flatMap((x) => x.weights.map((v) => [x, v])).find(([x, v]) => fontFile(x.pkg, v) === name) ?? [];
       const latin = f && path.join(ROOT, 'node_modules/@fontsource', f.pkg, 'files', latinFile(f.pkg, w));
       if (latin && fs.existsSync(latin) && fs.statSync(have).size >= fs.statSync(latin).size) problems.push(`dist/fonts/${name} is not smaller than the latin file it should be cut from: run npm run fonts`);

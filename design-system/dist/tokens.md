@@ -1,5 +1,5 @@
-<!-- GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
-# Token reference (v1.2.0)
+<!-- GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
+# Token reference (v1.2.1)
 
 ### color
 

@@ -12,6 +12,7 @@ Nothing in the legal texts is edited by an engineer without the lawyer's text; t
 - [ ] Datenschutz drops the shop-only items about payment and shipping that this site does not have (they belong to the shop's own policy); owner and lawyer.
 - [ ] Datenschutz typos "ZugriƯ" and "IPAdresse" (and the URL cut by a line break) are fixed in `src/content/legal/datenschutz.md`; engineer, as soon as the lawyer's final text exists.
 - [ ] Impressum cites the TMG and must cite the DDG (Digitale-Dienste-Gesetz, in force since May 2024), and must name both stores and the legal entity details (today it names only the Oldenburg address); owner and lawyer.
+- [x] Licence notices of the legal-security review (2026-11-30): the Leaflet chunk carries the BSD-2-Clause text (`astro.config.mjs` postBanner, asserted by `size`), and the font cuts keep the OFL name records (design-system 1.2.1, asserted by `size` and the design system's `check`); engineer. The lawyer items stay open.
 - [ ] Run the project's `legal-security-reviewer` agent (`.claude/agents/legal-security-reviewer.md` in the bike-one-shop repository) on the CSP, the click-to-load text, the fonts and the legal pages, then a lawyer; engineer starts it, the lawyer's sign-off blocks launch.
 - [ ] Cookie and consent handling stays click-to-load (no cookies, no analytics, no third-party request before a click); revisit only if analytics or another embed is ever added; owner decision, nothing blocks it.
 

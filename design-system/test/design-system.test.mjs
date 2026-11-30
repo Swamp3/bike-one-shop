@@ -107,3 +107,11 @@ test('every font file named by the build exists in dist/fonts (and carries its l
   assert.equal(fs.readdirSync(path.join(import.meta.dirname, '../dist/fonts')).filter((f) => f.endsWith('.woff2')).length, fontCuts().length, 'no latin file left next to the cuts');
   assert.match(fs.readFileSync(path.join(import.meta.dirname, '../dist/fonts/LICENSE-inter.txt'), 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
 });
+
+test('every font cut keeps its OFL name records (copyright and licence URL), and the reader refuses what is not woff2', async () => {
+  const { licenceProblems, woff2Names } = await import('../scripts/woff2-name.mjs');
+  const dir = path.join(import.meta.dirname, '../dist/fonts');
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.woff2'))) assert.deepEqual(licenceProblems(fs.readFileSync(path.join(dir, f))), [], f);
+  assert.match(woff2Names(fs.readFileSync(path.join(dir, 'inter-de-400.woff2'))).get(14) ?? '', /openfontlicense/);
+  assert.throws(() => woff2Names(Buffer.alloc(60)), /not a woff2 file/);
+});

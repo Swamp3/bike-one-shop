@@ -2,6 +2,10 @@
 
 Versioning: patch = invisible value change, minor = new token or output, major = a rename, a removal or a change visitors see.
 
+## 1.2.1 (2026-11-30)
+
+- The font cuts keep the font's whole name table (`--name-IDs='*'` in `scripts/subset.mjs`): the OFL copyright (ID 0) and licence URL (ID 14) are in every woff2 again (pyftsubset drops IDs 7 and up by default, the 1.1.0 and 1.2.0 cuts lost ID 14). The glyphs, cmap and layout features are unchanged; the files are 4 to 60 bytes different in size. `npm run check` fails when a cut lacks ID 0 or ID 14. The `@fontsource` files carry no ID 13 (licence description), so none can be kept.
+
 ## 1.2.0 (2026-11-30)
 
 - The shop (`backend/apps/storefront`) adopts the design system (Stage 2): `sync.mjs --app storefront [--fonts]` copies `tokens.css`, `tokens-dark.css`, `tailwind-preset.cjs` and the fonts into `src/styles/design-system/`. The shop enables the dark scheme (owner decision); the website does not.

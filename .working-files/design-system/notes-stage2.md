@@ -47,3 +47,20 @@ Headings and product names: Space Grotesk instead of Oswald (wider, rounder; lon
 - `next lint` was already red at d54dd90: 11 errors in 4 files this work did not touch (cart.ts, global-error.tsx, ...); unchanged.
 - The `before` build fetched Inter, Oswald, JetBrains Mono from Google Fonts at build time (what d54dd90 does); the after build makes no such request.
 - `website/` gates ran with the review server on :4322 (`REVIEW_URL`), because another session's `astro dev` held :4321.
+
+## Licences (legal-security review findings, 2026-11-30)
+
+**Leaflet (BSD-2-Clause).** The built chunk `dist/_astro/stores-map.*.js` had no copyright notice: the bundler's minifier drops Leaflet's `/* @preserve */` header (Vite sets legal comments to none). `website/astro.config.mjs` now adds Leaflet's own `LICENSE` file (copyright lines, the two conditions, the disclaimer; read from `node_modules/leaflet/LICENSE` so it follows the pinned version) as `build.rolldownOptions.output.postBanner` of the chunk whose modules include `node_modules/leaflet/`. It has to be `postBanner`: `banner` is added before minification and the comment is stripped again (tried). Chunk 151,143 to 152,590 bytes (budget 160 KiB). `size` asserts every lazily loaded JS file holds "Agafonkin", "BSD 2-Clause", the "Redistribution and use in source and binary forms" sentence and the disclaimer's first sentence. The LICENSE spells the first name "Volodymyr", Leaflet's old header "Vladimir"; the assertion uses the surname.
+Red proof: `postBanner` renamed (no effect), rebuilt: `size` FAIL (4), one line per missing text; restored, green.
+
+**SIL OFL fonts.** The cuts lost every name record above ID 6 (pyftsubset default), so ID 14 (licence URL) was gone from all five woff2 and ID 0 only survived as the copyright line. `subset.mjs` now passes `--name-IDs=*` (design-system 1.2.1); the `@fontsource` sources have IDs 0 to 6 and 14 but no ID 13 (licence description), so ID 13 cannot be kept and is not asserted. The OFL allows the notices "in the appropriate machine-readable metadata fields within ... binary files", which is what these are; the `LICENSE-*.txt` files stay in the synced source folders only (Astro and Next do not emit them). Glyph set (cmap) and GSUB features of every new file equal the old (compared with fontTools).
+
+| File | before | after |
+| --- | --- | --- |
+| space-grotesk-de-600 | 8,624 | 8,684 |
+| space-grotesk-de-700 | 8,316 | 8,300 |
+| inter-de-400 | 14,644 | 14,640 |
+| inter-de-600 | 15,092 | 15,140 |
+| inter-de-700 | 15,092 | 15,016 |
+
+Checks: `design-system/scripts/woff2-name.mjs` (dependency-free name-table reader, `licenceProblems`) is called by `npm run check` (IDs 0 "Copyright" and 14 /OFL|openfontlicense/); the website `size` check reads the same IDs from the built subset files (`woff2Names` in `tools/lib/woff2-cmap.mjs`); unit tests in both. Red proof: the old `inter-de-400.woff2` put into `design-system/dist/fonts/`: `check` FAILED (1), "name ID 14 (licence URL, the OFL) is missing"; the same file put into `website/dist/_astro/`: `size` FAIL (1), "lacks its OFL name records"; both restored. Synced to the website (`design:sync`) and the shop (`sync.mjs --app storefront --fonts`).

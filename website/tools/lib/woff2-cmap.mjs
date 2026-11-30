@@ -6,8 +6,8 @@ import zlib from 'node:zlib';
 // the 63 table tags that a woff2 directory entry may name by index (WOFF2 spec, 5.1)
 const KNOWN = 'cmap|head|hhea|hmtx|maxp|name|OS/2|post|cvt |fpgm|glyf|loca|prep|CFF |VORG|EBDT|EBLC|gasp|hdmx|kern|LTSH|PCLT|VDMX|vhea|vmtx|BASE|GDEF|GPOS|GSUB|EBSC|JSTF|MATH|CBDT|CBLC|COLR|CPAL|SVG |sbix|acnt|avar|bdat|bloc|bsln|cvar|fdsc|feat|fmtx|fvar|gvar|hsty|just|lcar|mort|morx|opbd|prop|trak|Zapf|Silf|Glat|Gloc|Feat|Sill'.split('|');
 
-/** The cmap table of a woff2 file as a Buffer. */
-export function cmapTable(buf) {
+/** The (untransformed) table `want` of a woff2 file as a Buffer; glyf and loca are not supported. */
+export function woff2Table(buf, want) {
   if (buf.toString('latin1', 0, 4) !== 'wOF2') throw new Error('not a woff2 file');
   const count = buf.readUInt16BE(12), compressed = buf.readUInt32BE(20);
   let p = 48;
@@ -22,8 +22,23 @@ export function cmapTable(buf) {
   }
   const data = zlib.brotliDecompressSync(buf.subarray(p, p + compressed));
   let at = 0;
-  for (const t of tables) { if (t.tag === 'cmap') return data.subarray(at, at + t.length); at += t.length; }
-  throw new Error('no cmap table');
+  for (const t of tables) { if (t.tag === want) return data.subarray(at, at + t.length); at += t.length; }
+  throw new Error(`no ${want} table`);
+}
+
+/** The cmap table of a woff2 file as a Buffer. */
+export const cmapTable = (buf) => woff2Table(buf, 'cmap');
+
+/** Name records of a woff2 font as a Map of name ID to string (the first record per ID; UTF-16BE for platform 0 and 3, otherwise latin1). */
+export function woff2Names(buf) {
+  const t = woff2Table(buf, 'name'), count = t.readUInt16BE(2), store = t.readUInt16BE(4), out = new Map();
+  for (let i = 0; i < count; i++) {
+    const o = 6 + i * 12, platform = t.readUInt16BE(o), id = t.readUInt16BE(o + 6), len = t.readUInt16BE(o + 8), at = store + t.readUInt16BE(o + 10);
+    if (out.has(id)) continue;
+    const raw = t.subarray(at, at + len);
+    out.set(id, platform === 0 || platform === 3 ? Buffer.from(raw).swap16().toString('utf16le') : raw.toString('latin1'));
+  }
+  return out;
 }
 
 /** Set of code points with a glyph, from a cmap table. */

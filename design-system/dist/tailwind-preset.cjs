@@ -1,4 +1,4 @@
-// GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+// GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
 // Tokens only, every value a var(): the dark scheme needs no second preset. Keys carry a bo prefix so extend never overrides a Tailwind default.
 module.exports = {
   "theme": {

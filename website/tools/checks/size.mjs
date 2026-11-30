@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { info as mp4Info } from '../mp4-info.mjs';
-import { woff2CodePoints } from '../lib/woff2-cmap.mjs';
+import { woff2CodePoints, woff2Names } from '../lib/woff2-cmap.mjs';
 import { attr, byTag, DIST, find, isMain, lazyAssets, nativePages, nodes, parseHtml, report, walk } from '../lib/dist.mjs';
 
 const MAX_FILE = 20 * 1024 * 1024;
@@ -148,6 +148,12 @@ export function run() {
   const lazyBytes = (ext) => lazy.filter((a) => a.url.endsWith(ext)).reduce((n, a) => n + a.bytes, 0);
   if (lazyBytes('.js') > LAZY_JS_BUDGET) problems.push(`lazily loaded JS is ${kb(lazyBytes('.js'))} (budget ${kb(LAZY_JS_BUDGET)}): ${lazy.map((a) => a.url).join(', ')}`);
   if (lazyBytes('.css') > LAZY_CSS_BUDGET) problems.push(`lazily loaded CSS is ${kb(lazyBytes('.css'))} (budget ${kb(LAZY_CSS_BUDGET)})`);
+  // Leaflet is BSD-2-Clause: the minifier strips its notice, astro.config.mjs puts the LICENSE text back into the chunk
+  const leafletJs = lazy.filter((a) => a.url.endsWith('.js'));
+  if (!leafletJs.length) problems.push('no lazily loaded Leaflet chunk in dist/_astro');
+  for (const a of leafletJs) for (const want of ['Agafonkin', 'BSD 2-Clause', 'Redistribution and use in source and binary forms', 'THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS']) if (!fs.readFileSync(a.file, 'utf8').includes(want)) problems.push(`${a.url} has no "${want}": the Leaflet licence notice (BSD-2-Clause) must ship inside the chunk`);
+  // the OFL name records (0 copyright, 14 licence URL) must survive the font cut (design-system/scripts/subset.mjs, --name-IDs=*)
+  for (const f of subsetFiles) { const n = woff2Names(fs.readFileSync(f)); if (!/Copyright/.test(n.get(0) ?? '') || !/OFL|openfontlicense/i.test(n.get(14) ?? '')) problems.push(`${path.basename(f)} lacks its OFL name records (ID 0 copyright, ID 14 licence URL): re-cut with npm run fonts in design-system`); }
   const outside = [...used].filter((c) => c > 32 && !covered(subset, c)).map(hex);
   const gz = (f) => zlib.gzipSync(fs.readFileSync(f)).length;
   const note = `home: HTML ${kb(htmlBytes)} (gzip ${kb(zlib.gzipSync(fs.readFileSync(home)).length)}), CSS ${kb(cssBytes)} in ${css.length} file(s) (gzip ${kb(css.reduce((n, f) => n + gz(f), 0))}), JS ${kb(jsBytes)} in ${js.length} file(s); lazily loaded JS ${kb(lazyBytes('.js'))} (gzip ${kb(lazy.filter((a) => a.url.endsWith('.js')).reduce((n, a) => n + gz(a.file), 0))}), CSS ${kb(lazyBytes('.css'))} in ${lazy.length} file(s); fonts: ${subsetFiles.size} German subset files${outside.length ? `, ${outside.join(' ')} outside the subset (system font)` : ''}`;

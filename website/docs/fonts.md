@@ -11,11 +11,14 @@ file there that the design system does not have. `Base.astro` imports `brand-fon
 
 | File (`src/assets/brand-fonts/fonts/`) | Used for | Bytes | The `latin` file it was cut from |
 | --- | --- | --- | --- |
-| `space-grotesk-de-700.woff2` | every heading, eyebrow, nav link, brand list (preloaded) | 8,316 | 12,840 |
-| `inter-de-400.woff2` | running text | 14,644 | 23,664 |
-| `inter-de-700.woff2` | buttons, `<strong>`, hours labels | 15,092 | 24,356 |
-| `space-grotesk-de-600.woff2`, `inter-de-600.woff2` | not used by any rule today (the shop will); in `dist/` but never requested | 8,624, 15,092 | 13,284, 24,452 |
-| `LICENSE-space-grotesk.txt`, `LICENSE-inter.txt` | the SIL OFL 1.1 texts of `@fontsource` (copied from the packages) | | |
+| `space-grotesk-de-700.woff2` | every heading, eyebrow, nav link, brand list (preloaded) | 8,300 | 12,840 |
+| `inter-de-400.woff2` | running text | 14,640 | 23,664 |
+| `inter-de-700.woff2` | buttons, `<strong>`, hours labels | 15,016 | 24,356 |
+| `space-grotesk-de-600.woff2`, `inter-de-600.woff2` | not used by any rule today (the shop will); in `dist/` but never requested | 8,684, 15,140 | 13,284, 24,452 |
+| `LICENSE-space-grotesk.txt`, `LICENSE-inter.txt` | the SIL OFL 1.1 texts of `@fontsource` (copied from the packages; source only, Astro does not emit them into `dist/`) | | |
+
+Licence notices (design-system 1.2.1): the OFL lets the copyright and the licence travel as machine-readable metadata inside the font file, so the cut keeps the whole name table
+(`pyftsubset --name-IDs=*`): ID 0 (copyright) and ID 14 (licence URL) are in every woff2 (the `@fontsource` files have no ID 13). `size` reads them from the built files.
 
 Home page, Chrome: Space Grotesk 700, Inter 400 and Inter 700 are the three files fetched, 38.1 KB (the three files of the first font set were 42.6 KB).
 There is no latin-ext file: the Datenschutz text holds one typo character (`Ư`, U+01AF, a broken "ff") and the blog one `₂` (U+2082, in "CO₂"); both
