@@ -1702,8 +1702,12 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   `font-mono` became `tabular-nums`. Icons and share image from the website, theme-color
   `#121212`. `npm run lint` starts with `scripts/design.mjs` (synced copies, no Google
   fonts, colour ratchet `design-baseline.json`); `make shop-design`.
-- Open: 2.4 (type scale and radius ratchet), the hero text on the photo (no scrim, fails
-  in both versions), the owner's look at `backend/apps/storefront/review/design-stage2/`
+- Hero (2026-11-30, plan `.working-files/shop-hero-and-website-link/plan.md`): the website's
+  poster (wide and portrait crop, `public/images/hero-poster*.jpg`, art-directed `getImageProps`),
+  its scrim tokens and button recipe; white text measured against the lightest pixel behind it:
+  1440 h1 13.96:1, eyebrow 14.12, lead 8.58, ghost button 18.39; 390 h1 6.78, eyebrow 6.52, lead
+  5.47, ghost 15.94 (need 4.5, h1 3). Screenshots `backend/apps/storefront/review/hero/`.
+- Open: 2.4 (type scale and radius ratchet), the owner's look at `backend/apps/storefront/review/design-stage2/`
   (git-ignored), and `next lint`'s 11 older errors (untouched files).
 
 ### Task 19 — One source for store and company facts (`business-data/`)
