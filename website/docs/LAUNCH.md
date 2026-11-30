@@ -7,7 +7,7 @@ open before launch (accounts, legal sign-off, DNS) is listed in [`TODO.md`](TODO
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `website` (the repository also holds the Medusa backend and storefront; set build watch paths to `website/*` so their changes do not start a build) |
+| Root directory | `website` (the repository also holds the Medusa backend and storefront; set the build watch paths to `website/*` and `design-system/**`: a change to the backend or storefront does not start a build, a change to the design tokens does, because `src/styles/tokens.css` is a copy of `design-system/dist`; dashboard step for the owner, in the development project now and in the production project at launch. The build itself reads only `website/`) |
 | Framework preset | none (Astro, static output) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |

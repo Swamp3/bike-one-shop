@@ -15,7 +15,7 @@ Start with `README.md` (commands), `docs/redesign.md` (why the site is built thi
 ## How the site is built
 - Every page is native Astro on `src/layouts/Base.astro` (head via `components/SEO.astro`, `Header`, `Footer`): `index`, `ueber-uns`,
   `service`, `stellenangebote`, `termin-buchen`, `blog`, `404`, `[legal]` (Impressum, Datenschutz), `[post]` (blog posts), `[booking]` (the two
-  booking pages), `feed/index.xml.js` (RSS), `robots.txt.js`. Tokens, base styles and fonts: `src/styles/`. Photos: `src/assets/photos/`
+  booking pages), `feed/index.xml.js` (RSS), `robots.txt.js`. Tokens, base styles and fonts: `src/styles/` (`tokens.css` and `tokens.mjs` there are synced copies of the design system, see below). Photos: `src/assets/photos/`
   (`astro:assets`, AVIF and WebP).
 - Content collections (`src/content.config.ts`): `stores`, `brands`, `legal` (Impressum and Datenschutz, the old site's text unchanged), `blog` (five posts).
 - Third-party content (etermin.net booking, Google Maps, the JobRad calculator) only loads behind the click-to-load `components/Embed.astro`.
@@ -24,7 +24,8 @@ Start with `README.md` (commands), `docs/redesign.md` (why the site is built thi
   48rem with a mouse, without reduced motion, Save-Data or a metered or slow connection; a pause button stays. Files: `public/hero.webm` (AV1) and
   `public/hero.mp4` (H.264), each at most 1.0 MiB.
 - Text is never retyped or paraphrased. Legal text is not rewritten without the lawyer's text (`docs/TODO.md`, Legal).
-- Fonts come from `@fontsource` (pinned), Roboto and Roboto Condensed, woff2 via Vite. Nothing loads from googleapis or gstatic.
+- Fonts come from `@fontsource` (pinned), Roboto and Roboto Condensed, woff2 via Vite. Nothing loads from googleapis or gstatic. The brand fonts (Space Grotesk, Inter) are defined in the design system but the site keeps Roboto until Stage 1c: `src/styles/interim-fonts.css` (d96) pins `--font-display` and `--font-body` to today's stacks; delete it in 1c.
+- Design system: `../design-system/` (repository root) holds the tokens (`tokens/tokens.json`), the contrast pairs (`pairs.json`) and the generator. `src/styles/tokens.css` and `tokens.mjs` are COPIES, written by `npm run design:sync`; never edit them, change the source and sync (`design-system/README.md`). The site builds from its own copy and never reads a path outside `website/` (Cloudflare Pages builds from this root directory; its watch paths must include `design-system/**`, `docs/LAUNCH.md`). Colours, font sizes, z-index and motion in `src/` take tokens (`var(--...)`): no colour literal, no raw font size. The dark scheme exists in the design system and is not enabled here (d97).
 - Shell scripts that stay: `scripts/review-serve.mjs` (serves `dist/` on :4321 with `dist/_redirects` applied; the checks `net`, `ui`, `embeds`,
   `perf` and `screens` need it), `scripts/state.mjs` (adds decisions to `.conversion/state.json`), `scripts/build-redirects.mjs` (compiles
   `redirects.csv` to `_redirects`) and `scripts/lib/{node-version,redirects-csv,review-routes}.mjs`.
@@ -35,12 +36,12 @@ npm run build
 npm run verify        # dev build; needs the review server on :4321 (node scripts/review-serve.mjs --background)
 npm test
 ```
-- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds`, `hit` (`tools/checks/`, each also runs
+- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds`, `hit`, `design` (twelve checks, `tools/checks/`, each also runs
   alone: `npm run seo`), all with no allowlist, about 3 minutes.
   - `redirects`: every URL of `docs/old-urls.json` resolves in at most one hop to a built page or the shop, no built page sits at a redirect
     source, `redirects.csv` is what the generator writes, the frozen list agrees with `tools/redirect-map.mjs`.
   - `links`: every internal link and asset reference resolves to a built file. `seo`: titles, descriptions, claims, JSON-LD types and facts,
-    breadcrumbs, Open Graph, link text, inbound links, sitemap, RSS. `a11y`: HTML rules and the contrast of every colour pair of the tokens.
+    breadcrumbs, Open Graph, link text, inbound links, sitemap, RSS. `a11y`: HTML rules and the contrast of every colour pair of `design-system/pairs.json` against this site's tokens (the dark scheme is checked by `design-system`'s `npm run check`).
   - `ui` (Chrome; the focus walk and Enter on the hero button also in WebKit with Option+Tab, d93): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
     poster against the film's first frame (at most 6 of 255), white text on the photos (pixel measurement of the hero poster, frames of the film
     and the Ueber uns banner), no horizontal scrolling.
@@ -54,6 +55,7 @@ npm test
     Chrome parses the speculation rules and prefetches a menu link on pointer down.
   - `embeds` clicks, Enter-presses and Space-presses every click-to-load embed under the CSP with every foreign request aborted (never register a
     route after `abortForeign`: Playwright asks the newest route first). Never contact an embed host or the old site from a script or a browser.
+  - `design` (pure node, about 1 s, no build needed; d99): `src/styles/tokens.css` and `tokens.mjs` byte-equal to `design-system/dist`, no colour literal (`#hex`, `rgb()`, `hsl()`, named colour) and no raw `font-size` or `font` size in `src/**/*.{astro,css,ts}` outside the two synced files, every `var(--x)` is a token, no custom property defined outside `tokens.css` except in the marked interim file (d96). No allowlist; the helpers are in `tools/lib/design.mjs` (`test/design.test.mjs`).
   - `hit` (Chrome and WebKit, 1440 and 390, about 25 s): every visible link, button, summary and form control of the 16 pages is the top-most element at the
     centre of its first box (`elementFromPoint`; the menu opened at 390, the hero film playing once), and the primary calls to action (home hero, header and
     footer "Termin buchen" and "Shop") really navigate when clicked (1440) or tapped (390). A photo or shade on top of a control passes every other check, since
