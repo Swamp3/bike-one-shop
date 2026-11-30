@@ -879,6 +879,15 @@
       "reason": "the same keyboard path in the second engine; follow-up of d92",
       "costIfWrong": "a slightly slower ui check; remove the WebKit block",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d94",
+      "topic": "Open Graph preview image is the BikeOne wordmark",
+      "choice": "Every page without its own photo previews src/assets/brand/og-default.png (1200x630, white wordmark with the red 1 on #121212, made from logo-white.png with ImageMagick: magick -size 1200x630 xc:#121212 logo-white.png -resize 880x -gravity center -composite). The default alt is BikeOne Logo; og:image:type image/jpeg added. Blog posts keep their cover photo. The old mountain photo hero.jpg, only used as the default, is deleted",
+      "default": "the mountain photo hero.jpg as the default preview",
+      "reason": "owner: the link preview must show the BikeOne logo; the mountain photo is not shown anywhere on the site",
+      "costIfWrong": "swap one file in src/assets/brand/ and the alt text in SEO.astro",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},

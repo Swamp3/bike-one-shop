@@ -5,7 +5,7 @@ import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { berlinIso, INDEXABLE, SITE_NAME } from '../lib/site.mjs';
 import { graph, organizationNode, websiteNode } from '../lib/schema';
-import ogDefault from '../assets/photos/hero.jpg';
+import ogDefault from '../assets/brand/og-default.png'; // 1200x630, the BikeOne wordmark on the theme colour: the preview of every page without its own photo
 import icon from '../assets/brand/icon.png';
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
   /** Page-specific schema.org nodes (stores, article, breadcrumbs); Organization and WebSite are added here on every page. */
   nodes?: Record<string, unknown>[];
 }
-const { title, description, image = ogDefault, imageAlt = 'Radfahrer auf einer Bergstraße vor schneebedeckten Gipfeln', type = 'website', noindex = false, noCanonical = false, published, modified, nodes = [] } = Astro.props;
+const { title, description, image = ogDefault, imageAlt = 'BikeOne Logo', type = 'website', noindex = false, noCanonical = false, published, modified, nodes = [] } = Astro.props;
 const origin = Astro.site!;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -51,6 +51,7 @@ if (!noCanonical) {
 <meta property="og:image" content={ogUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
