@@ -17,6 +17,7 @@ Current status lives in `PLAN.md` (detailed build log, task-by-task) and `TODO.m
 │   ├── apps/storefront/     # Next.js storefront
 │   └── apps/tricon-mock/    # stateful TriCon SOAP mock + inspection UI (:3001), see its README
 ├── website/                 # static Astro marketing site (bike-one.org), Cloudflare Pages — see website/CLAUDE.md
+├── business-data/          # company, store and opening-hours facts (data/*.json, special hours), one formatter, generated copies for website, shop and backend — see business-data/README.md
 ├── design-system/           # design tokens (tokens/tokens.json), contrast pairs, generator and generated CSS/JS/Tailwind/fonts, copied into the apps — see design-system/README.md
 ├── docker-compose.yml       # Postgres 16 + Redis 7 for local dev
 ├── .working-files/          # in-progress feature plans and notes, not documentation (see below)
@@ -51,7 +52,7 @@ make dev     # runs both backend (:9000) and storefront (:8000)
 
 `make help` lists every target (`backend`, `storefront`, `migrate`, `down`, `reset-db`, `clean`, etc.) — see the `Makefile`. `make setup` is idempotent. `make reset-db` and `clean` are destructive (wipe DB / node_modules) — confirm with the user before running them.
 
-- Website and design system (Node 22.23.4 from their `.nvmrc`, picked up through nvm): `make web-dev`, `web-build`, `web-verify` (all checks; starts and stops the review server), `web-release`, `web-test`, `web-gates` (build + verify + test, the gates of every commit); `make design` (check + tests), `design-build`, `design-sync` (copy tokens into the website), `design-install` (once). `make help` lists them.
+- Website and design system (Node 22.23.4 from their `.nvmrc`, picked up through nvm): `make web-dev`, `web-build`, `web-verify` (all checks; starts and stops the review server), `web-release`, `web-test`, `web-gates` (build + verify + test, the gates of every commit); `make design` (check + tests), `design-build`, `design-sync` (copy tokens into the website), `design-install` (once). Shared facts (company, stores, opening hours, special hours): edit `business-data/data/*.json`, then `make data` (check + tests) and `make data-sync` (build and copy into the website). `make help` lists them.
 - Backend health check: `curl http://localhost:9000/health`
 - Storefront: `http://localhost:8000` (redirects to the seeded `/de` region — Germany-only for now)
 - Admin dashboard: `http://localhost:9000/app` (`make setup` prints the dev admin login)

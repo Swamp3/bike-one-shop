@@ -1,11 +1,11 @@
 SHELL := /bin/bash
 COMPOSE := docker compose -f docker-compose.yml
 DEV_HOST ?= bee5
-# website/ and design-system/ need Node 22.23.4 (.nvmrc); a default Node 24.19 fails their build. Uses nvm when it is installed.
+# website/, design-system/ and business-data/ need Node 22.23.4 (.nvmrc); a default Node 24.19 fails their build. Uses nvm when it is installed.
 NVM := . "$$HOME/.nvm/nvm.sh" >/dev/null 2>&1 && nvm use >/dev/null 2>&1 || true;
 
 .PHONY: help setup install up down dev start backend storefront build migrate logs status reset-db clean deploy-dev \
-	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design
+	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design data-build data-check data-test data-sync data
 
 help: ## Show this help
 	@echo "bike-one-shop — common commands:"
@@ -104,3 +104,19 @@ shop-design: ## Shop: synced design-system copies unchanged, no Google fonts, ha
 	@cd backend/apps/storefront && $(NVM) npm run design
 
 design: design-check design-test ## Design system: check + tests (run design-sync after a token change)
+
+# --- business-data/ (company, store and opening-hours facts; copied into the apps) ----------------------------------------
+
+data-build: ## Business data: generate business-data/dist from data/*.json
+	@cd business-data && $(NVM) npm run build
+
+data-check: ## Business data: the data files are valid and dist is up to date
+	@cd business-data && $(NVM) npm run check
+
+data-test: ## Business data: unit tests
+	@cd business-data && $(NVM) npm test
+
+data-sync: data-build ## Business data: build and copy into the website (the shop and backend copies join when they import them)
+	@cd business-data && $(NVM) npm run sync
+
+data: data-check data-test ## Business data: check + tests (run data-sync after changing a data file)

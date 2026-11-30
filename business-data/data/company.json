@@ -1,0 +1,17 @@
+{
+  "company": {
+    "legalName": "BikeOne GmbH",
+    "street": "Rheinstraße 16",
+    "postalCode": "26135",
+    "city": "Oldenburg",
+    "email": "info@bike-one.de",
+    "registerCourt": "Amtsgericht Oldenburg",
+    "registerNumber": "HRB 220546",
+    "vatId": "DE366536184",
+    "managingDirector": "Marvin Wilczura"
+  },
+  "sites": {
+    "website": { "dev": "https://bike-one.dev", "prod": "https://bike-one.org" },
+    "shop": { "dev": "https://shop.bike-one.dev", "prod": "https://shop.bike-one.org" }
+  }
+}
