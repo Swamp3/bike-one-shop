@@ -125,7 +125,7 @@ const CheckboxGroup = ({
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className={`mt-1 text-bo-2 font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px] ${
+          className={`link mt-1 text-bo-2 font-semibold ${
             showAllOnDesktop ? "md:hidden" : ""
           }`}
         >
@@ -198,7 +198,7 @@ const PriceInputs = ({
       </label>
       <button
         type="submit"
-        className="rounded border border-bo-ink bg-bo-ink px-2.5 py-2 text-bo-2 font-semibold text-bo-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-accent"
+        className="btn btn--ghost min-h-11 px-bo-3"
       >
         OK
       </button>
@@ -272,7 +272,7 @@ const FilterPanel = ({
           <button
             type="button"
             onClick={clearAll}
-            className="text-bo-2 font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+            className="link text-bo-2 font-semibold"
           >
             Alle zurücksetzen
           </button>

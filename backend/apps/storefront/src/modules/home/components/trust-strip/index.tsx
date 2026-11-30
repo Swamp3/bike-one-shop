@@ -29,7 +29,7 @@ const items = [
         14 Tage Widerrufsrecht bei Online-Bestellungen.{" "}
         <LocalizedClientLink
           href="/widerrufsrecht"
-          className="underline underline-offset-2 hover:text-bo-ink"
+          className="link"
         >
           Mehr erfahren
         </LocalizedClientLink>

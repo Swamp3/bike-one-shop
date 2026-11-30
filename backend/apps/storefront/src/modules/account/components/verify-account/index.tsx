@@ -72,7 +72,7 @@ const VerifyAccount = () => {
 
       <LocalizedClientLink
         href="/account"
-        className="text-center text-bo-base font-semibold text-bo-ink underline underline-offset-2"
+        className="link text-center text-bo-base font-semibold"
       >
         Zur Anmeldung
       </LocalizedClientLink>

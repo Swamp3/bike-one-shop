@@ -18,13 +18,9 @@ const SCRIM_PHONE = "linear-gradient(180deg, var(--scrim-31) 0%, var(--scrim-73)
 const SCRIM_WIDE =
   "linear-gradient(90deg, var(--scrim-90) 0%, var(--scrim-70) 38%, var(--scrim-20) 75%), linear-gradient(180deg, var(--scrim-20) 0%, var(--scrim-12) 35%, var(--scrim-85) 100%)"
 
-// The guidelines' button recipe (website .btn / .dark .btn--ghost).
-const BUTTON =
-  "inline-flex min-h-12 items-center justify-center rounded-bo-radius border-2 px-6 py-3 font-sans text-bo-base font-bold leading-tight"
-
 const Hero = () => {
   return (
-    <section className="relative isolate flex min-h-[25rem] items-end overflow-hidden bg-bo-header-bg text-bo-header-text md:min-h-[32.5rem]">
+    <section className="dark relative isolate flex min-h-[25rem] items-end overflow-hidden bg-bo-header-bg text-bo-header-text md:min-h-[32.5rem]">
       <picture className="absolute inset-0 -z-10">
         <source media="(min-width: 48rem)" srcSet={wideSrcSet} />
         <source srcSet={portraitSrcSet} />
@@ -48,7 +44,7 @@ const Hero = () => {
         <div className="mt-bo-5 flex flex-wrap gap-bo-3">
           <a
             href="#empfohlen"
-            className={`${BUTTON} border-bo-accent-strong bg-bo-accent-strong text-bo-accent-ink hover:border-bo-accent-strong-hover hover:bg-bo-accent-strong-hover`}
+            className="btn"
           >
             Bikes entdecken
           </a>
@@ -57,7 +53,7 @@ const Hero = () => {
               booking tool's embed once that is decided. */}
           <a
             href={`${WEBSITE_URL}/termin-buchen/`}
-            className={`${BUTTON} border-bo-header-line-strong text-bo-header-text hover:border-bo-header-text hover:bg-bo-header-hover`}
+            className="btn btn--ghost"
           >
             Beratungstermin buchen
           </a>

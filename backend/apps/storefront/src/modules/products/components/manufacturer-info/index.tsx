@@ -49,7 +49,7 @@ export default function ManufacturerInfo({
     rows.push({
       label: "Kontakt",
       value: (
-        <a href={`mailto:${email}`} className="underline underline-offset-2">
+        <a href={`mailto:${email}`} className="link">
           {email}
         </a>
       ),

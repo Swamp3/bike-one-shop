@@ -88,7 +88,7 @@ const Summary = ({ cart }: SummaryProps) => {
         <LocalizedClientLink
           href={"/checkout?step=" + step}
           data-testid="checkout-button"
-          className="mt-3.5 block w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-center text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+          className="btn mt-3.5 flex w-full"
         >
           Weiter zur Kasse →
         </LocalizedClientLink>

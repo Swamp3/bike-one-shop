@@ -52,14 +52,14 @@ export default async function OrderCompletedTemplate({
                 Fragen zu deiner Bestellung? Schau in deine{" "}
                 <LocalizedClientLink
                   href="/account/orders"
-                  className="underline underline-offset-2 hover:text-bo-ink"
+                  className="link"
                 >
                   Bestellübersicht
                 </LocalizedClientLink>{" "}
                 oder nimm{" "}
                 <LocalizedClientLink
                   href="/kontakt"
-                  className="underline underline-offset-2 hover:text-bo-ink"
+                  className="link"
                 >
                   Kontakt
                 </LocalizedClientLink>{" "}
@@ -114,7 +114,7 @@ export default async function OrderCompletedTemplate({
             findest du in unserer{" "}
             <LocalizedClientLink
               href="/widerrufsrecht"
-              className="underline underline-offset-2 hover:text-bo-ink"
+              className="link"
             >
               Widerrufsbelehrung
             </LocalizedClientLink>
@@ -124,7 +124,7 @@ export default async function OrderCompletedTemplate({
 
         <LocalizedClientLink
           href="/store"
-          className="block w-full rounded border-[1.5px] border-bo-line-strong py-3 text-center text-bo-base font-semibold hover:border-bo-ink"
+          className="btn btn--ghost flex w-full"
         >
           Weiter einkaufen
         </LocalizedClientLink>

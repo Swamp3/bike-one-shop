@@ -236,14 +236,14 @@ const RefinementList = ({
           <button
             type="button"
             onClick={clearAll}
-            className="flex-1 rounded border-[1.5px] border-bo-line-strong bg-transparent py-2.5 text-bo-base font-semibold"
+            className="btn btn--ghost flex-1"
           >
             Zurücksetzen
           </button>
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
-            className="flex-1 rounded border-[1.5px] border-bo-ink bg-bo-ink py-2.5 text-bo-base font-semibold text-bo-bg"
+            className="btn flex-1"
           >
             {count} Artikel anzeigen
           </button>

@@ -87,7 +87,7 @@ const AddressItem = ({
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="text-bo-2 font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+          className="link text-bo-2 font-semibold"
           data-testid="address-edit-button"
         >
           Bearbeiten
@@ -96,7 +96,7 @@ const AddressItem = ({
           type="button"
           onClick={remove}
           disabled={removing}
-          className="text-bo-2 font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:opacity-50"
+          className="link text-bo-2 font-semibold"
           data-testid="address-delete-button"
         >
           {removing ? "Wird entfernt…" : "Entfernen"}

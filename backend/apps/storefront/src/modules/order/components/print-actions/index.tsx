@@ -6,7 +6,7 @@ export const PrintButton = () => (
   <button
     type="button"
     onClick={() => window.print()}
-    className="inline-flex items-center gap-1.5 rounded border-[1.5px] border-bo-line-strong px-3 py-1.5 text-bo-base font-semibold hover:border-bo-ink print:hidden"
+    className="btn btn--ghost gap-1.5 print:hidden"
     data-testid="print-order-button"
   >
     <svg

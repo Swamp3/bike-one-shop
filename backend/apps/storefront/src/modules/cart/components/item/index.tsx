@@ -187,7 +187,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           onClick={handleDelete}
           disabled={deleting}
           data-testid="product-delete-button"
-          className="mt-1.5 self-start text-bo-2 text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:cursor-not-allowed"
+          className="link mt-1.5 self-start text-bo-2 disabled:cursor-not-allowed"
         >
           {deleting ? "Wird entfernt …" : "Entfernen"}
         </button>

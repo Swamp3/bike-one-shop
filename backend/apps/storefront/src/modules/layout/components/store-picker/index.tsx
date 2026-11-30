@@ -163,7 +163,7 @@ const StorePicker = ({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto text-bo-header-accent underline decoration-dashed underline-offset-[3px]"
+        className="ml-auto text-bo-header-accent underline underline-offset-[0.15em]"
       >
         ändern
       </button>

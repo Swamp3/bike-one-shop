@@ -13,7 +13,7 @@ const OnboardingCta = ({ orderId }: { orderId: string }) => {
       </p>
       <button
         onClick={() => resetOnboardingState(orderId)}
-        className="mt-1 rounded border-[1.5px] border-bo-ink bg-bo-ink px-4 py-2 text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+        className="btn mt-1"
       >
         Einrichtung im Admin abschließen
       </button>

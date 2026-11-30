@@ -9,7 +9,7 @@ import { DATENSCHUTZ_URL } from "@lib/data/legal-links"
 
 // New tab, so cart and form state are kept.
 const newTab = { target: "_blank", rel: "noopener noreferrer" }
-const link = "underline decoration-dashed underline-offset-[2px]"
+const link = "link"
 
 const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const searchParams = useSearchParams()

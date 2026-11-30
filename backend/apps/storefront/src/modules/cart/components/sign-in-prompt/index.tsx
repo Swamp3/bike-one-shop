@@ -14,7 +14,7 @@ const SignInPrompt = () => {
       <LocalizedClientLink
         href="/account"
         data-testid="sign-in-button"
-        className="whitespace-nowrap rounded border-[1.5px] border-bo-line-strong px-4 py-2 text-bo-base font-semibold hover:border-bo-ink"
+        className="btn btn--ghost whitespace-nowrap"
       >
         Anmelden
       </LocalizedClientLink>

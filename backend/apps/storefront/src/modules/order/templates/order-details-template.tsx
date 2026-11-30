@@ -30,7 +30,7 @@ const CARD =
   "rounded-xl border border-bo-line bg-bo-surface p-5 print:break-inside-avoid print:rounded-none print:border-0 print:border-t print:border-black print:bg-transparent print:px-0 print:py-3"
 // card title role (--text-8); size, family and weight otherwise come from the h2 base style
 const CARD_TITLE = "m-0 mb-3 text-bo-8"
-const LINK = "underline underline-offset-2 hover:text-bo-ink"
+const LINK = "link"
 
 type Address = HttpTypes.StoreOrderAddress
 

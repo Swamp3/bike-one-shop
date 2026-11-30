@@ -126,7 +126,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               {!promotion.is_automatic && (
                 <button
                   type="button"
-                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+                  className="link"
                   onClick={() => {
                     if (!promotion.code) return
                     removePromotionCode(promotion.code)
@@ -151,7 +151,7 @@ const ApplyButton = () => {
       type="submit"
       disabled={pending}
       data-testid="discount-apply-button"
-      className="shrink-0 rounded border-[1.5px] border-bo-line-strong px-3.5 py-2 text-bo-base font-semibold hover:border-bo-ink disabled:cursor-not-allowed disabled:opacity-60"
+      className="btn btn--ghost shrink-0"
     >
       {pending ? "…" : "Anwenden"}
     </button>

@@ -74,19 +74,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={clsx(
-          "inline-flex gap-2 items-center justify-center rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-          variant === "primary" && "bg-black text-white hover:bg-gray-800",
-          variant === "secondary" &&
-            "bg-white text-black border border-gray-200 hover:bg-gray-50",
-          variant === "transparent" && "bg-transparent hover:bg-gray-100",
-          size === "small" && "h-8 px-3 text-sm",
-          size === "medium" && "h-10 px-4",
-          size === "large" && "h-12 px-6 text-lg",
+          // primary and secondary are the guidelines' buttons (globals.css .btn); size only shapes the transparent one
+          variant === "primary" && "btn",
+          variant === "secondary" && "btn btn--ghost",
+          variant === "transparent" &&
+            "inline-flex min-h-11 items-center justify-center gap-2 rounded bg-transparent font-bold hover:bg-bo-surface-2",
+          variant === "transparent" && (size === "small" ? "px-3" : size === "large" ? "px-6" : "px-4"),
           className
         )}
         {...props}
       >
-        {isLoading ? "Loading..." : children}
+        {isLoading ? "…" : children}
       </button>
     )
   }

@@ -17,7 +17,7 @@ export default function PriceNote({
     >
       inkl. MwSt., zzgl.{" "}
       {href ? (
-        <a href={href} className="underline underline-offset-2 hover:text-bo-ink">
+        <a href={href} className="link">
           Versand
         </a>
       ) : (

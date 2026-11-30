@@ -73,6 +73,39 @@
 }
 
 @layer components {
+  /* The guidelines' buttons (section 6, website .btn / .btn--ghost): 48px, Inter 700 --text-base, 2px border, --radius.
+     Primary = --accent-strong fill; ghost = --line-strong border, on dark chrome (.dark) --header-line-strong. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-bo-2 rounded border-2 border-bo-accent-strong bg-bo-accent-strong px-bo-5 py-bo-2 text-center font-sans text-bo-base font-bold text-bo-accent-ink no-underline;
+    min-height: 3rem;
+    line-height: 1.2;
+  }
+  .btn:hover {
+    @apply border-bo-accent-strong-hover bg-bo-accent-strong-hover text-bo-accent-ink;
+  }
+  .btn--ghost {
+    @apply border-bo-line-strong bg-transparent text-bo-ink;
+  }
+  .btn--ghost:hover {
+    @apply border-bo-ink bg-bo-surface-2 text-bo-ink;
+  }
+  .dark .btn--ghost {
+    @apply border-bo-header-line-strong text-bo-header-text;
+  }
+  .dark .btn--ghost:hover {
+    @apply border-bo-header-text bg-bo-header-hover text-bo-header-text;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed border-bo-line bg-bo-surface-2 text-bo-ink-faint;
+  }
+
+  /* A link in running text (guidelines 6): --accent-strong, underlined, hover --accent-strong-hover. */
+  .link {
+    @apply text-bo-accent-strong underline hover:text-bo-accent-strong-hover disabled:cursor-not-allowed disabled:text-bo-ink-muted disabled:no-underline;
+    text-underline-offset: 0.15em;
+  }
+
   /* Column title of the dark footer, as on the website. */
   .col-title {
     @apply m-0 mb-4 font-heading text-bo-2 font-bold uppercase leading-none text-bo-header-muted;

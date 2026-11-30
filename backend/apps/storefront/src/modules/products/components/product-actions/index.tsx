@@ -318,7 +318,7 @@ export default function ProductActions({
           onClick={handleAddToCart}
           disabled={ctaDisabled}
           data-testid="add-product-button"
-          className="w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-[13px] text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint disabled:hover:border-bo-line disabled:hover:bg-bo-surface-2 disabled:hover:text-bo-ink-faint"
+          className="btn w-full"
         >
           {ctaLabel}
         </button>

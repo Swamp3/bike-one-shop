@@ -32,7 +32,7 @@ const NewsletterForm = () => {
         />
         <button
           type="submit"
-          className="rounded-lg border-[1.5px] border-bo-ink bg-bo-ink px-[22px] py-[13px] text-bo-base font-semibold text-bo-bg hover:bg-bo-accent-strong hover:border-bo-accent-strong"
+          className="btn"
         >
           Abonnieren
         </button>
@@ -43,7 +43,7 @@ const NewsletterForm = () => {
           href={DATENSCHUTZ_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-dashed underline-offset-[2px]"
+          className="link"
         >
           Datenschutzerklärung
         </a>

@@ -34,7 +34,7 @@ const ResendActivation = () => {
         type="button"
         onClick={resend}
         disabled={seconds > 0}
-        className="text-bo-base font-semibold text-bo-ink underline underline-offset-2 disabled:cursor-not-allowed disabled:text-bo-ink-muted disabled:no-underline"
+        className="link text-bo-base font-semibold disabled:cursor-not-allowed"
       >
         {seconds > 0
           ? `Erneut senden in ${seconds} s`

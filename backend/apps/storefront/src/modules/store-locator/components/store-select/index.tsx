@@ -125,14 +125,14 @@ const StoreSelect = () => {
         <div className="mt-auto flex flex-col gap-2 border-t border-dashed border-bo-line pt-3.5 sm:flex-row sm:items-center sm:justify-between">
           <LocalizedClientLink
             href="/"
-            className="rounded border-[1.5px] border-bo-line-strong px-[18px] py-3 text-center text-bo-base font-semibold text-bo-ink hover:border-bo-ink"
+            className="btn btn--ghost"
           >
             ← Zurück
           </LocalizedClientLink>
           <button
             type="button"
             onClick={save}
-            className="rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-bo-base font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
+            className="btn"
           >
             Als bevorzugte Filiale speichern
           </button>

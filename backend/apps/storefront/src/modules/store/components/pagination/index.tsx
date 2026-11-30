@@ -31,7 +31,7 @@ export function Pagination({
         type="button"
         disabled={page <= 1}
         onClick={() => goTo(page - 1)}
-        className="rounded border border-bo-line bg-bo-surface px-4 py-2.5 text-bo-base font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        className="btn btn--ghost"
       >
         ← Zurück
       </button>
@@ -42,7 +42,7 @@ export function Pagination({
         type="button"
         disabled={page >= totalPages}
         onClick={() => goTo(page + 1)}
-        className="rounded border border-bo-line bg-bo-surface px-4 py-2.5 text-bo-base font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        className="btn btn--ghost"
       >
         Weiter →
       </button>

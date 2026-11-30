@@ -54,7 +54,7 @@ const Addresses = ({
               Du bestellst als Gast. Bereits Kunde?{" "}
               <LocalizedClientLink
                 href="/account"
-                className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+                className="link font-semibold"
               >
                 Jetzt anmelden
               </LocalizedClientLink>

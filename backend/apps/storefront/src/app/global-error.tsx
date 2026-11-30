@@ -16,7 +16,7 @@ export default function GlobalError({
             An unexpected error occurred. Please try again.
           </p>
           <button
-            className="px-4 py-2 border rounded"
+            className="btn"
             onClick={() => reset()}
           >
             Try again

@@ -89,7 +89,7 @@ const Register = ({ setCurrentView }: Props) => {
             href="/agb"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-dashed underline-offset-[2px]"
+            className="link"
           >
             AGB
           </LocalizedClientLink>
@@ -98,7 +98,7 @@ const Register = ({ setCurrentView }: Props) => {
             href={DATENSCHUTZ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-dashed underline-offset-[2px]"
+            className="link"
           >
             Datenschutzerklärung
           </a>
@@ -112,7 +112,7 @@ const Register = ({ setCurrentView }: Props) => {
         Schon ein Konto?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+          className="link font-semibold"
         >
           Jetzt anmelden
         </button>

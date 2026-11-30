@@ -92,14 +92,14 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
               Informationen zum Widerruf findest du unter{" "}
               <LocalizedClientLink
                 href="/widerrufsrecht"
-                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+                className="link"
               >
                 Widerrufsrecht
               </LocalizedClientLink>
               . Bei Fragen schreib uns an{" "}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+                className="link"
               >
                 {COMPANY.email}
               </a>
@@ -107,7 +107,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
             </span>
             <LocalizedClientLink
               href={`/account/orders/details/${order.id}`}
-              className="mt-2 self-start text-bo-2 font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
+              className="link mt-2 self-start text-bo-2 font-semibold"
             >
               Alle Bestelldetails ansehen →
             </LocalizedClientLink>
@@ -127,7 +127,7 @@ const OrderList = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         </p>
         <LocalizedClientLink
           href="/"
-          className="text-bo-base font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
+          className="link text-bo-base font-semibold"
         >
           Jetzt stöbern →
         </LocalizedClientLink>

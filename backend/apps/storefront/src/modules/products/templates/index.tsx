@@ -128,7 +128,7 @@ const ProductTemplate = ({
                 </svg>
                 <LocalizedClientLink
                   href="/widerrufsrecht"
-                  className="underline underline-offset-2 hover:text-bo-ink"
+                  className="link"
                 >
                   14 Tage Widerrufsrecht bei Online-Bestellungen
                 </LocalizedClientLink>
@@ -183,7 +183,7 @@ const ProductTemplate = ({
                   Einzelheiten in unserer{" "}
                   <LocalizedClientLink
                     href="/widerrufsrecht"
-                    className="underline underline-offset-2 hover:text-bo-ink"
+                    className="link"
                   >
                     Widerrufsbelehrung
                   </LocalizedClientLink>
