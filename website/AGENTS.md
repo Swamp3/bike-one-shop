@@ -9,7 +9,7 @@ Start with `README.md` (commands), `docs/redesign.md` (why the site is built thi
 `.working-files/astro-native-redesign/`.
 
 ## Branch
-- All work happens on `astro-rebuild`. `main` holds only the scaffold until launch.
+- Work on a feature branch, merge into `dev` (the Cloudflare Pages preview). `main` is the production branch of the development Pages project, so a merge into `main` deploys `https://bike-one.dev` (never indexed). `bike-one.org` will be a separate Pages project at launch.
 - Never commit to `main` directly. Never force-push, never push without the owner's go-ahead (history still holds big video files, see `docs/TODO.md`).
 
 ## How the site is built
@@ -35,13 +35,13 @@ npm run build
 npm run verify        # dev build; needs the review server on :4321 (node scripts/review-serve.mjs --background)
 npm test
 ```
-- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds` (`tools/checks/`, each also runs
+- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds`, `hit` (`tools/checks/`, each also runs
   alone: `npm run seo`), all with no allowlist, about 3 minutes.
   - `redirects`: every URL of `docs/old-urls.json` resolves in at most one hop to a built page or the shop, no built page sits at a redirect
     source, `redirects.csv` is what the generator writes, the frozen list agrees with `tools/redirect-map.mjs`.
   - `links`: every internal link and asset reference resolves to a built file. `seo`: titles, descriptions, claims, JSON-LD types and facts,
     breadcrumbs, Open Graph, link text, inbound links, sitemap, RSS. `a11y`: HTML rules and the contrast of every colour pair of the tokens.
-  - `ui` (Chrome): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
+  - `ui` (Chrome; the focus walk and Enter on the hero button also in WebKit with Option+Tab, d93): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
     poster against the film's first frame (at most 6 of 255), white text on the photos (pixel measurement of the hero poster, frames of the film
     and the Ueber uns banner), no horizontal scrolling.
   - `size`: budgets, image, preload (one per AVIF `<source>`) and font rules (and that no page character falls back from the German font subset) on
@@ -54,6 +54,11 @@ npm test
     Chrome parses the speculation rules and prefetches a menu link on pointer down.
   - `embeds` clicks, Enter-presses and Space-presses every click-to-load embed under the CSP with every foreign request aborted (never register a
     route after `abortForeign`: Playwright asks the newest route first). Never contact an embed host or the old site from a script or a browser.
+  - `hit` (Chrome and WebKit, 1440 and 390, about 25 s): every visible link, button, summary and form control of the 16 pages is the top-most element at the
+    centre of its first box (`elementFromPoint`; the menu opened at 390, the hero film playing once), and the primary calls to action (home hero, header and
+    footer "Termin buchen" and "Shop") really navigate when clicked (1440) or tapped (390). A photo or shade on top of a control passes every other check, since
+    Tab, Enter and `focus()` ignore it, and fails here (d91). `mailto:` and `tel:` links are only hit-tested and their href validated, **never clicked** (they
+    open a mail client or the phone); the shop link is asserted as one navigation request to `SHOP_URL`, aborted by the check, as is every other non-local request.
 - Playwright is not an npm dependency: the checks import it from `PLAYWRIGHT_MODULE` or `/Users/timo.alts/dev/astro-conversion-kit/node_modules/playwright`
   (system Chrome and WebKit).
 - Measuring, not gating: `npm run perf` (LCP element and time, CLS, requests, bytes; `--throttle fast4g|slow4g`, `--browsers chrome,webkit`) and

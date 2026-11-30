@@ -1,5 +1,5 @@
-// Check `ui`: what the HTML cannot show, in system Chrome against the review server (dist/_headers applied).
-//  - focus: Tab through every page at 1440 and 390; the skip link comes first and is visible when focused; every
+// Check `ui`: what the HTML cannot show, in system Chrome (the focus walk and Enter on the hero button also in WebKit) against the review server (dist/_headers applied).
+//  - focus: Tab through every page at 1440 and 390 (WebKit: home at 1440 with Option+Tab, then Enter on the hero "Termin buchen"); the skip link comes first and is visible when focused; every
 //    focused element has a visible ring (outline of at least 2 px); the sequence ends (no trap).
 //  - no horizontal overflow at 1440 and 390.
 //  - touch targets at 390: every link and button is at least 44 px high and wide, unless it is a link inside a sentence.
@@ -18,11 +18,11 @@ import { luminance } from '../lib/contrast.mjs';
 const MIN_TARGET = 44;
 const MAX_SWAP_DIFF = 6; // mean absolute difference, poster against the film's first frame, of 255
 
-async function tabThrough(page, at) {
+async function tabThrough(page, at, key = 'Tab') {
   await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   const seen = [];
   for (let i = 0; i < 150; i += 1) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
     const info = await page.evaluate(() => {
       const el = document.activeElement;
       if (!el || el === document.body) return null;
@@ -144,6 +144,24 @@ export async function run() {
       await page.keyboard.press('Escape');
     }
     await context.close();
+  }
+
+  // WebKit (Safari reaches links only with Option+Tab): the same walk on the home page, then Enter on the hero button
+  {
+    const webkit = await (await launchers()).webkit();
+    const context = await webkit.newContext({ viewport: { width: 1440, height: 844 } });
+    const page = await context.newPage();
+    await applyHeaders(page);
+    await abortForeign(page);
+    const at = (msg) => problems.push(`webkit 1440 /: ${msg}`);
+    await page.goto(`${BASE}/`, { waitUntil: 'load' });
+    stops += (await tabThrough(page, at, 'Alt+Tab')).length;
+    await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+    for (let i = 0; i < 20 && !(await page.evaluate(() => document.activeElement?.matches('.hero a[href="/termin-buchen/"]'))); i += 1) await page.keyboard.press('Alt+Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(`${BASE}/termin-buchen/`, { timeout: 3000 }).catch(() => at('Alt+Tab does not reach the hero "Termin buchen" button, or Enter on it does not open /termin-buchen/'));
+    await context.close();
+    await webkit.close();
   }
 
   // prefers-reduced-motion

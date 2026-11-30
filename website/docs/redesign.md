@@ -13,6 +13,7 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
   CSS under 30 KB and JS under 10 KB per page (checked by `size`).
 - Every old URL resolves in at most one hop to a built page or the shop (`docs/old-urls.json`, checked by `redirects`).
 - Accessible: landmarks, skip link, visible focus, 4.5:1 contrast (computed from the tokens), 44 px targets on phones, reduced motion.
+- A pointer reaches every control: no photo, shade or other layer sits above a link or button (checked by `hit` in Chrome and WebKit; the full-bleed photo boxes of the home hero and the Ueber uns banner are at `z-index: -2`, d91).
 
 ## Information architecture (final mapping)
 
@@ -61,7 +62,7 @@ src/assets/       brand/ (logo, icon), photos/
 public/           _headers, favicon.ico (16/32/48 px), icon-192.png, icon-512.png, apple-touch-icon.png (180 px), hero.webm, hero.mp4, speculation-rules.json
 tools/            redirect-map.mjs, redirects-build.mjs, sitemap-build.mjs, dev-origin.mjs, verify.mjs, checks/, lib/, perf.mjs, screens.mjs, mp4-info.mjs
 scripts/          review-serve.mjs, state.mjs, build-redirects.mjs, lib/
-test/             unit tests (redirect map, structured data, page text, dev origin, icon readers)
+test/             unit tests (redirect map, structured data, page text, dev origin, icon readers, hit-check helpers)
 docs/             this file, plan.md (ledger), third-party.md, LAUNCH.md, TODO.md, old-urls.json
 ```
 
