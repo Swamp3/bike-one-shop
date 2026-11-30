@@ -19,8 +19,8 @@ const Heading = `h${level}` as 'h2' | 'h3';
   .service { display: grid; gap: var(--space-5); align-items: center; }
   .service :global(.pic-wrap), .service :global(.pic) { display: block; width: 100%; }
   .service :global(.pic) { border-radius: var(--radius-lg); aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
-  .copy :global(p) { max-width: 62ch; }
-  .lead { font-size: var(--text-7); color: var(--ink-muted); max-width: 62ch; }
+  .copy :global(p) { max-width: 39em; }
+  .lead { font-size: var(--text-7); color: var(--ink-muted); max-width: 39em; }
   @media (min-width: 48rem) {
     .service { grid-template-columns: 1fr 1fr; gap: var(--space-7); }
     .flip :global(.pic-wrap) { order: 2; }

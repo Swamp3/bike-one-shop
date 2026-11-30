@@ -1,5 +1,6 @@
 // Writes dist/ from tokens/tokens.json: tokens.css, tokens-dark.css, tokens.mjs, tailwind-preset.{cjs,mjs}, tokens.md, fonts.css, index.html
-// (the specimen page) and copies the woff2 files and their licences from node_modules into dist/fonts/.
+// (the specimen page) and copies the licences of the fonts from node_modules into dist/fonts/. The woff2 files there are the German-only cuts of
+// scripts/subset.mjs (npm run fonts, needs pyftsubset), committed, so this build needs no Python.
 // `node scripts/build.mjs` writes; `render(source, pairs)` is pure (check.mjs and the tests call it).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,20 +52,19 @@ function markdown(source, list, pairs) {
   return `<!-- ${banner(source.version, '')} -->\n# Token reference (v${source.version})\n\n${tables.join('\n')}\n## Contrast pairs (pairs.json, checked in both schemes)\n\n| Pair | Minimum | Use | Light | Dark |\n| --- | --- | --- | --- | --- |\n${pairRows.join('\n')}\n`;
 }
 
-/** The font files dist/fonts/ must hold: { name in dist/fonts, path of the source in node_modules }. */
-export const fontSources = () => FONTS.flatMap((f) => [
-  ...f.weights.map((w) => ({ name: fontFile(f.pkg, w), from: `node_modules/@fontsource/${f.pkg}/files/${fontFile(f.pkg, w)}` })),
-  { name: `LICENSE-${f.pkg}.txt`, from: `node_modules/@fontsource/${f.pkg}/LICENSE` },
-]);
+/** The files dist/fonts/ must hold: the cut woff2 files (made by scripts/subset.mjs, kept as they are) and the licences (copied from node_modules). */
+export const fontCuts = () => FONTS.flatMap((f) => f.weights.map((w) => fontFile(f.pkg, w)));
+export const fontSources = () => FONTS.map((f) => ({ name: `LICENSE-${f.pkg}.txt`, from: `node_modules/@fontsource/${f.pkg}/LICENSE` }));
 
 if (isMain(import.meta.url)) {
   const source = readJson('tokens/tokens.json');
   const out = render(source, readJson('pairs.json'));
   fs.mkdirSync(path.join(ROOT, 'dist/fonts'), { recursive: true });
   for (const [name, text] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, 'dist', name), text);
+  for (const name of fontCuts()) if (!fs.existsSync(path.join(ROOT, 'dist/fonts', name))) { console.error(`design-system: dist/fonts/${name} is missing: run npm run fonts (needs pyftsubset)`); process.exit(2); }
   for (const { name, from } of fontSources()) {
     if (!fs.existsSync(path.join(ROOT, from))) { console.error(`design-system: ${from} is missing: run npm install in design-system/ (the fonts are devDependencies)`); process.exit(2); }
     fs.copyFileSync(path.join(ROOT, from), path.join(ROOT, 'dist/fonts', name));
   }
-  console.log(`design-system: wrote ${Object.keys(out).length} files and ${fontSources().length} font files to dist/ (v${source.version})`);
+  console.log(`design-system: wrote ${Object.keys(out).length} files and ${fontSources().length} licences to dist/ (${fontCuts().length} font files kept) (v${source.version})`);
 }

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { render } from '../scripts/build.mjs';
 import { problemsOf } from '../scripts/check.mjs';
-import { evaluatePairs, flatten, ratio, scheme } from '../scripts/lib.mjs';
+import { evaluatePairs, flatten, ratio, readJson, scheme } from '../scripts/lib.mjs';
 import { sync } from '../scripts/sync.mjs';
 
 const source = {
@@ -78,21 +78,31 @@ test('sync: copies, reports a difference, --check writes nothing', () => {
     assert.deepEqual(sync('website', { check: true, root }), ['website/src/styles/tokens.css']);
     assert.throws(() => sync('storefront', { root }), /unknown app/);
     assert.equal(sync('website', { root, fonts: true }).length, 9, 'the hand-edited tokens.css, fonts.css and the 7 files of fonts/');
-    assert.ok(fs.existsSync(path.join(root, 'website/src/assets/brand-fonts/fonts/inter-latin-400-normal.woff2')));
+    assert.ok(fs.existsSync(path.join(root, 'website/src/assets/brand-fonts/fonts/inter-de-400.woff2')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('render: fonts.css has one face per weight pointing into fonts/, the specimen page names the fonts and escapes values', () => {
+test('render: fonts.css has one face and one Arial fallback face per weight, the specimen page names the fonts and escapes values', () => {
   const out = render({ ...source, font: { ...source.font, body: { $value: "'Inter', <b>" } } }, pairs);
-  assert.equal((out['fonts.css'].match(/@font-face/g) ?? []).length, 5);
-  assert.match(out['fonts.css'], /font-family: 'Space Grotesk'; .*font-weight: 700; src: url\(\.\/fonts\/space-grotesk-latin-700-normal\.woff2\) format\('woff2'\)/);
+  assert.equal((out['fonts.css'].match(/@font-face/g) ?? []).length, 10, '5 web faces and 5 fallback faces');
+  assert.match(out['fonts.css'], /font-family: 'Space Grotesk'; .*font-weight: 700; src: url\(\.\/fonts\/space-grotesk-de-700\.woff2\) format\('woff2'\); unicode-range: U\+0020-007E, U\+00A0.*U\+2013-2014/);
+  assert.match(out['fonts.css'], /font-family: 'Inter Fallback'; font-weight: 400; src: local\('Arial'\), local\('ArialMT'\); size-adjust: 106\.26%; ascent-override: 91\.17%; descent-override: 22\.70%; line-gap-override: 0%;/);
+  assert.match(out['fonts.css'], /font-family: 'Space Grotesk Fallback'; font-weight: 700; src: local\('Arial Bold'\)/);
   assert.match(out['index.html'], /<link rel="stylesheet" href="fonts\.css">/);
   assert.match(out['index.html'], /&lt;b>/);
   assert.doesNotMatch(out['index.html'], /https?:\/\//);
 });
 
-test('every font file named by the build exists in dist/fonts (and carries its licence)', async () => {
-  const { fontSources } = await import('../scripts/build.mjs');
-  for (const { name } of fontSources()) assert.ok(fs.existsSync(path.join(import.meta.dirname, '../dist/fonts', name)), name);
+test('the real font tokens name the web font, its metric-matched Fallback face (defined in fonts.css) and a generic family', () => {
+  const real = readJson('tokens/tokens.json'), out = render(real, readJson('pairs.json')), vars = Object.fromEntries(flatten(real).map((t) => [t.name, t.value]));
+  assert.equal(vars['--font-display'], "'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif");
+  assert.match(vars['--font-body'] ?? '', /^'Inter', 'Inter Fallback', system-ui, .*, sans-serif$/);
+  for (const family of ["'Space Grotesk Fallback'", "'Inter Fallback'", "'Space Grotesk'", "'Inter'"]) assert.ok(out['fonts.css'].includes(`font-family: ${family};`), family);
+});
+
+test('every font file named by the build exists in dist/fonts (and carries its licence), cut from the latin file', async () => {
+  const { fontCuts, fontSources } = await import('../scripts/build.mjs');
+  for (const name of [...fontCuts(), ...fontSources().map((f) => f.name)]) assert.ok(fs.existsSync(path.join(import.meta.dirname, '../dist/fonts', name)), name);
+  assert.equal(fs.readdirSync(path.join(import.meta.dirname, '../dist/fonts')).filter((f) => f.endsWith('.woff2')).length, fontCuts().length, 'no latin file left next to the cuts');
   assert.match(fs.readFileSync(path.join(import.meta.dirname, '../dist/fonts/LICENSE-inter.txt'), 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
 });

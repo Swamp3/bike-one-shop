@@ -57,7 +57,7 @@ const nodes = [...stores.map((s) => storeNode(origin, s)), breadcrumbNode(origin
   .banner :global(.bg-pic) { z-index: var(--z-under); } /* a positioned z-index:auto box would paint above the copy and swallow clicks */
   .banner::after { content: ''; position: absolute; inset: 0; z-index: var(--z-shade); background: linear-gradient(180deg, var(--scrim-40) 0%, var(--scrim-85) 100%); }
   .copy { padding-block: var(--space-8) var(--space-6); }
-  .banner h1 { color: var(--header-text); max-width: 16ch; margin: 0; }
+  .banner h1 { color: var(--header-text); max-width: 10.4em; margin: 0; }
   .alt { background: var(--surface); border-block: 1px solid var(--line); }
   .links { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); }
   .store-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-top: var(--space-5); }

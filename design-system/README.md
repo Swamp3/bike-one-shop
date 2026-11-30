@@ -1,7 +1,7 @@
 # BikeOne design system
 
 One hand-edited source of design decisions (`tokens/tokens.json`), a small generator, and the generated files that each app copies in.
-No framework, no runtime dependency; the only dev dependencies are the two font packages whose woff2 files are copied into `dist/fonts/`.
+No framework, no runtime dependency; the only dev dependencies are the two font packages whose `latin` woff2 files are cut to the German set into `dist/fonts/` (`npm run fonts`).
 Why it is built this way: `.working-files/design-system/plan.md` (to be folded into `planning/` when done).
 
 ## Folder map
@@ -10,7 +10,9 @@ Why it is built this way: `.working-files/design-system/plan.md` (to be folded i
 | --- | --- |
 | `tokens/tokens.json` | The source. W3C DTCG shape (`$value`, `$type`, `$description`); a dark value is `$extensions.mode.dark`; `$extensions.bikeone.css` is a comment written behind the CSS line; a group's `$extensions.bikeone.prefix` sets the CSS name prefix (`""` for none). `version` is the design system's version |
 | `pairs.json` | The contrast pairs (foreground, background, minimum ratio, use). Every pair is checked in the light AND the dark scheme; the website's `a11y` check reads the same file |
-| `scripts/build.mjs` | Writes `dist/` (and copies the woff2 files from `node_modules`) |
+| `scripts/build.mjs` | Writes `dist/` (and copies the font licences from `node_modules`) |
+| `scripts/subset.mjs` | `npm run fonts`: cuts the German-only woff2 files with pyftsubset (a one-off tool, not a dependency; the cuts are committed) |
+| `scripts/fallback-metrics.mjs` | One-off: prints the numbers of the metric-matched fallback faces (`size-adjust` and the overrides) from the font files and a site build |
 | `scripts/check.mjs` | `dist/` is up to date, every pair passes in both schemes, dark values are colours |
 | `scripts/sync.mjs` | Copies generated files into an app |
 | `dist/` | Generated and committed. Never edit by hand |
@@ -18,7 +20,7 @@ Why it is built this way: `.working-files/design-system/plan.md` (to be folded i
 | `dist/tokens-dark.css` | Dark scheme overrides, see below. No app imports it yet |
 | `dist/tokens.mjs` | The same values as a JS module (`tokens`, `dark`, `version`) for checks, `<meta name="theme-color">` and tests |
 | `dist/tailwind-preset.cjs`, `.mjs` | Tailwind preset, tokens only, every value a `var()`; keys carry a `bo` prefix so `extend` never overrides a Tailwind default. Used by no app yet (the shop adopts it in Stage 2) |
-| `dist/fonts.css`, `dist/fonts/` | `@font-face` for Space Grotesk 600/700 and Inter 400/600/700 (latin subset) and the woff2 files, with the SIL OFL text of both families (`LICENSE-*.txt`) |
+| `dist/fonts.css`, `dist/fonts/` | `@font-face` for Space Grotesk 600/700 and Inter 400/600/700 (German-only subset, `unicode-range`), the Arial fallback faces with the fonts' metrics, the woff2 files (`<family>-de-<weight>.woff2`) and the SIL OFL text of both families (`LICENSE-*.txt`) |
 | `dist/index.html` | Specimen and token reference rendered with the real fonts and tokens (open it from disk; light, dark and system switch) |
 | `dist/tokens.md` | Token and contrast reference as markdown |
 | `test/` | Unit tests of the generator, the checks and the sync (`npm test`) |
@@ -32,7 +34,8 @@ npm run check               # dist is current, every pair passes in light and da
 npm test
 node scripts/sync.mjs --app website            # copy tokens.css and tokens.mjs into website/src/styles/
 node scripts/sync.mjs --app website --check    # only compare
-node scripts/sync.mjs --app website --fonts    # also fonts.css and fonts/ (not used yet, see Fonts)
+node scripts/sync.mjs --app website --fonts    # also fonts.css and fonts/ (what `design:sync` does)
+PYFTSUBSET=/path/to/pyftsubset npm run fonts   # only when a font, a weight or the character set changes (see Fonts)
 ```
 The website runs the same thing as `npm run design:sync` and `npm run design` (`website/`).
 
@@ -56,22 +59,21 @@ Minor: a new token, output or recipe. Major: a rename, a removal, or a change vi
 
 ## Fonts (owner decision 2026-11-30)
 
-Space Grotesk (display, `--font-display`) and Inter (body, `--font-body`) are the brand fonts: both stacks end in `sans-serif`; metric-matched fallbacks are added in Stage 1c.
-Files come from `@fontsource/space-grotesk` and `@fontsource/inter` 5.3.0 (SIL OFL 1.1, text shipped next to the woff2 files), self-hosted, no CDN.
-The shipped files are the full latin subset (about 13 to 24 KB each); an app may cut them to its own character set as the website did for Roboto (`website/docs/fonts.md`).
+Space Grotesk (display, `--font-display`) and Inter (body, `--font-body`) are the brand fonts. Both stacks name a metric-matched fallback face (`Space Grotesk Fallback`, `Inter Fallback`: local Arial scaled with `size-adjust` and the three overrides, so the swap to the web font moves no line) and end in a generic family.
+Files come from `@fontsource/space-grotesk` and `@fontsource/inter` 5.3.0 (SIL OFL 1.1, text shipped next to the woff2 files), self-hosted, no CDN. `npm run fonts` cuts them to the German character set (Basic Latin, umlauts, ss, typographic quotes, dashes, euro and a few signs: `GERMAN` in `scripts/specimen.mjs`) with pyftsubset, keeping every layout feature (kerning, tabular figures); the cuts are committed, so nothing else needs Python.
+Sizes: 8.3 KB (Space Grotesk 700), 14.6 KB (Inter 400), 15.1 KB (Inter 700) against 12.8, 23.7 and 24.4 KB for the `latin` files. A character outside the set falls back to the next family of the stack: an app that shows other characters (the shop's customer and product names) adds the `latin` or `latin-ext` files itself, or widens `GERMAN`.
 
-- The **website still ships Roboto** until Stage 1c (decision d96): it pins `--font-display` and `--font-body` to today's stacks in one marked file, `website/src/styles/interim-fonts.css`, loaded after `tokens.css`. Stage 1c deletes that file, runs `sync.mjs --app website --fonts` and wires `fonts.css`.
+- The **website** loads them since 1.1.0 (decision d100, `website/docs/fonts.md`): `design:sync` copies `fonts.css` and `fonts/` into `website/src/assets/brand-fonts/`, `Base.astro` imports it and preloads the one headline file.
 - The shop (Stage 2.3) keeps Inter; Oswald and JetBrains Mono go. It will use `--fonts` the same way.
 
 ### Mono slot and tabular numerals
 
 `--font-mono` is a system stack (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`), not loaded from any file and used nowhere yet: the slot is predefined so a mono face can be added without touching components.
-`--font-numeric` is `tabular-nums`; the recipe for prices and tables is `font-variant-numeric: var(--font-numeric)` (Inter has tabular figures). Unused yet.
+`--font-numeric` is `tabular-nums`; the recipe for prices, times and tables is `font-variant-numeric: var(--font-numeric)` (both brand fonts have tabular figures, the cuts keep them). The website uses it for opening hours.
 
 How to retrofit JetBrains Mono, if the owner ever wants it:
 1. `npm install --save-dev --save-exact @fontsource/jetbrains-mono` in `design-system/` (OFL 1.1; copy its `LICENSE` like the other two).
-2. Add `{ family: 'JetBrains Mono', pkg: 'jetbrains-mono', weights: [500] }` to `FONTS` in `scripts/specimen.mjs` (one weight; 400 only if the text needs it).
-   Use the latin subset only (the `*-latin-*-normal.woff2` file, about 20 KB), cut it further to digits, letters and the few symbols if the app has a size budget.
+2. Add `{ family: 'JetBrains Mono', pkg: 'jetbrains-mono', role: 'mono', weights: [500], fallback: {...} }` to `FONTS` in `scripts/specimen.mjs` (one weight; 400 only if the text needs it), `npm run fonts` cuts it, `scripts/fallback-metrics.mjs` gives the fallback numbers.
 3. Swap the token: `font.mono` becomes `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` (the system stack stays as the fallback).
 4. `npm run build`, `npm run check`, `sync.mjs --app <app> --fonts`, import `fonts.css` in the app, preload at most one file, and check the app's font budget (the website's `size` check fails on any budget overrun and on any page character the subset does not cover).
 5. Bump the minor version, note it in `CHANGELOG.md`. Prefer Inter's tabular numerals for prices; mono is for codes, order numbers and the like.

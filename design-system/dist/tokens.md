@@ -1,5 +1,5 @@
-<!-- GENERATED from design-system v1.0.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
-# Token reference (v1.0.0)
+<!-- GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
+# Token reference (v1.1.0)
 
 ### color
 
@@ -35,10 +35,10 @@
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--font-display` | `'Space Grotesk', sans-serif` | same | headings, eyebrows, nav (Space Grotesk 600 and 700); metric-matched fallback stack follows in Stage 1c |
-| `--font-body` | `'Inter', sans-serif` | same | running text, buttons, forms (Inter 400, 600 and 700); metric-matched fallback stack follows in Stage 1c |
+| `--font-display` | `'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif` | same | headings, eyebrows, nav (Space Grotesk 600 and 700); the Fallback face is Arial scaled to the font's metrics (fonts.css), so the swap moves nothing |
+| `--font-body` | `'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif` | same | running text, buttons, forms (Inter 400, 600 and 700); the Fallback face is Arial scaled to the font's metrics (fonts.css) |
 | `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | same | a slot, not a loaded face: system monospace, used nowhere yet (how to retrofit JetBrains Mono: README) |
-| `--font-numeric` | `tabular-nums` | same | font-variant-numeric for prices and tables: font-variant-numeric: var(--font-numeric); unused yet |
+| `--font-numeric` | `tabular-nums` | same | font-variant-numeric for prices, times and opening hours, where numbers must line up: font-variant-numeric: var(--font-numeric); both brand fonts have tabular figures |
 
 ### size
 
@@ -88,7 +88,7 @@
 | `--text-10` | `1.5rem` | same |  |
 | `--text-11` | `1.6rem` | same |  |
 | `--text-base` | `1rem` | same | body size |
-| `--text-h1` | `clamp(2rem, 1.2rem + 3.6vw, 3.5rem)` | same | h1 |
+| `--text-h1` | `clamp(1.75rem, 1rem + 4vw, 3rem)` | same | h1: Space Grotesk is about 19 % wider than the condensed face it replaced, so the size is smaller (31.6 px at 390, was 33.2; 46.7 px at 768, was 46.8; 48 px from 800 px, was 56) and every line keeps the old footprint; the longest German heading words (Datenschutzerklärung) fit a 390 px phone |
 | `--text-h2` | `clamp(1.6rem, 1.1rem + 2vw, 2.4rem)` | same | h2 |
 
 ### z

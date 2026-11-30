@@ -1,4 +1,4 @@
-/* GENERATED from design-system v1.0.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. The dark scheme: no app imports it yet. An explicit data-theme wins over the system setting. */
+/* GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. The dark scheme: no app imports it yet. An explicit data-theme wins over the system setting. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #121212;

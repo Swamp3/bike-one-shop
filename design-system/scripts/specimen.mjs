@@ -2,15 +2,33 @@
 // the specimen and token reference page that renders with those fonts. Pure: no file access (build.mjs copies the font files).
 import { evaluatePairs, scheme } from './lib.mjs';
 
-/** Latin subset (covers German, the euro sign and the typographic quotes), from @fontsource 5.3.0. */
-export const FONTS = [
-  { family: 'Space Grotesk', pkg: 'space-grotesk', weights: [600, 700] },
-  { family: 'Inter', pkg: 'inter', weights: [400, 600, 700] },
-];
-export const fontFile = (pkg, weight) => `${pkg}-latin-${weight}-normal.woff2`;
+/** The kept characters: Basic Latin, no-break space, section and copyright signs, guillemets, degree, middle dot, umlauts, ss and e-acute (Cervelo),
+ *  en and em dash, typographic quotes (single and double, low and high), bullet, ellipsis, single right guillemet (the breadcrumb arrow), euro, trademark, minus. */
+export const GERMAN = 'U+0020-007E,U+00A0,U+00A7,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00C4,U+00D6,U+00DC,U+00DF,U+00E4,U+00F6,U+00FC,U+00E9,U+2013,U+2014,U+2018-201E,U+2022,U+2026,U+203A,U+20AC,U+2122,U+2212';
+/** The same set as a CSS unicode-range (a range of two members is written as a range). */
+export const GERMAN_RANGE = GERMAN.replace('U+2013,U+2014', 'U+2013-2014').replace(/,/g, ', ');
 
-export const fontsCss = (banner) => `/* ${banner} Self-hosted, latin subset, SIL OFL 1.1 (LICENSE-*.txt next to the files). Not loaded by any app yet. */\n${FONTS.flatMap((f) => f.weights.map((w) =>
-  `@font-face { font-family: '${f.family}'; font-style: normal; font-display: swap; font-weight: ${w}; src: url(./fonts/${fontFile(f.pkg, w)}) format('woff2'); }`)).join('\n')}\n`;
+/** The brand fonts: German-only subsets (scripts/subset.mjs) of the `latin` files of @fontsource 5.3.0. `fallback` is the metric-matched Arial face of each
+ *  weight (measured in Chrome and computed by scripts/fallback-metrics.mjs, printed in percent): size-adjust, ascent-override, descent-override; the line gap is 0 in both fonts (hhea). */
+export const FONTS = [
+  { family: 'Space Grotesk', pkg: 'space-grotesk', role: 'display', weights: [600, 700], fallback: {
+    600: { size: '100.05%', ascent: '98.35%', descent: '29.19%' }, 700: { size: '100.13%', ascent: '98.27%', descent: '29.16%' } } },
+  { family: 'Inter', pkg: 'inter', role: 'body', weights: [400, 600, 700], fallback: {
+    400: { size: '106.26%', ascent: '91.17%', descent: '22.70%' }, 600: { size: '101.29%', ascent: '95.64%', descent: '23.81%' }, 700: { size: '102.55%', ascent: '94.47%', descent: '23.52%' } } },
+];
+export const fontFile = (pkg, weight) => `${pkg}-de-${weight}.woff2`;
+export const latinFile = (pkg, weight) => `${pkg}-latin-${weight}-normal.woff2`;
+
+/** Arial is the fallback of every weight (Arial Bold from 600 on): it exists on macOS, Windows, iOS and, as Liberation Sans, on most Linux and Android systems. */
+const arial = (w) => (w >= 600 ? "local('Arial Bold'), local('Arial-BoldMT')" : "local('Arial'), local('ArialMT')");
+export const fontsCss = (banner) => `/* ${banner} Self-hosted, German-only subset (scripts/subset.mjs), SIL OFL 1.1 (LICENSE-*.txt next to the files). The Fallback faces are Arial scaled to the metrics of the web font, so the swap moves no line and no box (CLS). */
+${FONTS.flatMap((f) => f.weights.map((w) =>
+  `@font-face { font-family: '${f.family}'; font-style: normal; font-display: swap; font-weight: ${w}; src: url(./fonts/${fontFile(f.pkg, w)}) format('woff2'); unicode-range: ${GERMAN_RANGE}; }`)).join('\n')}
+${FONTS.flatMap((f) => f.weights.map((w) => {
+  const m = f.fallback[w];
+  return `@font-face { font-family: '${f.family} Fallback'; font-weight: ${w}; src: ${arial(w)}; size-adjust: ${m?.size}; ascent-override: ${m?.ascent}; descent-override: ${m?.descent}; line-gap-override: 0%; }`;
+})).join('\n')}
+`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 

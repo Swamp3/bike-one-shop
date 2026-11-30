@@ -1,5 +1,5 @@
-// GENERATED from design-system v1.0.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
-export const version = "1.0.0";
+// GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+export const version = "1.1.0";
 export const tokens = {
   "--bg": "#f8f9fa",
   "--surface": "#ffffff",
@@ -26,8 +26,8 @@ export const tokens = {
   "--focus-on-dark": "#ffffff",
   "--header-hover": "rgb(255 255 255 / 0.102)",
   "--header-outline": "rgb(255 255 255 / 0.502)",
-  "--font-display": "'Space Grotesk', sans-serif",
-  "--font-body": "'Inter', sans-serif",
+  "--font-display": "'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif",
+  "--font-body": "'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif",
   "--font-mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   "--font-numeric": "tabular-nums",
   "--space-1": "0.25rem",
@@ -64,7 +64,7 @@ export const tokens = {
   "--text-10": "1.5rem",
   "--text-11": "1.6rem",
   "--text-base": "1rem",
-  "--text-h1": "clamp(2rem, 1.2rem + 3.6vw, 3.5rem)",
+  "--text-h1": "clamp(1.75rem, 1rem + 4vw, 3rem)",
   "--text-h2": "clamp(1.6rem, 1.1rem + 2vw, 2.4rem)",
   "--z-under": "-2",
   "--z-shade": "-1",

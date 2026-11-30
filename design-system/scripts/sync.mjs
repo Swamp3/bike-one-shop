@@ -1,6 +1,6 @@
 // node scripts/sync.mjs --app website [--check]: copies the generated files of dist/ into an app (the app builds from its own copy,
 // never from a path outside its folder). --check only compares and exits 1 on a difference. --fonts also copies fonts.css and fonts/
-// (the woff2 files and their licences) into the app's fontsDir: not used yet (the website switches in Stage 1c, the shop in Stage 2.3). No dependency.
+// (the woff2 files and their licences) into the app's fontsDir: the website's `design:sync` does it since 1.1.0, the shop will in Stage 2.3. No dependency.
 import fs from 'node:fs';
 import path from 'node:path';
 import { isMain, ROOT } from './lib.mjs';

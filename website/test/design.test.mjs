@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { cssParts, declarations, definedTokens, fileProblems, interimProblems } from '../tools/lib/design.mjs';
+import { cssParts, declarations, definedTokens, fileProblems } from '../tools/lib/design.mjs';
 import { run, syncProblems } from '../tools/checks/design.mjs';
 
-const tokens = new Set(['--ink', '--header-text', '--text-2', '--font-body']);
-const css = (rel, body, opts) => fileProblems(rel, body, tokens, opts);
+const tokens = new Set(['--ink', '--header-text', '--text-2', '--font-body', '--font-display']);
+const css = (rel, body) => fileProblems(rel, body, tokens);
 
 test('cssParts: a .css whole, an .astro only its <style> bodies and style attributes, a .ts none', () => {
   assert.deepEqual(cssParts('a.css', 'x'), ['x']);
@@ -33,7 +33,7 @@ test('colour literals are named: hex of every length, rgb(), hsl(), named colour
   assert.match(css('src/a.ts', "const c = '#121212';").join(), /colour literal #121212/);
   assert.match(css('src/a.astro', '<meta name="theme-color" content="#121212" />').join(), /colour literal/);
   assert.deepEqual(css('src/a.astro', '<a href="#add-to-cart">x</a><a href="/x/#main">y</a>'), []);
-  assert.deepEqual(css('src/a.css', '/* was #fff and rgb(0 0 0) */ a { font-family: Arial, sans-serif; content: "red"; }'), []);
+  assert.deepEqual(css('src/a.css', '/* was #fff and rgb(0 0 0) */ a { font-family: var(--font-body); content: "red"; }'), []);
 });
 
 test('font sizes must be --text-* tokens, in font-size and in the font shorthand', () => {
@@ -43,19 +43,24 @@ test('font sizes must be --text-* tokens, in font-size and in the font shorthand
   assert.deepEqual(css('src/a.css', 'a { font-size: inherit; }'), []);
 });
 
-test('var() must name a token; custom properties are only defined in tokens.css and the marked interim file', () => {
+test('font families must be font tokens: a literal Roboto, Arial or any family name fails, in font-family and in the font shorthand', () => {
+  assert.match(css('src/a.css', "a { font-family: 'Roboto', sans-serif; }").join(), /font-family: 'Roboto', sans-serif: use a font token/);
+  assert.match(css('src/a.css', 'a { font-family: Arial; }').join(), /use a font token/);
+  assert.match(css('src/a.css', 'a { font: 700 var(--text-2)/1 Roboto Condensed, sans-serif; }').join(), /the family must be a font token/);
+  assert.deepEqual(css('src/a.css', 'a { font-family: var(--font-display); } b { font-family: inherit; font: 700 var(--text-2)/1 var(--font-body); }'), []);
+});
+
+test('the ch unit is banned (it follows the font, a font swap would move the box); em and rem pass', () => {
+  assert.match(css('src/a.css', 'p { max-width: 62ch; }').join(), /max-width: 62ch: no ch unit/);
+  assert.match(css('src/a.astro', '<style>h1 { max-width: calc(18ch + 1rem); }</style>').join(), /no ch unit/);
+  assert.deepEqual(css('src/a.css', 'p { max-width: 39em; } b { width: 12rem; } i { margin: 0 var(--text-2) 0 0; }'), []);
+});
+
+test('var() must name a token; no custom property is defined outside tokens.css, not even a font one', () => {
   assert.match(css('src/a.css', 'a { color: var(--nope); }').join(), /var\(--nope\) is no token/);
   assert.deepEqual(css('src/a.css', 'a { color: var(--ink, red); }'), []);
   assert.match(css('src/a.css', ':root { --mine: 1rem; }').join(), /custom property --mine defined here/);
-  assert.deepEqual(css('src/a.css', ':root { --font-body: Arial; }', { defines: true }), []);
-});
-
-test('interimProblems: marker and exactly the two font properties', () => {
-  const ok = '/* interim until Stage 1c (d96): Roboto */ :root { --font-display: A; --font-body: B; }';
-  assert.deepEqual(interimProblems(ok), []);
-  assert.match(interimProblems(ok.replace('interim until', 'x')).join(), /marker comment/);
-  assert.match(interimProblems(ok.replace('--font-body: B;', '--font-body: B; --ink: red;')).join(), /may only set/);
-  assert.match(interimProblems(ok.replace('--font-body: B;', '')).join(), /does not set --font-body/);
+  assert.match(css('src/styles/interim-fonts.css', ':root { --font-body: Arial; }').join(), /custom property --font-body defined here/);
 });
 
 test('definedTokens reads the custom properties of a token file, not those in comments', () => {
@@ -74,6 +79,18 @@ test('syncProblems: equal copies pass; an edited, a missing and a stale copy are
     fs.rmSync(path.join(styles, 'tokens.mjs'));
     assert.match(syncProblems(dist, styles).join(), /tokens\.mjs is missing: run npm run design:sync/);
     assert.match(syncProblems(path.join(d, 'nowhere'), styles).join(), /is missing: run npm run build in design-system/);
+    // the font files: fonts.css and fonts/ of dist are copied, a hand edit, a missing file and a stray file (a leftover Roboto) are named
+    const fonts = path.join(d, 'brand-fonts');
+    fs.writeFileSync(path.join(styles, 'tokens.mjs'), 'tokens.mjs v1');
+    fs.mkdirSync(path.join(dist, 'fonts')); fs.mkdirSync(path.join(fonts, 'fonts'), { recursive: true });
+    fs.writeFileSync(path.join(dist, 'fonts.css'), 'f'); fs.writeFileSync(path.join(dist, 'fonts/a.woff2'), 'a');
+    fs.writeFileSync(path.join(fonts, 'fonts.css'), 'f'); fs.writeFileSync(path.join(fonts, 'fonts/a.woff2'), 'a');
+    fs.writeFileSync(path.join(styles, 'tokens.css'), 'tokens.css v1');
+    assert.deepEqual(syncProblems(dist, styles, fonts), []);
+    fs.writeFileSync(path.join(fonts, 'fonts/roboto-de-400.woff2'), 'r');
+    assert.match(syncProblems(dist, styles, fonts).join(), /roboto-de-400\.woff2 is no file of design-system\/dist\/fonts/);
+    fs.rmSync(path.join(fonts, 'fonts/a.woff2')); fs.appendFileSync(path.join(fonts, 'fonts.css'), 'x');
+    assert.match(syncProblems(dist, styles, fonts).join(), /brand-fonts\/fonts\.css differs[\s\S]*brand-fonts\/fonts\/a\.woff2 is missing/);
   } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
 
