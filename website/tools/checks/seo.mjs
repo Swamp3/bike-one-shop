@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { dateRange } from '../../src/lib/business.mjs';
 import { BLOG_LABEL } from '../../src/lib/site.mjs';
 import { attr, byTag, DIST, find, isMain, nativePages, nodes as walk, ORIGIN, parseHtml, RELEASE, report, resolveBuilt, ROOT, squash, text } from '../lib/dist.mjs';
 
@@ -170,6 +171,12 @@ export async function run() {
         for (const h of n.openingHoursSpecification) {
           if (!(h.opens < h.closes)) at(`BikeStore hours ${h.opens} to ${h.closes} are not in order`);
           if (!pageText.includes(`${h.opens}–${h.closes}`)) at(`BikeStore hours ${h.opens}–${h.closes} are not in the page text`);
+        }
+        // special hours (decision d103): real dates in order, closed days 00:00 to 00:00, and the dates are in the page text too
+        for (const h of n.specialOpeningHoursSpecification ?? []) {
+          if (!(/^\d{4}-\d{2}-\d{2}$/.test(h.validFrom) && /^\d{4}-\d{2}-\d{2}$/.test(h.validThrough) && h.validFrom <= h.validThrough)) at(`BikeStore special hours ${h.validFrom} to ${h.validThrough} are not dates in order`);
+          else if (!pageText.includes(dateRange(h.validFrom, h.validThrough))) at(`BikeStore special hours ${dateRange(h.validFrom, h.validThrough)} are not in the page text`);
+          if (!(h.opens < h.closes || (h.opens === '00:00' && h.closes === '00:00'))) at(`BikeStore special hours ${h.opens} to ${h.closes} are neither in order nor a closed day`);
         }
         const s = STORES[String(n['@id']).split('#store-')[1]];
         if (!s) at(`BikeStore ${n['@id']} has no store file`);

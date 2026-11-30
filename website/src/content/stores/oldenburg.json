@@ -7,13 +7,34 @@
   "phone": "0441 984 894 83",
   "phoneTel": "+4944198489483",
   "email": "OL@bike-one.de",
-  "bookingPath": "/termin-buchen-oldenburg/",
-  "bookingUrl": "https://www.etermin.net/bike-one",
   "lat": 53.13903,
   "lng": 8.22985,
+  "bookingPath": "/termin-buchen-oldenburg/",
+  "bookingUrl": "https://www.etermin.net/bike-one",
   "hours": [
-    { "label": "Montag bis Freitag", "short": "Mo–Fr", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00" },
-    { "label": "Samstag", "short": "Sa", "days": ["Saturday"], "opens": "10:00", "closes": "14:00" }
+    {
+      "label": "Montag bis Freitag",
+      "short": "Mo–Fr",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "18:00"
+    },
+    {
+      "label": "Samstag",
+      "short": "Sa",
+      "days": [
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "14:00"
+    }
   ],
-  "closed": "Sonntag"
+  "closed": "Sonntag",
+  "special": []
 }

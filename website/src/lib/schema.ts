@@ -1,7 +1,7 @@
 // JSON-LD builders. Every value comes from the content collections or the captured footer/Impressum text:
 // no ratings, price ranges or invented hours (plan: SEO). geo comes from the stores' lat/lng (decision d102).
 import { berlinIso, INFO_EMAIL, LEGAL_NAME, SITE_NAME, TAGLINE } from './site.mjs';
-import type { Store } from './stores';
+import { specialHours, type Store } from './stores';
 
 export type Crumb = { name: string; path: string };
 type Json = Record<string, unknown>;
@@ -10,6 +10,7 @@ const abs = (origin: string, path: string) => new URL(path, origin).href;
 
 export function storeNode(origin: string, store: Store): Json {
   const d = store.data;
+  const special = specialHours(store);
   return {
     '@type': 'BikeStore',
     '@id': abs(origin, `/#store-${store.id}`),
@@ -32,6 +33,14 @@ export function storeNode(origin: string, store: Store): Json {
       opens: h.opens,
       closes: h.closes,
     })),
+    // closed days are 00:00 to 00:00, as Google reads them; only what the pages show (the next 60 days)
+    ...(special.length ? { specialOpeningHoursSpecification: special.map((e) => ({
+      '@type': 'OpeningHoursSpecification',
+      validFrom: e.from,
+      validThrough: e.to,
+      opens: e.closed ? '00:00' : e.opens,
+      closes: e.closed ? '00:00' : e.closes,
+    })) } : {}),
   };
 }
 

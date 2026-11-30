@@ -92,11 +92,14 @@ export function dateRange(from        , to        )         {
   return `${a.d}.${a.m}.–${b.d}.${b.m}.`;
 }
 
-/** "24.–26.12. geschlossen (Weihnachten)", "31.12. 10:00–13:00 Uhr (Silvester)". */
-export function specialLine(e              )         {
+/** What happens on those days: "geschlossen (Weihnachten)", "10:00–13:00 Uhr (Silvester)". */
+export function specialWhat(e              )         {
   const what = e.closed ? 'geschlossen' : `${timeRange(e.opens ?? '', e.closes ?? '')} Uhr`;
-  return `${dateRange(e.from, e.to)} ${what}${e.note ? ` (${e.note})` : ''}`;
+  return `${what}${e.note ? ` (${e.note})` : ''}`;
 }
+
+/** The whole line: "24.–26.12. geschlossen (Weihnachten)", "31.12. 10:00–13:00 Uhr (Silvester)". */
+export const specialLine = (e              )         => `${dateRange(e.from, e.to)} ${specialWhat(e)}`;
 
 /** An ISO date n days later (calendar days, no time zone involved). */
 export function addDays(iso        , n        )         {

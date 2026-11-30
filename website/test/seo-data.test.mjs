@@ -25,6 +25,8 @@ test('BikeStore nodes equal the Ueber uns facts', { skip: !built && 'dist/ is no
   const stores = graphOf('ueber-uns').filter((n) => n['@type'] === 'BikeStore');
   assert.equal(stores.length, 2);
   const days = { Monday: 'Montag', Tuesday: 'Dienstag', Friday: 'Freitag', Saturday: 'Samstag' };
+  // the store files of the collection (the synced copy of business-data, d103): which store is open on Monday
+  const copy = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'src/content/stores')).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/stores', f), 'utf8'))).map((s) => [s.city, s]));
   for (const s of stores) {
     const city = s.address.addressLocality;
     // the store's block starts at its heading, which the street follows (definition lists lose their spaces in plain text)
@@ -39,8 +41,8 @@ test('BikeStore nodes equal the Ueber uns facts', { skip: !built && 'dist/ is no
       const label = list.length === 1 ? days[list[0]] : `${days[list[0]]} bis ${days[list.at(-1)]}`;
       assert.ok(block.includes(`${label}${h.opens}–${h.closes} Uhr`), `${label} ${h.opens}–${h.closes} is not on the page for ${city}`);
     }
-    // Osnabrueck opens Tuesday to Friday, Oldenburg Monday to Friday: Monday only where the page says so
-    assert.equal(s.openingHoursSpecification.some((h) => [].concat(h.dayOfWeek).includes('Monday')), city === 'Oldenburg');
+    // Monday only where the store's file lists it
+    assert.equal(s.openingHoursSpecification.some((h) => [].concat(h.dayOfWeek).includes('Monday')), copy[city].hours.some((h) => h.days.includes('Monday')));
   }
 });
 

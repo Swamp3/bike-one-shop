@@ -1,4 +1,5 @@
 // Content collections of the native site (decision d33): stores, brands, legal, blog.
+// The store files are COPIES written by `npm run data:sync` from business-data/ (decision d103); never edit them by hand.
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -28,7 +29,17 @@ const stores = defineCollection({
       opens: time,
       closes: time,
     })).min(1),
+    // derived by business-data: the days no group lists
     closed: z.string(),
+    // special hours of this store (business-data/data/special-hours.json), one range each; pages show those within 60 days (stores.ts)
+    special: z.array(z.object({
+      from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      closed: z.boolean(),
+      opens: time.optional(),
+      closes: time.optional(),
+      note: z.string().optional(),
+    })),
   }),
 });
 

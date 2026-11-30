@@ -11,13 +11,14 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITES } from '../src/lib/business.mjs';
 import { destination, PREFIXES } from './redirect-map.mjs';
 import { CSV_HEADER, CLOUDFLARE_QUERY_CSV } from '../scripts/lib/redirects-csv.mjs';
 import { parseRedirectsCsv } from '../scripts/lib/redirects-csv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SHOP_DEV = 'https://shop.bike-one.dev/';
-const SHOP_PROD = 'https://shop.bike-one.org/';
+const SHOP_DEV = `${SITES.shop.dev}/`;
+const SHOP_PROD = `${SITES.shop.prod}/`;
 
 /** Every old URL, from the list frozen in docs/old-urls.json (decision d72). */
 export function oldUrlEntries() {

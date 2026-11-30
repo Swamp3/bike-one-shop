@@ -1,7 +1,7 @@
 // The formatter: every German label of the opening hours.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, closedLabel, dateRange, daysLabel, regularHours, shortLines, specialLine, upcomingSpecial } from '../scripts/hours.ts';
+import { addDays, closedLabel, dateRange, daysLabel, regularHours, shortLines, specialLine, specialWhat, upcomingSpecial } from '../scripts/hours.ts';
 
 test('daysLabel: a range from three days, a list below, short and long', () => {
   assert.equal(daysLabel(['Mo', 'Di', 'Mi', 'Do', 'Fr']), 'Montag bis Freitag');
@@ -42,6 +42,7 @@ test('dateRange: one day, one month, two months, two years', () => {
 test('specialLine: closed or other hours, with or without a note', () => {
   assert.equal(specialLine({ from: '2026-12-24', to: '2026-12-26', closed: true, note: 'Weihnachten' }), '24.–26.12. geschlossen (Weihnachten)');
   assert.equal(specialLine({ from: '2026-12-31', to: '2026-12-31', closed: false, opens: '10:00', closes: '13:00', note: 'Silvester' }), '31.12. 10:00–13:00 Uhr (Silvester)');
+  assert.equal(specialWhat({ from: '2026-12-31', to: '2026-12-31', closed: false, opens: '10:00', closes: '13:00' }), '10:00–13:00 Uhr');
   assert.equal(specialLine({ from: '2027-01-02', to: '2027-01-02', closed: true }), '2.1. geschlossen');
 });
 

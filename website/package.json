@@ -30,6 +30,8 @@
     "a11y": "node tools/checks/a11y.mjs",
     "design": "node tools/checks/design.mjs",
     "design:sync": "node ../design-system/scripts/sync.mjs --app website --fonts",
+    "data:sync": "node ../business-data/scripts/sync.mjs --app website",
+    "business": "node tools/checks/business.mjs",
     "redirects:build": "node tools/redirects-build.mjs",
     "review:serve": "node scripts/review-serve.mjs"
   },

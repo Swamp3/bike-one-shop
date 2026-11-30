@@ -1,10 +1,11 @@
 ---
-import type { Store } from '../lib/stores';
+import { specialRows, type Store } from '../lib/stores';
 import { appleRouteUrl, googleRouteUrl, osmMapUrl, storeAddress } from '../lib/maps.mjs';
 // onMap: the page has the store map (StoresMap.astro); the card gets "Auf der Karte zeigen" and its free area shows the store there
 interface Props { store: Store; level?: 2 | 3; onMap?: boolean }
 const { store, level = 3, onMap = false } = Astro.props;
 const d = store.data;
+const special = specialRows(store);
 const address = storeAddress(d);
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
@@ -24,6 +25,12 @@ const Heading = `h${level}` as 'h2' | 'h3';
         {d.hours.map((h) => (<><dt>{h.label}</dt><dd>{h.opens}–{h.closes} Uhr</dd></>))}
         <dt>{d.closed}</dt><dd>geschlossen</dd>
       </dl>
+      {special.length > 0 && (
+        <div data-special>
+          <p class="label">Abweichende Öffnungszeiten</p>
+          <dl class="hours">{special.map((e) => (<div data-until={e.until}><dt>{e.dates}</dt><dd>{e.what}</dd></div>))}</dl>
+        </div>
+      )}
     </div>
   </div>
   <ul class="maps">

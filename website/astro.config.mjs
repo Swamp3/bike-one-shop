@@ -3,9 +3,10 @@
 // else SITE_ORIGIN or https://bike-one.dev. tools/dev-origin.mjs stays as a post-build safety net.
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
+import { SITES } from './src/lib/business.mjs';
 
 const release = process.env.PUBLIC_INDEXABLE === 'true';
-const site = release ? 'https://bike-one.org' : (process.env.SITE_ORIGIN || 'https://bike-one.dev').replace(/\/+$/, '');
+const site = release ? SITES.website.prod : (process.env.SITE_ORIGIN || SITES.website.dev).replace(/\/+$/, '');
 
 // Leaflet is BSD-2-Clause: a binary must reproduce the copyright notice, the conditions and the disclaimer. The minifier drops Leaflet's own
 // `@preserve` header, so the chunk that holds Leaflet gets its LICENSE file as a postBanner (after minification). `size` asserts it is there.

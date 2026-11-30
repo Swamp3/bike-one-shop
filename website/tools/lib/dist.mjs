@@ -3,13 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { SITES } from '../../src/lib/business.mjs';
 import { DEV_ORIGIN } from '../dev-origin.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DIST = path.join(ROOT, 'dist');
 export const RELEASE = process.env.PUBLIC_INDEXABLE === 'true';
-export const ORIGIN = RELEASE ? 'https://bike-one.org' : (process.env.SITE_ORIGIN || DEV_ORIGIN).replace(/\/+$/, '');
-export const SHOP = RELEASE ? 'https://shop.bike-one.org/' : 'https://shop.bike-one.dev/';
+export const ORIGIN = RELEASE ? SITES.website.prod : (process.env.SITE_ORIGIN || DEV_ORIGIN).replace(/\/+$/, '');
+export const SHOP = `${RELEASE ? SITES.shop.prod : SITES.shop.dev}/`;
 
 export function need(cond, msg) { if (!cond) { console.error(msg); process.exit(2); } }
 
