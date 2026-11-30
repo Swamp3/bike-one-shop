@@ -5,7 +5,7 @@ DEV_HOST ?= bee5
 NVM := . "$$HOME/.nvm/nvm.sh" >/dev/null 2>&1 && nvm use >/dev/null 2>&1 || true;
 
 .PHONY: help setup install up down dev start backend storefront build migrate logs status reset-db clean deploy-dev \
-	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design
+	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design
 
 help: ## Show this help
 	@echo "bike-one-shop — common commands:"
@@ -96,7 +96,11 @@ design-check: ## Design system: dist is up to date, every contrast pair passes i
 design-test: ## Design system: unit tests
 	@cd design-system && $(NVM) npm test
 
-design-sync: design-build ## Design system: copy the generated tokens into the website (website/src/styles)
+design-sync: design-build ## Design system: copy the generated tokens into the website and the shop
 	@cd website && $(NVM) npm run design:sync
+	@cd backend/apps/storefront && $(NVM) npm run design:sync
+
+shop-design: ## Shop: synced design-system copies unchanged, no Google fonts, hard-coded colours within design-baseline.json
+	@cd backend/apps/storefront && $(NVM) npm run design
 
 design: design-check design-test ## Design system: check + tests (run design-sync after a token change)

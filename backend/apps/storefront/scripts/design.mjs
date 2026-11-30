@@ -1,0 +1,77 @@
+// `npm run design` (also the first step of `npm run lint`): the shop takes its design from design-system/ and adds no colour of its own.
+//  (a) src/styles/design-system/ holds exactly the synced copies of design-system/dist (tokens, dark scheme, Tailwind preset, fonts):
+//      byte-equal, no other file. Fix: `npm run design:sync`, never edit them by hand.
+//  (b) no font from Google (next/font/google, fonts.googleapis.com, fonts.gstatic.com) in src/ or the app config.
+//  (c) ratchet: the hard-coded colours in src/ (#hex, rgb()/hsl(), Tailwind arbitrary colour classes such as bg-[#...]) may not
+//      exceed design-baseline.json; when a count drops, lower the baseline to it in the same change.
+// No dependency; pure node. Self-check: scripts/check-design.mjs.
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { ROOT as DS } from "../../../../design-system/scripts/lib.mjs"
+import { APPS, sync } from "../../../../design-system/scripts/sync.mjs"
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const SYNCED = path.join(path.dirname(DS), APPS.storefront.dir)
+
+export const RULES = {
+  hex: /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi,
+  colorFunction: /\b(?:rgba?|hsla?)\(/gi,
+  arbitraryColor: /\b[a-z-]+-\[(?:#|rgba?\(|hsla?\()/gi,
+}
+export const GOOGLE_FONTS = /next\/font\/google|fonts\.(?:googleapis|gstatic)\.com/
+
+/** { hex: n, colorFunction: n, arbitraryColor: n } for one file's text. */
+export const count = (text) =>
+  Object.fromEntries(Object.entries(RULES).map(([k, re]) => [k, (text.match(re) ?? []).length]))
+
+/** Problems of the counts against the baseline: a count above it fails, a count below it asks to lower the baseline. */
+export function ratchet(counts, baseline) {
+  const problems = []
+  for (const k of Object.keys(RULES)) {
+    const have = counts[k] ?? 0, base = baseline[k] ?? 0
+    if (have > base) problems.push(`${k}: ${have} hard-coded colours in src/, the baseline allows ${base}: use a token (bo-* class or var(--...)) instead`)
+    if (have < base) problems.push(`${k}: ${have} hard-coded colours in src/, below the baseline ${base}: lower "${k}" in design-baseline.json to ${have}`)
+  }
+  return problems
+}
+
+const walk = (dir, out = []) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name)
+    if (e.isDirectory()) walk(p, out)
+    else out.push(p)
+  }
+  return out
+}
+
+function run() {
+  const problems = []
+  // (a) byte-equal copies, nothing else in the folder
+  for (const f of sync("storefront", { check: true, fonts: true })) problems.push(`${f} differs from design-system/dist or is missing: run npm run design:sync`)
+  const want = new Set([...Object.values(APPS.storefront.files), "fonts.css", ...fs.readdirSync(path.join(DS, "dist/fonts")).map((f) => `fonts/${f}`)])
+  if (fs.existsSync(SYNCED)) for (const f of walk(SYNCED)) if (!want.has(path.relative(SYNCED, f))) problems.push(`${path.relative(APP, f)} is no file of design-system/dist: delete it (the folder holds synced copies only)`)
+  // (b) and (c) over src/ and the config
+  const totals = Object.fromEntries(Object.keys(RULES).map((k) => [k, 0]))
+  const perFile = []
+  const files = walk(path.join(APP, "src")).filter((f) => /\.(tsx?|jsx?|mjs|cjs|css)$/.test(f) && !f.startsWith(SYNCED + path.sep))
+  for (const f of files) {
+    const text = fs.readFileSync(f, "utf8"), c = count(text), rel = path.relative(APP, f)
+    if (GOOGLE_FONTS.test(text)) problems.push(`${rel}: loads a font from Google; the fonts are self-hosted (next/font/local on src/styles/design-system/fonts)`)
+    for (const k of Object.keys(RULES)) totals[k] += c[k]
+    perFile.push([rel, c.hex + c.colorFunction + c.arbitraryColor])
+  }
+  for (const f of ["next.config.js", "tailwind.config.js"]) if (GOOGLE_FONTS.test(fs.readFileSync(path.join(APP, f), "utf8"))) problems.push(`${f}: loads a font from Google`)
+  const baseline = JSON.parse(fs.readFileSync(path.join(APP, "design-baseline.json"), "utf8"))
+  const over = ratchet(totals, baseline)
+  problems.push(...over)
+  if (over.some((p) => p.includes("the baseline allows"))) {
+    const top = perFile.filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f, n]) => `${f} ${n}`)
+    problems.push(`most colours: ${top.join(", ")}`)
+  }
+  for (const p of problems) console.error(`  ${p}`)
+  console.log(`design: ${problems.length ? `FAILED (${problems.length})` : "ok"} (${files.length} files; colours hex ${totals.hex}, rgb/hsl ${totals.colorFunction}, arbitrary classes ${totals.arbitraryColor})`)
+  return problems.length ? 1 : 0
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(run())
