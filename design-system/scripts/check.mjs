@@ -23,6 +23,9 @@ if (isMain(import.meta.url)) {
   const dist = Object.fromEntries(Object.keys(render(source, pairs))
     .flatMap((n) => { const f = path.join(ROOT, 'dist', n); return fs.existsSync(f) ? [[n, fs.readFileSync(f, 'utf8')]] : []; }));
   const problems = problemsOf(source, pairs, dist);
+  const pkg = readJson('package.json').version;
+  if (pkg !== source.version) problems.push(`package.json version ${pkg} differs from tokens.json version ${source.version}`);
+  if (!fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').includes(`## ${source.version} `)) problems.push(`CHANGELOG.md has no entry for ${source.version}`);
   for (const { name, from } of fontSources()) { // the font files: present, and equal to node_modules when that is installed
     const have = path.join(ROOT, 'dist/fonts', name), src = path.join(ROOT, from);
     if (!fs.existsSync(have)) problems.push(`dist/fonts/${name} is missing: run npm run build`);

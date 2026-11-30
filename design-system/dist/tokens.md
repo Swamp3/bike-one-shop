@@ -65,6 +65,7 @@
 | `--scrim-12` | `rgb(18 18 18 / 0.122)` | same | shade over a photo (header-bg colour): the ladder is named by opacity in percent; the alphas are the old hex alphas written with 3 decimals, so the 8-bit value is unchanged |
 | `--scrim-20` | `rgb(18 18 18 / 0.2)` | same |  |
 | `--scrim-31` | `rgb(18 18 18 / 0.314)` | same |  |
+| `--scrim-40` | `rgb(18 18 18 / 0.4)` | same |  |
 | `--scrim-70` | `rgb(18 18 18 / 0.702)` | same |  |
 | `--scrim-73` | `rgb(18 18 18 / 0.733)` | same |  |
 | `--scrim-85` | `rgb(18 18 18 / 0.851)` | same |  |

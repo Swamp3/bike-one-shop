@@ -33,6 +33,7 @@ export default {
           "scrim-12": "var(--scrim-12)",
           "scrim-20": "var(--scrim-20)",
           "scrim-31": "var(--scrim-31)",
+          "scrim-40": "var(--scrim-40)",
           "scrim-70": "var(--scrim-70)",
           "scrim-73": "var(--scrim-73)",
           "scrim-85": "var(--scrim-85)",
