@@ -77,6 +77,8 @@ test('sync: copies, reports a difference, --check writes nothing', () => {
     fs.appendFileSync(path.join(root, 'website/src/styles/tokens.css'), '/* hand edit */');
     assert.deepEqual(sync('website', { check: true, root }), ['website/src/styles/tokens.css']);
     assert.throws(() => sync('storefront', { root }), /unknown app/);
+    assert.equal(sync('website', { root, fonts: true }).length, 9, 'the hand-edited tokens.css, fonts.css and the 7 files of fonts/');
+    assert.ok(fs.existsSync(path.join(root, 'website/src/assets/brand-fonts/fonts/inter-latin-400-normal.woff2')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
