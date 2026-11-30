@@ -35,7 +35,7 @@ npm run build
 npm run verify        # dev build; needs the review server on :4321 (node scripts/review-serve.mjs --background)
 npm test
 ```
-- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds` (`tools/checks/`, each also runs
+- `npm run verify` runs `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds`, `hit` (`tools/checks/`, each also runs
   alone: `npm run seo`), all with no allowlist, about 3 minutes.
   - `redirects`: every URL of `docs/old-urls.json` resolves in at most one hop to a built page or the shop, no built page sits at a redirect
     source, `redirects.csv` is what the generator writes, the frozen list agrees with `tools/redirect-map.mjs`.
@@ -54,6 +54,11 @@ npm test
     Chrome parses the speculation rules and prefetches a menu link on pointer down.
   - `embeds` clicks, Enter-presses and Space-presses every click-to-load embed under the CSP with every foreign request aborted (never register a
     route after `abortForeign`: Playwright asks the newest route first). Never contact an embed host or the old site from a script or a browser.
+  - `hit` (Chrome and WebKit, 1440 and 390, about 25 s): every visible link, button, summary and form control of the 16 pages is the top-most element at the
+    centre of its first box (`elementFromPoint`; the menu opened at 390, the hero film playing once), and the primary calls to action (home hero, header and
+    footer "Termin buchen" and "Shop") really navigate when clicked (1440) or tapped (390). A photo or shade on top of a control passes every other check, since
+    Tab, Enter and `focus()` ignore it, and fails here (d91). `mailto:` and `tel:` links are only hit-tested and their href validated, **never clicked** (they
+    open a mail client or the phone); the shop link is asserted as one navigation request to `SHOP_URL`, aborted by the check, as is every other non-local request.
 - Playwright is not an npm dependency: the checks import it from `PLAYWRIGHT_MODULE` or `/Users/timo.alts/dev/astro-conversion-kit/node_modules/playwright`
   (system Chrome and WebKit).
 - Measuring, not gating: `npm run perf` (LCP element and time, CLS, requests, bytes; `--throttle fast4g|slow4g`, `--browsers chrome,webkit`) and

@@ -861,6 +861,15 @@
       "reason": "owner report: the hero buttons cannot be clicked; found by the project manager audit, present since the native home page was created, not caused by the hero film",
       "costIfWrong": "none visible: remove the two z-index lines",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d92",
+      "topic": "check hit: a pointer reaches every control",
+      "choice": "tools/checks/hit.mjs (npm run hit, the 11th check of npm run verify, dev and release build, about 25 s) with pure helpers in tools/lib/hit.mjs (test/hit.test.mjs). (a) Hit test: on all 16 pages in Chrome and WebKit at 1440 and 390 every visible a[href], button, summary, input, select, textarea and [role=button] must be the top-most element at the centre of its first box (document.elementFromPoint, skip link exempt); at 390 the menu is opened and its links tested; Chrome 1440 again while the hero film plays. (b) Click test: home hero Termin buchen and Zum Shop, header Termin buchen and Shop, footer Termin buchen and Shop are clicked (mouse, 1440) or tapped (hasTouch/isMobile context, 390): the internal ones must lead to /termin-buchen/, the shop ones make exactly one navigation request to SHOP_URL. (c) mailto: and tel: links are hit-tested and their hrefs validated (tel: +country code and digits, mailto: one address), never clicked, and the click test refuses any app-opening href. (d) every non-local request is counted and must have been aborted by the check own abort route (registered last; WebKit emits no requestfailed for an aborted navigation, so the route is the proof), else the check fails. Proved red by hand on the real tree: without the hero z-index line (18 failures naming Termin buchen, Zum Shop and picture.bg-pic), with the hero shade at z-index 1 (18, section.hero), with pointer-events none on the header Shop link (both browsers, both widths)",
+      "default": "ui and net only: focus, Enter, layout, requests; no pointer hit test",
+      "reason": "the hero buttons were dead for mouse and touch for days with all ten checks green: Tab, Enter and focus() ignore an overlay (d91)",
+      "costIfWrong": "a slower verify (about 25 s) and a failure on any future overlay that really is meant to sit above a control; remove hit from tools/verify.mjs",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},

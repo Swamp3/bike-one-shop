@@ -65,6 +65,9 @@ The home hero plays an 8 s showroom loop behind the headline; its first frame is
 
 ## Testing gaps
 
+- [ ] Real Safari and real iOS touch: the `hit` check taps in Playwright's WebKit with a touch context (`hasTouch`, `isMobile`), which is not Safari on a phone; tap the hero "Termin buchen" and "Zum Shop", the menu and the footer links once on a real iPhone and on Android; owner with a phone, or engineer.
+- [ ] The feed's built-in XML viewer (`/feed/` opened in a browser) logs Content-Security-Policy console errors; cosmetic (no visitor opens the feed in a tab, readers fetch it), left as it is; engineer, only if wanted.
+- [ ] The console message `Prefetch request denied: URL must be secure` appears only on `http://localhost` (the speculation rules need https) and not in production; no action.
 - [ ] Real Safari and iOS autoplay of the hero film: see Hero video.
 - [ ] Firefox: Playwright's Firefox does not start on this machine (`Could not find profile folder`); run the site once in real Firefox on macOS or Windows; engineer.
 - [ ] Android Chrome (Save-Data, cellular behaviour, touch targets on a real device); engineer or owner with a phone.
