@@ -36,6 +36,17 @@ New stage (insert after Stage 1b):
 
 Effort delta: about +9 h for 1c, -2 h in Stage 2.3, so the total moves to about 59 to 65 h.
 
+## 0.2 Owner answers, 2026-11-30
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Brand fonts | Space Grotesk + Inter (section 0.1) |
+| 4 | Logo vectors, brand book | none; the files in the project are all there is; no brand book |
+| 5 | Tone in the shop | "du" for now |
+| 8 | Home of the design system | folder `design-system/` in this repository |
+
+Still open (defaults stand until answered): 2 (mono face, drop), 3 (dark scheme, none), 6 (photo style owner and the `DAY2_*` rights, technical rules only), 7 (fix the shop's failing colours, yes). Nothing blocks Stage 1a.
+
 ## 1. Inventory
 
 ### 1.1 Where the decisions live today
@@ -248,11 +259,11 @@ Second Pages project for bike-one.org: same `design:sync` and check as the websi
 1. ANSWERED by the owner (2026-11-30): Space Grotesk (display, 500/600/700) + Inter (body, 400/500/600/700), self-hosted via `@fontsource`. See section 0.1.
 2. JetBrains Mono for prices and labels in the shop: keep as a third "data" face or drop? The owner's spec names two fonts only. Default: drop, use Inter tabular numerals (one less font file, one brand voice).
 3. Dark mode: does BikeOne want a dark scheme at all (shop ships one now, website decided "not yet")? Default: no dark scheme for the website; keep the shop's dark values in `tokens-dark.css` as "draft", contrast-checked, until you decide; never ship it half-way on one app only without your yes.
-4. Logo masters and rules: do you have the vector originals (AI/SVG/PDF) and a brand book from whoever drew the logo? Default: use the storefront SVGs as the working master (not verified to be the original), mark clear space (height of the 1) and minimum size (20 px wordmark, red 1 alone below that) as "proposed", ask the designer to confirm; consider a short paid brand-book pass (logo, colours, photo style) only if more partners or print material appear.
-5. Tone: "du" on website and shop everywhere (the site is "du" except legal text), or "Sie" in the shop's checkout and account? Default: "du" in marketing and service, plain neutral wording without addressing the reader in checkout, legal texts only from the lawyer.
+4. ANSWERED by the owner (2026-11-30): there are no vector originals and no brand book; the files in this project are all there is (`website/src/assets/brand/logo-white.png`, `icon.png`, the storefront's two traced SVGs). The traced SVGs are the working vector master. Clear space (height of the 1) and minimum size (20 px wordmark, red 1 alone below that) stay marked "proposed" in the guideline until a designer confirms. A short brand-book pass (logo redraw as vector, colour, clear space) stays on `website/docs/TODO.md` as an owner item.
+5. ANSWERED by the owner (2026-11-30): "du" in the shop for now. Website and shop both "du"; legal texts only from the lawyer. Revisit "Sie" in checkout and account later (open item, not blocking).
 6. Photo style: who decides and where are the originals (studio photos `DAY2_*` have an open rights item)? Default: the guideline describes only what is technically required (formats, ratios, scrim, alt text, consent) and leaves "style" as a short owner-written paragraph.
 7. Fix the shop's failing colours (`#adb5bd` borders, white on `#e63946`, `#868e96` text) even though they are visible changes? Default: yes, they fail WCAG 2.2 AA; the website already made the same decision (d35).
-8. Is the `design-system/` folder in this repo acceptable as the home (website and shop share one repo), with a split into its own package only when a project in a separate repo appears? Default: yes. Also confirm the Cloudflare Pages build for the website does not rely on a path filter that ignores changes outside `website/` (a token change then must trigger a website deploy; default: add `design-system/**` to the watch paths).
+8. ANSWERED by the owner (2026-11-30): `design-system/` lives as a folder in this repository (repo root). Still to do in Cloudflare Pages: add `design-system/**` to the build watch paths of the website project, so a token change deploys the website (a dashboard step for the owner).
 
 ## 9. What was not checked
 
