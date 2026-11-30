@@ -76,7 +76,8 @@ test('sync: copies, reports a difference, --check writes nothing', () => {
     assert.deepEqual(sync('website', { root }), []);
     fs.appendFileSync(path.join(root, 'website/src/styles/tokens.css'), '/* hand edit */');
     assert.deepEqual(sync('website', { check: true, root }), ['website/src/styles/tokens.css']);
-    assert.throws(() => sync('storefront', { root }), /unknown app/);
+    assert.throws(() => sync('admin', { root }), /unknown app/);
+    assert.equal(sync('storefront', { check: true, root }).length, 3, 'the shop takes tokens.css, tokens-dark.css and the Tailwind preset');
     assert.equal(sync('website', { root, fonts: true }).length, 9, 'the hand-edited tokens.css, fonts.css and the 7 files of fonts/');
     assert.ok(fs.existsSync(path.join(root, 'website/src/assets/brand-fonts/fonts/inter-de-400.woff2')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }

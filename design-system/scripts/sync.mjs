@@ -1,6 +1,6 @@
 // node scripts/sync.mjs --app website [--check]: copies the generated files of dist/ into an app (the app builds from its own copy,
 // never from a path outside its folder). --check only compares and exits 1 on a difference. --fonts also copies fonts.css and fonts/
-// (the woff2 files and their licences) into the app's fontsDir: the website's `design:sync` does it since 1.1.0, the shop will in Stage 2.3. No dependency.
+// (the woff2 files and their licences) into the app's fontsDir (the website and the shop both do). No dependency.
 import fs from 'node:fs';
 import path from 'node:path';
 import { isMain, ROOT } from './lib.mjs';
@@ -8,6 +8,8 @@ import { isMain, ROOT } from './lib.mjs';
 // app -> { directory inside the repository, dist file -> file name in that directory, directory for --fonts }
 export const APPS = {
   website: { dir: 'website/src/styles', files: { 'tokens.css': 'tokens.css', 'tokens.mjs': 'tokens.mjs' }, fontsDir: 'website/src/assets/brand-fonts' },
+  // the shop: one folder of copies (the dark scheme too, the shop has one); next/font/local reads the woff2 files, fonts.css is copied but not imported
+  storefront: { dir: 'backend/apps/storefront/src/styles/design-system', files: { 'tokens.css': 'tokens.css', 'tokens-dark.css': 'tokens-dark.css', 'tailwind-preset.cjs': 'tailwind-preset.cjs' }, fontsDir: 'backend/apps/storefront/src/styles/design-system' },
 };
 
 export function sync(app, { check = false, fonts = false, root = path.resolve(ROOT, '..') } = {}) {

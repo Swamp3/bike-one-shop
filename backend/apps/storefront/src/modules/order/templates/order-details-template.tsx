@@ -109,7 +109,7 @@ const ItemRow = ({
           {item.product_handle ? (
             <LocalizedClientLink
               href={`/products/${item.product_handle}`}
-              className="hover:text-bo-accent print:no-underline"
+              className="hover:text-bo-accent-strong print:no-underline"
             >
               {title}
             </LocalizedClientLink>
@@ -223,7 +223,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
         <div className="mb-3 flex items-center justify-between gap-2 print:hidden">
           <LocalizedClientLink
             href="/account/orders"
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-bo-ink-muted hover:text-bo-accent"
+            className="inline-flex items-center gap-1 text-[13px] font-semibold text-bo-ink-muted hover:text-bo-accent-strong"
             data-testid="back-to-overview-button"
           >
             <ChevronLeft /> Zurück zur Übersicht

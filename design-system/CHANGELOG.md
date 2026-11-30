@@ -2,6 +2,13 @@
 
 Versioning: patch = invisible value change, minor = new token or output, major = a rename, a removal or a change visitors see.
 
+## 1.2.0 (2026-11-30)
+
+- The shop (`backend/apps/storefront`) adopts the design system (Stage 2): `sync.mjs --app storefront [--fonts]` copies `tokens.css`, `tokens-dark.css`, `tailwind-preset.cjs` and the fonts into `src/styles/design-system/`. The shop enables the dark scheme (owner decision); the website does not.
+- New tokens the shop needs: `--ink-faint` (`#666e76`, dark `#9aa1a8`; the shop's old `#868e96` failed 4.5:1 as text), `--header-surface-2` (`#222222`), `--header-accent` (`#ff6b78`, accent text on the dark chrome).
+- `--ok` `#2b8a3e` to `#277c38` and `--wait` `#e67700` to `#a85700` (light scheme), so both pass 4.5:1 as text on every surface and on their `-bg`; the shop shows them as text. The website does not use either token, so it does not change; minor, not major, for that reason (as in 1.1.0).
+- `pairs.json`: 20 pairs of the shop (ink-faint, ok, wait, labels on ok and ink fills, selected borders, the header-surface-2 and header-accent pairs), checked in both schemes like the rest.
+
 ## 1.1.0 (2026-11-30)
 
 - The website switches to the brand fonts (visible change; the font tokens were already Space Grotesk and Inter in 1.0.0, the website pinned Roboto until now). Minor, not major: no token was renamed or removed, and the only app that used the old stacks is the website, which moves with this release.

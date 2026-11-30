@@ -66,7 +66,7 @@ export default async function Footer() {
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/collections/${c.handle}`}
-                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
                   >
                     {c.title}
                   </LocalizedClientLink>
@@ -94,7 +94,7 @@ export default async function Footer() {
                 <li key={c.id}>
                   <LocalizedClientLink
                     href={`/categories/${c.handle}`}
-                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                    className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
                   >
                     {c.name}
                   </LocalizedClientLink>
@@ -113,7 +113,7 @@ export default async function Footer() {
                 href={IMPRESSUM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Impressum
               </a>
@@ -121,7 +121,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/agb"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 AGB
               </LocalizedClientLink>
@@ -131,7 +131,7 @@ export default async function Footer() {
                 href={DATENSCHUTZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Datenschutz
               </a>
@@ -139,7 +139,7 @@ export default async function Footer() {
             <li>
               <LocalizedClientLink
                 href="/widerrufsrecht"
-                className="text-[13px] text-bo-ink-muted hover:text-bo-accent hover:underline"
+                className="text-[13px] text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
               >
                 Widerrufsrecht
               </LocalizedClientLink>

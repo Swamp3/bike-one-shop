@@ -291,7 +291,7 @@ const Shipping: React.FC<ShippingProps> = ({
           )}
 
           {!hasPickupOptions && (
-            <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-bo-line p-3.5 opacity-60">
+            <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-dashed border-bo-line p-3.5 text-bo-ink-muted">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -319,7 +319,7 @@ const Shipping: React.FC<ShippingProps> = ({
             onClick={handleSubmit}
             disabled={!cart.shipping_methods?.[0] || isLoading}
             data-testid="submit-delivery-option-button"
-            className="mt-4 w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+            className="mt-4 w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
           >
             {isLoading ? "…" : "Weiter zur Zahlung →"}
           </button>

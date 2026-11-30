@@ -1,4 +1,4 @@
-// GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+// GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
 // Tokens only, every value a var(): the dark scheme needs no second preset. Keys carry a bo prefix so extend never overrides a Tailwind default.
 module.exports = {
   "theme": {
@@ -12,6 +12,7 @@ module.exports = {
           "line-strong": "var(--line-strong)",
           "ink": "var(--ink)",
           "ink-muted": "var(--ink-muted)",
+          "ink-faint": "var(--ink-faint)",
           "accent": "var(--accent)",
           "accent-strong": "var(--accent-strong)",
           "accent-strong-hover": "var(--accent-strong-hover)",
@@ -23,10 +24,12 @@ module.exports = {
           "focus": "var(--focus)",
           "header-bg": "var(--header-bg)",
           "header-surface": "var(--header-surface)",
+          "header-surface-2": "var(--header-surface-2)",
           "header-line": "var(--header-line)",
           "header-text": "var(--header-text)",
           "header-muted": "var(--header-muted)",
           "header-line-strong": "var(--header-line-strong)",
+          "header-accent": "var(--header-accent)",
           "focus-on-dark": "var(--focus-on-dark)",
           "header-hover": "var(--header-hover)",
           "header-outline": "var(--header-outline)",

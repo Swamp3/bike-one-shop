@@ -62,7 +62,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
           <form action={formAction}>
             <AddressFields region={region} />
             {state.error && (
-              <p className="m-0 mt-2 text-[12.5px] text-bo-accent">{state.error}</p>
+              <p className="m-0 mt-2 text-[12.5px] text-bo-accent-strong">{state.error}</p>
             )}
             <AccountSubmitButton small className="mt-3">
               Adresse speichern

@@ -105,7 +105,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
                 )}
               >
                 {isSelected && (
-                  <span className="h-2 w-2 rounded-full bg-bo-accent" />
+                  <span className="h-2 w-2 rounded-full bg-bo-accent-strong" />
                 )}
               </span>
 
@@ -124,7 +124,7 @@ const ConfigurableSlotSelect: React.FC<ConfigurableSlotSelectProps> = ({
                 <span
                   className={clx(
                     "shrink-0 whitespace-nowrap font-mono text-[12px] font-bold",
-                    option.isDefault ? "text-bo-ink-faint" : "text-bo-accent"
+                    option.isDefault ? "text-bo-ink-faint" : "text-bo-accent-strong"
                   )}
                 >
                   {delta}

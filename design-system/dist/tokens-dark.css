@@ -1,4 +1,4 @@
-/* GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. The dark scheme: no app imports it yet. An explicit data-theme wins over the system setting. */
+/* GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. The dark scheme (the shop imports it, the website does not). An explicit data-theme wins over the system setting. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #121212;
@@ -8,6 +8,7 @@
   --line-strong: #7b848c;
   --ink: #f8f9fa;
   --ink-muted: #ced4da;
+  --ink-faint: #9aa1a8;
   --accent: #e63946;
   --accent-strong: #ff6b78;
   --accent-strong-hover: #ff8a94;
@@ -29,6 +30,7 @@
     --line-strong: #7b848c;
     --ink: #f8f9fa;
     --ink-muted: #ced4da;
+    --ink-faint: #9aa1a8;
     --accent: #e63946;
     --accent-strong: #ff6b78;
     --accent-strong-hover: #ff8a94;

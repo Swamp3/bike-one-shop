@@ -38,7 +38,7 @@ const Summary = ({ cart }: SummaryProps) => {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="mt-0.5 h-4 w-4 shrink-0 text-bo-accent"
+            className="mt-0.5 h-4 w-4 shrink-0 text-bo-accent-strong"
           >
             <rect x="1" y="3" width="15" height="13" rx="1" />
             <path d="M16 8h4l3 3v5h-7z" />
@@ -53,7 +53,7 @@ const Summary = ({ cart }: SummaryProps) => {
             </div>
           </div>
         </div>
-        <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-bo-line p-3 opacity-60">
+        <div className="mt-2 flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-dashed border-bo-line p-3 text-bo-ink-muted">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -88,7 +88,7 @@ const Summary = ({ cart }: SummaryProps) => {
         <LocalizedClientLink
           href={"/checkout?step=" + step}
           data-testid="checkout-button"
-          className="mt-3.5 block w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-center text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink"
+          className="mt-3.5 block w-full rounded border-[1.5px] border-bo-ink bg-bo-ink py-3 text-center text-[14.5px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink"
         >
           Weiter zur Kasse →
         </LocalizedClientLink>

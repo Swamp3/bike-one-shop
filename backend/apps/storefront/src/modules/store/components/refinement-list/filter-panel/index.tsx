@@ -55,7 +55,7 @@ const Group = ({
       <span>
         {title}
         {selectedCount > 0 && (
-          <span className="ml-1.5 font-mono text-[11px] font-normal text-bo-accent">
+          <span className="ml-1.5 font-mono text-[11px] font-normal text-bo-accent-strong">
             ({selectedCount})
           </span>
         )}
@@ -125,7 +125,7 @@ const CheckboxGroup = ({
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className={`mt-1 text-[12.5px] font-semibold text-bo-accent underline decoration-dashed underline-offset-[3px] ${
+          className={`mt-1 text-[12.5px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px] ${
             showAllOnDesktop ? "md:hidden" : ""
           }`}
         >
@@ -272,7 +272,7 @@ const FilterPanel = ({
           <button
             type="button"
             onClick={clearAll}
-            className="text-[12.5px] font-semibold text-bo-accent underline decoration-dashed underline-offset-[3px]"
+            className="text-[12.5px] font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
           >
             Alle zurücksetzen
           </button>

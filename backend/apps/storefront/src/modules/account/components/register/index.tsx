@@ -112,7 +112,7 @@ const Register = ({ setCurrentView }: Props) => {
         Schon ein Konto?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="font-semibold text-bo-accent underline decoration-dashed underline-offset-[3px]"
+          className="font-semibold text-bo-accent-strong underline decoration-dashed underline-offset-[3px]"
         >
           Jetzt anmelden
         </button>

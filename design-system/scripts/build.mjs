@@ -17,7 +17,7 @@ export function render(source, pairs) {
   const darkList = list.filter((t) => t.dark !== undefined);
   const dark = (indent) => [`${indent}color-scheme: dark;`, ...darkList.map((t) => `${indent}${t.name}: ${t.dark};`)].join('\n');
   const css = `/* ${banner(v, '')} */\n:root {\n${groups.map((g) => block(g, '  ', (t) => `${t.name}: ${t.value};${t.css ? ` /* ${t.css} */` : ''}`)).join('\n\n')}\n}\n`;
-  const darkCss = `/* ${banner(v, '')} The dark scheme: no app imports it yet. An explicit data-theme wins over the system setting. */\n:root[data-theme="dark"] {\n${dark('  ')}\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${dark('    ')}\n  }\n}\n`;
+  const darkCss = `/* ${banner(v, '')} The dark scheme (the shop imports it, the website does not). An explicit data-theme wins over the system setting. */\n:root[data-theme="dark"] {\n${dark('  ')}\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${dark('    ')}\n  }\n}\n`;
   const mjs = `// ${banner(v, '')}\nexport const version = ${JSON.stringify(v)};\nexport const tokens = ${JSON.stringify(scheme(list, 'light'), null, 2)};\nexport const dark = ${JSON.stringify(scheme(list.filter((t) => t.dark !== undefined), 'dark'), null, 2)};\n`;
   const preset = presetOf(list);
   const tw = `// ${banner(v, '')}\n// Tokens only, every value a var(): the dark scheme needs no second preset. Keys carry a bo prefix so extend never overrides a Tailwind default.\n`;

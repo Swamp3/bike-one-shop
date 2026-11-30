@@ -48,7 +48,7 @@ const AddressItem = ({
           <input type="hidden" name="addressId" value={address.id} />
           <AddressFields region={region} address={address} />
           {state.error && (
-            <p className="m-0 mt-2 text-[12.5px] text-bo-accent">{state.error}</p>
+            <p className="m-0 mt-2 text-[12.5px] text-bo-accent-strong">{state.error}</p>
           )}
           <div className="mt-3 flex gap-2">
             <AccountSecondaryButton small onClick={() => setEditing(false)}>
@@ -68,7 +68,7 @@ const AddressItem = ({
     >
       <address className="text-[13.5px] not-italic leading-relaxed text-bo-ink-muted">
         {address.is_default_shipping && (
-          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wide text-bo-accent">
+          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wide text-bo-accent-strong">
             Standardadresse
           </span>
         )}
@@ -87,7 +87,7 @@ const AddressItem = ({
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
           data-testid="address-edit-button"
         >
           Bearbeiten
@@ -96,7 +96,7 @@ const AddressItem = ({
           type="button"
           onClick={remove}
           disabled={removing}
-          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent disabled:opacity-50"
+          className="text-[12px] font-semibold text-bo-ink-muted underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:opacity-50"
           data-testid="address-delete-button"
         >
           {removing ? "Wird entfernt…" : "Entfernen"}

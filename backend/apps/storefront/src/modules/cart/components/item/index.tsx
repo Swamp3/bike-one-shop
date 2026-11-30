@@ -115,7 +115,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         )}
         <LocalizedClientLink
           href={`/products/${item.product_handle}`}
-          className="m-0 font-heading text-[15px] font-medium leading-tight hover:text-bo-accent"
+          className="m-0 font-heading text-[15px] font-medium leading-tight hover:text-bo-accent-strong"
           data-testid="product-title"
         >
           {item.product_title}
@@ -187,7 +187,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           onClick={handleDelete}
           disabled={deleting}
           data-testid="product-delete-button"
-          className="mt-1.5 self-start text-[12.5px] text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent disabled:cursor-not-allowed"
+          className="mt-1.5 self-start text-[12.5px] text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong disabled:cursor-not-allowed"
         >
           {deleting ? "Wird entfernt …" : "Entfernen"}
         </button>

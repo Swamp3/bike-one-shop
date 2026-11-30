@@ -80,7 +80,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
       {errorMessage && (
         <p
-          className="mt-2 text-[12.5px] font-semibold text-bo-accent"
+          className="mt-2 text-[12.5px] font-semibold text-bo-accent-strong"
           data-testid="discount-error-message"
         >
           {errorMessage}
@@ -126,7 +126,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               {!promotion.is_automatic && (
                 <button
                   type="button"
-                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent"
+                  className="text-bo-ink-faint underline decoration-dashed underline-offset-[3px] hover:text-bo-accent-strong"
                   onClick={() => {
                     if (!promotion.code) return
                     removePromotionCode(promotion.code)

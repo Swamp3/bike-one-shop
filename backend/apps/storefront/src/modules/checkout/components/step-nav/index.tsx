@@ -84,9 +84,9 @@ const StepNav = ({ cart }: { cart: HttpTypes.StoreCart }) => {
               className={clx(
                 "relative z-[1] flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] font-mono text-[12px] font-bold",
                 isDone
-                  ? "border-bo-ok bg-bo-ok text-white"
+                  ? "border-bo-ok bg-bo-ok text-bo-surface"
                   : isCurrent
-                  ? "border-bo-accent text-bo-accent"
+                  ? "border-bo-accent text-bo-accent-strong"
                   : "border-bo-line-strong bg-bo-surface text-bo-ink-muted"
               )}
             >

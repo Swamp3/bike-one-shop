@@ -47,7 +47,7 @@ const LogoutPanel = () => {
           type="button"
           onClick={confirmLogout}
           disabled={pending || confirmed}
-          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent hover:bg-bo-accent hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
+          className="inline-flex items-center justify-center gap-2 rounded border-[1.5px] border-bo-ink bg-bo-ink px-[18px] py-3 text-[14px] font-semibold text-bo-bg hover:border-bo-accent-strong hover:bg-bo-accent-strong hover:text-bo-accent-ink disabled:cursor-not-allowed disabled:border-bo-line disabled:bg-bo-surface-2 disabled:text-bo-ink-faint"
         >
           {confirmed ? "Wird abgemeldet…" : "Ja, abmelden"}
         </button>

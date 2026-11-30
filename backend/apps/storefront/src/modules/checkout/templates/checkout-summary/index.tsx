@@ -32,7 +32,7 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
       >
         <span>
           Bestellübersicht anzeigen ·{" "}
-          <span className="font-mono text-bo-accent">{total}</span>
+          <span className="font-mono text-bo-accent-strong">{total}</span>
         </span>
         <svg
           viewBox="0 0 24 24"

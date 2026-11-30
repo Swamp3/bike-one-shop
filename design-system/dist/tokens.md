@@ -1,5 +1,5 @@
-<!-- GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
-# Token reference (v1.1.0)
+<!-- GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
+# Token reference (v1.2.0)
 
 ### color
 
@@ -12,21 +12,24 @@
 | `--line-strong` | `#7b848c` | `#7b848c` | border of a control (ghost button): 3:1 against the surfaces |
 | `--ink` | `#212529` | `#f8f9fa` | body text |
 | `--ink-muted` | `#495057` | `#ced4da` | lead text, dates, breadcrumbs |
+| `--ink-faint` | `#666e76` | `#9aa1a8` | the shop's third text level (hints, counts, small labels): 4.5:1 on every surface; the shop's old #868e96 was 3.32:1 |
 | `--accent` | `#e63946` | `#e63946` | focus ring and the current-page bar; as text on white it is only 4.17:1, so text and buttons use accent-strong |
 | `--accent-strong` | `#c92a37` | `#ff6b78` | links, eyebrows and the fill of a button; dark: lighter, so it reads as text on dark surfaces |
 | `--accent-strong-hover` | `#a8222d` | `#ff8a94` | hover of accent-strong |
 | `--accent-ink` | `#ffffff` | `#121212` | label on an accent-strong button |
-| `--ok` | `#2b8a3e` | `#51cf66` | status "available"; 4.07:1 on ok-bg in light, so not for small text there |
+| `--ok` | `#277c38` | `#51cf66` | status "available": text, icon and fill (label on it: surface); 4.5:1 on the surfaces and on ok-bg (was #2b8a3e, 4.07:1 on ok-bg) |
 | `--ok-bg` | `#ebfbee` | `#193420` | background of the ok status |
-| `--wait` | `#e67700` | `#fcc419` | status "wait"; 2.69:1 on wait-bg in light, an icon or border colour, not text |
+| `--wait` | `#a85700` | `#fcc419` | status "wait": text, icon and border; 4.5:1 on the surfaces and on wait-bg (was #e67700, 2.69:1 on wait-bg) |
 | `--wait-bg` | `#fff3bf` | `#3b2d0d` | background of the wait status |
 | `--focus` | `#e63946` | `#ff6b78` | focus ring on the surfaces |
 | `--header-bg` | `#121212` | same | header, footer and hero: always dark chrome, in both schemes |
 | `--header-surface` | `#1e1e1e` | same | menu panel |
+| `--header-surface-2` | `#222222` | same | search field and hover fill inside the menu panel (shop) |
 | `--header-line` | `#333333` | same | hairlines on the dark chrome |
 | `--header-text` | `#ffffff` | same | text on the dark chrome |
 | `--header-muted` | `#c2c2c2` | same | secondary text on the dark chrome |
 | `--header-line-strong` | `#6b6b6b` | same | border of a control on the dark chrome (menu button, ghost button): 3:1 against header-bg |
+| `--header-accent` | `#ff6b78` | same | accent text and icons on the dark chrome and over the hero photo (accent-strong is too dark there): 4.5:1 on header-bg, header-surface and header-surface-2 |
 | `--focus-on-dark` | `#ffffff` | same | focus ring on the dark chrome and the hero |
 | `--header-hover` | `rgb(255 255 255 / 0.102)` | same | hover fill of a ghost button on the dark chrome (white at 10 %) |
 | `--header-outline` | `rgb(255 255 255 / 0.502)` | same | outline of a control over a photo (white at 50 %) |
@@ -138,3 +141,23 @@
 | `--header-text` on `--header-bg` | 3:1 | focus ring on dark surfaces (white) | 18.73 | 18.73 |
 | `--accent` on `--header-bg` | 3:1 | current page bar in the menu | 4.49 | 4.49 |
 | `--header-line-strong` on `--header-bg` | 3:1 | menu button border and ghost button border on dark | 3.52 | 3.52 |
+| `--ink-faint` on `--bg` | 4.5:1 | shop: hints, counts, small labels | 4.91 | 7.17 |
+| `--ink-faint` on `--surface` | 4.5:1 | shop: hints, counts, small labels | 5.18 | 6.38 |
+| `--ink-faint` on `--surface-2` | 4.5:1 | shop: hints, counts, small labels | 4.65 | 5.34 |
+| `--ok` on `--bg` | 4.5:1 | shop: status text "available" | 4.95 | 9.34 |
+| `--ok` on `--surface` | 4.5:1 | shop: status text "available" | 5.22 | 8.31 |
+| `--ok` on `--surface-2` | 4.5:1 | shop: status text "available" | 4.69 | 6.96 |
+| `--ok` on `--ok-bg` | 4.5:1 | shop: status text "available" | 4.86 | 6.74 |
+| `--wait` on `--bg` | 4.5:1 | shop: status text "wait" | 4.95 | 11.64 |
+| `--wait` on `--surface` | 4.5:1 | shop: status text "wait" | 5.21 | 10.36 |
+| `--wait` on `--surface-2` | 4.5:1 | shop: status text "wait" | 4.69 | 8.68 |
+| `--wait` on `--wait-bg` | 4.5:1 | shop: status text "wait" | 4.67 | 8.33 |
+| `--surface` on `--ok` | 4.5:1 | shop: label on an ok fill (checkout steps, order timeline) | 5.22 | 8.31 |
+| `--bg` on `--ink` | 4.5:1 | shop: label of the dark primary button and the toast | 14.63 | 17.77 |
+| `--accent` on `--surface` | 3:1 | shop: border of a selected option, focus outline | 4.17 | 4.00 |
+| `--accent` on `--surface-2` | 3:1 | shop: border of a selected option, focus outline | 3.75 | 3.35 |
+| `--header-text` on `--header-surface-2` | 4.5:1 | shop: search field and menu hover on the dark chrome | 15.91 | 15.91 |
+| `--header-muted` on `--header-surface-2` | 4.5:1 | shop: placeholder in the search field | 8.93 | 8.93 |
+| `--header-accent` on `--header-bg` | 4.5:1 | shop: accent text on the dark chrome (store picker, hero eyebrow) | 6.80 | 6.80 |
+| `--header-accent` on `--header-surface` | 4.5:1 | shop: accent text on the dark chrome (store picker, hero eyebrow) | 6.05 | 6.05 |
+| `--header-accent` on `--header-surface-2` | 4.5:1 | shop: accent text on the dark chrome (store picker, hero eyebrow) | 5.78 | 5.78 |

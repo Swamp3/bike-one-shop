@@ -19,7 +19,7 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
       )}
       <Text
         className={clx("text-ui-fg-muted", {
-          "text-ui-fg-interactive": price.price_type === "sale",
+          "text-bo-accent-strong": price.price_type === "sale",
         })}
         data-testid="price"
       >

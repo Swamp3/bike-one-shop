@@ -1,5 +1,5 @@
-// GENERATED from design-system v1.1.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
-export const version = "1.1.0";
+// GENERATED from design-system v1.2.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+export const version = "1.2.0";
 export const tokens = {
   "--bg": "#f8f9fa",
   "--surface": "#ffffff",
@@ -8,21 +8,24 @@ export const tokens = {
   "--line-strong": "#7b848c",
   "--ink": "#212529",
   "--ink-muted": "#495057",
+  "--ink-faint": "#666e76",
   "--accent": "#e63946",
   "--accent-strong": "#c92a37",
   "--accent-strong-hover": "#a8222d",
   "--accent-ink": "#ffffff",
-  "--ok": "#2b8a3e",
+  "--ok": "#277c38",
   "--ok-bg": "#ebfbee",
-  "--wait": "#e67700",
+  "--wait": "#a85700",
   "--wait-bg": "#fff3bf",
   "--focus": "#e63946",
   "--header-bg": "#121212",
   "--header-surface": "#1e1e1e",
+  "--header-surface-2": "#222222",
   "--header-line": "#333333",
   "--header-text": "#ffffff",
   "--header-muted": "#c2c2c2",
   "--header-line-strong": "#6b6b6b",
+  "--header-accent": "#ff6b78",
   "--focus-on-dark": "#ffffff",
   "--header-hover": "rgb(255 255 255 / 0.102)",
   "--header-outline": "rgb(255 255 255 / 0.502)",
@@ -81,6 +84,7 @@ export const dark = {
   "--line-strong": "#7b848c",
   "--ink": "#f8f9fa",
   "--ink-muted": "#ced4da",
+  "--ink-faint": "#9aa1a8",
   "--accent": "#e63946",
   "--accent-strong": "#ff6b78",
   "--accent-strong-hover": "#ff8a94",

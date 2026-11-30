@@ -139,7 +139,7 @@ const CheckIcon = () => (
     fill="none"
     stroke="currentColor"
     strokeWidth="2"
-    className="mt-0.5 h-4 w-4 shrink-0 text-bo-accent"
+    className="mt-0.5 h-4 w-4 shrink-0 text-bo-accent-strong"
   >
     <path d="M20 6 9 17l-5-5" />
   </svg>
