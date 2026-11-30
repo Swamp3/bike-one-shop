@@ -1,6 +1,6 @@
 # Design system for BikeOne: extract from the website, apply to the other apps
 
-Status (updated 2026-11-30): Stage 1a (design-system/, tokens, sync, `design` check) DONE, notes `notes-stage1a.md`, decisions d95 to d99. Stage 1c (brand fonts on the website) DONE, notes `notes-stage1c.md`, decisions d100, d101, design-system 1.1.0. Stage 1b (11 to 7 font sizes), Stage 2 (storefront), Stage 3 (admin), the guidelines document: open. Below is the original plan as written, kept for the reasoning; where it disagrees with the notes, the notes and the code win.
+Status (updated 2026-11-30): Stage 1a (design-system/, tokens, sync, `design` check) DONE, notes `notes-stage1a.md`, decisions d95 to d99. Stage 1c (brand fonts on the website) DONE, notes `notes-stage1c.md`, decisions d100, d101, design-system 1.1.0. Stage 2 (storefront) DONE except 2.4 (type scale and radius), notes `notes-stage2.md`, design-system 1.2.0, owner look at the screenshots pending. Stage 1b (11 to 7 font sizes), 2.4, Stage 3 (admin), the guidelines document: open. Below is the original plan as written, kept for the reasoning; where it disagrees with the notes, the notes and the code win.
 Original header: written 2026-11-30 as a plan only; website/, backend/, wireframes/ were not modified then.
 No network access was used; every claim about libraries below is from memory unless it says "measured" or "read".
 

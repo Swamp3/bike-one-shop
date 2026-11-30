@@ -17,9 +17,9 @@ Why it is built this way: `.working-files/design-system/plan.md` (to be folded i
 | `scripts/sync.mjs` | Copies generated files into an app |
 | `dist/` | Generated and committed. Never edit by hand |
 | `dist/tokens.css` | Light scheme custom properties (`:root`) |
-| `dist/tokens-dark.css` | Dark scheme overrides, see below. No app imports it yet |
+| `dist/tokens-dark.css` | Dark scheme overrides, see below. The shop imports it, the website does not |
 | `dist/tokens.mjs` | The same values as a JS module (`tokens`, `dark`, `version`) for checks, `<meta name="theme-color">` and tests |
-| `dist/tailwind-preset.cjs`, `.mjs` | Tailwind preset, tokens only, every value a `var()`; keys carry a `bo` prefix so `extend` never overrides a Tailwind default. Used by no app yet (the shop adopts it in Stage 2) |
+| `dist/tailwind-preset.cjs`, `.mjs` | Tailwind preset, tokens only, every value a `var()`; keys carry a `bo` prefix so `extend` never overrides a Tailwind default. The shop uses it (after `@medusajs/ui-preset`) |
 | `dist/fonts.css`, `dist/fonts/` | `@font-face` for Space Grotesk 600/700 and Inter 400/600/700 (German-only subset, `unicode-range`), the Arial fallback faces with the fonts' metrics, the woff2 files (`<family>-de-<weight>.woff2`) and the SIL OFL text of both families (`LICENSE-*.txt`) |
 | `dist/index.html` | Specimen and token reference rendered with the real fonts and tokens (open it from disk; light, dark and system switch) |
 | `dist/tokens.md` | Token and contrast reference as markdown |
@@ -64,7 +64,7 @@ Files come from `@fontsource/space-grotesk` and `@fontsource/inter` 5.3.0 (SIL O
 Sizes: 8.3 KB (Space Grotesk 700), 14.6 KB (Inter 400), 15.1 KB (Inter 700) against 12.8, 23.7 and 24.4 KB for the `latin` files. A character outside the set falls back to the next family of the stack: an app that shows other characters (the shop's customer and product names) adds the `latin` or `latin-ext` files itself, or widens `GERMAN`.
 
 - The **website** loads them since 1.1.0 (decision d100, `website/docs/fonts.md`): `design:sync` copies `fonts.css` and `fonts/` into `website/src/assets/brand-fonts/`, `Base.astro` imports it and preloads the one headline file.
-- The shop (Stage 2.3) keeps Inter; Oswald and JetBrains Mono go. It will use `--fonts` the same way.
+- The **shop** loads the same files since 1.2.0 with `next/font/local` (`src/app/layout.tsx`; Next's own Arial fallback, `adjustFontFallback`): `sync.mjs --app storefront --fonts` copies them into `backend/apps/storefront/src/styles/design-system/fonts/` (the copied `fonts.css` is not imported there).
 
 ### Mono slot and tabular numerals
 
@@ -80,7 +80,7 @@ How to retrofit JetBrains Mono, if the owner ever wants it:
 
 ## Dark scheme
 
-Defined, contrast-checked (every pair of `pairs.json` passes WCAG AA in both schemes), **not enabled in any app**: a scheme must not ship half way, and the website has not been reviewed in dark.
+Defined and contrast-checked (every pair of `pairs.json` passes WCAG AA in both schemes). **The shop has it** (owner decision; `globals.css` imports `tokens-dark.css` for screen only, so print stays light; switching is the system setting or `data-theme` on `<html>`, as before). The website does not (d97): it has not been reviewed in dark.
 Values: the website's dark chrome (header, footer and hero stay dark in both schemes) and the shop's draft dark values (`backend/apps/storefront/src/styles/globals.css`), with a lighter `--accent-strong`/`--focus`
 (`#ff6b78`) and a dark `--accent-ink` so links and buttons keep 4.5:1 on dark surfaces.
 `dist/tokens-dark.css` has the two selectors an app needs: `:root[data-theme="dark"]` (explicit choice) and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` (system setting unless the visitor chose light), so an explicit toggle always wins over the system.

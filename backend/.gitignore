@@ -58,3 +58,5 @@ yarn-error.log*
 ehthumbs.db
 Thumbs.db
 **/.DS_Store
+# design-system Stage 2 review screenshots (before/after, dark)
+apps/storefront/review/

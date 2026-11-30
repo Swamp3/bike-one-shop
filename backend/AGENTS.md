@@ -134,6 +134,12 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp # or agent 
 - **Business logic belongs in workflows**, not in route handlers. Routes resolve and run a workflow; workflows compose steps.
 - Adding a task to `turbo.json` requires declaring its `outputs`, or Turbo will cache nothing/the wrong thing.
 
+## Storefront design tokens
+
+- Colours, fonts, spacing come from `../design-system/` (repo root). `apps/storefront/src/styles/design-system/` holds synced copies (`tokens.css`, `tokens-dark.css`, `tailwind-preset.cjs`, `fonts/`): never edit them; change `design-system/tokens/tokens.json`, run `npm run build` there, then `npm run design:sync` in `apps/storefront` (or `make design-sync` from the repo root).
+- Use the `bo-*` Tailwind classes or `var(--...)`, `font-heading` / `font-sans`, and `tabular-nums` for prices; no hex or `rgb()` in `src/`, no Google fonts (`next/font/local` in `src/app/layout.tsx`). The `--bo-*` variables are aliases kept for older components.
+- `npm run design` (also the first step of `npm run lint`, and `make shop-design`) fails on a changed copy, a Google font, or more hard-coded colours than `apps/storefront/design-baseline.json`; when the count drops, lower the baseline.
+
 ## Common Mistakes
 
 - Running storefront commands without checking that `apps/storefront/` exists.
