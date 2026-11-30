@@ -82,7 +82,7 @@ const StepNav = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             )}
             <span
               className={clx(
-                "relative z-[1] flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] font-mono text-[12px] font-bold",
+                "relative z-[1] flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] tabular-nums text-[12px] font-bold",
                 isDone
                   ? "border-bo-ok bg-bo-ok text-bo-surface"
                   : isCurrent

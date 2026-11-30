@@ -11,7 +11,7 @@ const PlpPageHead = ({
         {title}
       </h1>
       {count !== undefined && (
-        <div className="font-mono text-[12.5px] text-bo-ink-faint">
+        <div className="tabular-nums text-[12.5px] text-bo-ink-faint">
           {count} {count === 1 ? "Ergebnis" : "Ergebnisse"}
         </div>
       )}

@@ -35,7 +35,7 @@ export default async function Footer() {
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 md:grid-cols-4 md:px-6 md:py-8">
         <div>
-          <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
             Standorte
           </h4>
           <div className="mb-2.5 text-[12.5px] leading-relaxed text-bo-ink-muted">
@@ -57,7 +57,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
             {collections.length ? "Marken" : "Service"}
           </h4>
           <ul className="flex flex-col gap-2">
@@ -81,7 +81,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
             Kategorien
           </h4>
           <ul className="flex flex-col gap-2">
@@ -104,7 +104,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+          <h4 className="mb-2.5 tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
             Rechtliches
           </h4>
           <ul className="flex flex-col gap-2">
@@ -149,7 +149,7 @@ export default async function Footer() {
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-line px-4 py-4 text-[11.5px] text-bo-ink-faint md:px-6">
-        <span className="font-mono">
+        <span className="tabular-nums">
           © {new Date().getFullYear()} BikeOne GmbH
         </span>
         <span>Oldenburg · Osnabrück</span>

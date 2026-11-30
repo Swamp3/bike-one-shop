@@ -35,7 +35,7 @@ export function Pagination({
       >
         ← Zurück
       </button>
-      <span className="font-mono text-[12px] text-bo-ink-muted">
+      <span className="tabular-nums text-[12px] text-bo-ink-muted">
         Seite {page} von {totalPages}
       </span>
       <button

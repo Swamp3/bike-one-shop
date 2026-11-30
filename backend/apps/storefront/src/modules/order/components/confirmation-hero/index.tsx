@@ -24,7 +24,7 @@ const ConfirmationHero = ({ order }: { order: HttpTypes.StoreOrder }) => {
       <h1 className="m-0 mb-1.5 font-heading text-[24px] font-semibold">
         Danke für deine Bestellung!
       </h1>
-      <div className="font-mono text-[13.5px] text-bo-ink-muted">
+      <div className="tabular-nums text-[13.5px] text-bo-ink-muted">
         Bestellnummer{" "}
         <b className="font-bold text-bo-ink" data-testid="order-id">
           {order.display_id}

@@ -22,7 +22,7 @@ export default function ProductPrice({
   }
 
   return (
-    <div className="flex flex-col text-ui-fg-base">
+    <div className="flex flex-col text-ui-fg-base tabular-nums">
       <span
         className={clx("text-xl-semi", {
           "text-bo-accent-strong": selectedPrice.price_type === "sale",

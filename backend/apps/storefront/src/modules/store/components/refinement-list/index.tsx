@@ -169,13 +169,13 @@ const RefinementList = ({
             <FilterIcon />
             Filter
             {chips.length > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-bo-accent-strong px-1 font-mono text-[10px] font-bold text-bo-accent-ink">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-bo-accent-strong px-1 tabular-nums text-[10px] font-bold text-bo-accent-ink">
                 {chips.length}
               </span>
             )}
           </button>
           <span
-            className="whitespace-nowrap font-mono text-[12.5px] text-bo-ink-muted"
+            className="whitespace-nowrap tabular-nums text-[12.5px] text-bo-ink-muted"
             aria-live="polite"
           >
             {count} Artikel

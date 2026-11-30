@@ -125,12 +125,12 @@ const ItemRow = ({
             Variante: {item.variant_title}
           </p>
         )}
-        <p className="m-0 mt-0.5 font-mono text-[12px] text-bo-ink-muted">
+        <p className="m-0 mt-0.5 tabular-nums text-[12px] text-bo-ink-muted">
           <span data-testid="product-quantity">{item.quantity}</span> ×{" "}
           {convertToLocale({ amount: unit, currency_code: currencyCode })}
         </p>
       </div>
-      <div className="whitespace-nowrap text-right font-mono text-[13.5px] font-bold">
+      <div className="whitespace-nowrap text-right tabular-nums text-[13.5px] font-bold">
         {convertToLocale({
           amount: item.total ?? 0,
           currency_code: currencyCode,
@@ -238,7 +238,7 @@ const OrderDetailsTemplate = ({ order }: OrderDetailsTemplateProps) => {
           <div>
             <h1 className="m-0 font-heading text-[22px] font-semibold leading-tight md:text-[26px]">
               Bestellung{" "}
-              <span className="font-mono" data-testid="order-id">
+              <span className="tabular-nums" data-testid="order-id">
                 #{order.display_id}
               </span>
             </h1>

@@ -65,25 +65,11 @@ module.exports = {
       fontSize: {
         "3xl": "2rem",
       },
+      // next/font/local (src/app/layout.tsx) sets --font-brand-*; the design-system stack follows as the fallback.
+      // Prices and other numbers: tabular-nums (no mono face).
       fontFamily: {
-        sans: [
-          "var(--font-inter)",
-          "Inter",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Ubuntu",
-          "sans-serif",
-        ],
-        heading: ["var(--font-oswald)", "Oswald", "Inter", "sans-serif"],
-        mono: [
-          "var(--font-jetbrains-mono)",
-          "JetBrains Mono",
-          "ui-monospace",
-          "monospace",
-        ],
+        sans: ["var(--font-brand-body)", "var(--font-body)"],
+        heading: ["var(--font-brand-display)", "var(--font-display)"],
       },
       keyframes: {
         ring: {

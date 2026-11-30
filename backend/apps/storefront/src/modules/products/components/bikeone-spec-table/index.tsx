@@ -45,7 +45,7 @@ const BikeOneSpecTable = ({ product }: { product: HttpTypes.StoreProduct }) => {
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-bo-line last:border-b-0">
-              <th className="w-[42%] py-2.5 pr-3 text-left align-top font-mono text-[11.5px] font-semibold uppercase tracking-wide text-bo-ink-faint">
+              <th className="w-[42%] py-2.5 pr-3 text-left align-top tabular-nums text-[11.5px] font-semibold uppercase tracking-wide text-bo-ink-faint">
                 {row.label}
               </th>
               <td className="py-2.5 text-bo-ink">{row.value}</td>

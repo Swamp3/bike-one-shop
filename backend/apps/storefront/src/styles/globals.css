@@ -31,6 +31,21 @@
   --bo-header-muted: var(--header-muted);
 }
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Medusa's txt-* classes name the family "Inter" literally; the shop's Inter is self-hosted under a hashed name. */
+  [class*="txt-"] {
+    @apply font-sans;
+  }
+}
+
 @media print {
   /* Always print light, whatever theme the screen uses. */
   :root:root:root {

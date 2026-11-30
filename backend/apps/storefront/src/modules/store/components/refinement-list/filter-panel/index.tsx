@@ -55,7 +55,7 @@ const Group = ({
       <span>
         {title}
         {selectedCount > 0 && (
-          <span className="ml-1.5 font-mono text-[11px] font-normal text-bo-accent-strong">
+          <span className="ml-1.5 tabular-nums text-[11px] font-normal text-bo-accent-strong">
             ({selectedCount})
           </span>
         )}
@@ -113,7 +113,7 @@ const CheckboxGroup = ({
                 />
               )}
               <span className="min-w-0 flex-1 truncate">{v.label}</span>
-              <span className="font-mono text-[11.5px] text-bo-ink-faint">
+              <span className="tabular-nums text-[11.5px] text-bo-ink-faint">
                 {v.count}
               </span>
             </label>

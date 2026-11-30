@@ -68,7 +68,7 @@ const AddressItem = ({
     >
       <address className="text-[13.5px] not-italic leading-relaxed text-bo-ink-muted">
         {address.is_default_shipping && (
-          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wide text-bo-accent-strong">
+          <span className="mb-1 inline-block rounded bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] px-1.5 py-0.5 tabular-nums text-[9.5px] uppercase tracking-wide text-bo-accent-strong">
             Standardadresse
           </span>
         )}

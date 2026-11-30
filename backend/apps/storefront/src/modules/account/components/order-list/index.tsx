@@ -39,7 +39,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
         className="flex w-full flex-wrap items-center gap-2 gap-x-3.5 p-4 text-left"
       >
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[13.5px] font-bold">
+          <div className="tabular-nums text-[13.5px] font-bold">
             #{order.display_id}
           </div>
           <div className="mt-0.5 text-[12px] text-bo-ink-faint">
@@ -47,7 +47,7 @@ const OrderRow = ({ order }: { order: HttpTypes.StoreOrder }) => {
           </div>
         </div>
         <StatusPill status={status} />
-        <span className="whitespace-nowrap font-mono text-[15px] font-extrabold">
+        <span className="whitespace-nowrap tabular-nums text-[15px] font-extrabold">
           {convertToLocale({ amount: order.total, currency_code: order.currency_code })}
         </span>
         <ChevronIcon

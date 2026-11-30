@@ -65,7 +65,7 @@ const ProductTemplate = ({
 
           <div className="flex flex-col gap-3.5">
             {product.collection?.title && (
-              <div className="font-mono text-[11px] uppercase tracking-wide text-bo-ink-faint">
+              <div className="tabular-nums text-[11px] uppercase tracking-wide text-bo-ink-faint">
                 {product.collection.title}
               </div>
             )}

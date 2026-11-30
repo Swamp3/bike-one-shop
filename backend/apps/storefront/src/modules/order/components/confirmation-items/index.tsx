@@ -40,7 +40,7 @@ const ConfirmationItems = ({ order }: { order: HttpTypes.StoreOrder }) => {
           </p>
         )}
       </div>
-      <div className="whitespace-nowrap text-right font-mono text-[13px]">
+      <div className="whitespace-nowrap text-right tabular-nums text-[13px]">
         <div className="text-bo-ink-muted">{item.quantity} ×</div>
         <div className="font-bold">
           {convertToLocale({

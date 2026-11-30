@@ -205,7 +205,7 @@ const Shipping: React.FC<ShippingProps> = ({
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-2 text-[14px] font-semibold">
                       <span>{option.name}</span>
-                      <span className="font-mono text-[13px] font-bold">
+                      <span className="tabular-nums text-[13px] font-bold">
                         {option.price_type === "flat" ? (
                           convertToLocale({
                             amount: option.amount!,
@@ -262,7 +262,7 @@ const Shipping: React.FC<ShippingProps> = ({
                       <div className="flex-1">
                         <div className="flex items-center justify-between gap-2 text-[14px] font-semibold">
                           <span>{option.name}</span>
-                          <span className="font-mono text-[13px] font-bold">
+                          <span className="tabular-nums text-[13px] font-bold">
                             {convertToLocale({
                               amount: option.amount!,
                               currency_code: cart?.currency_code,

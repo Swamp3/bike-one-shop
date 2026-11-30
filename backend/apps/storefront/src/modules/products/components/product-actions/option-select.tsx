@@ -38,7 +38,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
               onClick={() => updateOption(option.id, v)}
               key={v}
               className={clx(
-                "rounded-[7px] border-[1.5px] px-1 py-2.5 text-center font-mono text-[12px] font-semibold",
+                "rounded-[7px] border-[1.5px] px-1 py-2.5 text-center tabular-nums text-[12px] font-semibold",
                 isSelected
                   ? "border-bo-accent bg-[color-mix(in_srgb,var(--bo-accent)_10%,var(--bo-surface))] text-bo-accent-strong"
                   : "border-bo-line bg-bo-surface text-bo-ink"
