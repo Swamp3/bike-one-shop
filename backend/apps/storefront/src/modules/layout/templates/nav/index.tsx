@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { listCategories } from "@lib/data/categories"
+import { WEBSITE_URL } from "@lib/data/legal-links"
 import { visibleTopLevel } from "@lib/util/category-tree"
 import CartButton from "@modules/layout/components/cart-button"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -32,6 +33,14 @@ export default async function Nav() {
             />
           </LocalizedClientLink>
           <div className="ml-auto flex items-center justify-end gap-1.5 md:min-w-0 md:flex-1 md:gap-2">
+            {/* Desktop only: the way to the website (services, booking); the logo stays the shop home. */}
+            <a
+              href={`${WEBSITE_URL}/`}
+              data-website-link
+              className="hidden min-h-11 shrink-0 items-center whitespace-nowrap px-1 text-bo-3 font-semibold text-bo-header-text hover:underline md:inline-flex"
+            >
+              Service &amp; Termine
+            </a>
             {/* Desktop only: search bar sits in the right-hand cluster, left of the icons. */}
             <div className="hidden min-w-0 max-w-[360px] flex-1 md:block">
               <NavSearch variant="bar" />

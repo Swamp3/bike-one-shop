@@ -29,7 +29,7 @@ const Hero = () => {
         <source media="(min-width: 48rem)" srcSet={wideSrcSet} />
         <source srcSet={portraitSrcSet} />
         {/* eslint-disable-next-line @next/next/no-img-element -- art direction through getImageProps, as the Next.js docs show */}
-        <img {...img} alt="" className="h-full w-full object-cover" />
+        <img {...img} alt="" fetchPriority="high" className="h-full w-full object-cover" />
       </picture>
       <div className="absolute inset-0 -z-10 md:hidden" style={{ backgroundImage: SCRIM_PHONE }} />
       <div className="absolute inset-0 -z-10 hidden md:block" style={{ backgroundImage: SCRIM_WIDE }} />

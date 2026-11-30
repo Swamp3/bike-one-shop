@@ -1707,6 +1707,10 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   its scrim tokens and button recipe; white text measured against the lightest pixel behind it:
   1440 h1 13.96:1, eyebrow 14.12, lead 8.58, ghost button 18.39; 390 h1 6.78, eyebrow 6.52, lead
   5.47, ghost 15.94 (need 4.5, h1 3). Screenshots `backend/apps/storefront/review/hero/`.
+- Link to the website (same plan): the logo stays the shop home; "Service & Termine" in the
+  desktop header (left of search) and at the top of the mobile menu, the website host in the
+  footer's bottom row, all `WEBSITE_URL` (`NEXT_PUBLIC_SITE_ENV`). `npm run links` checks them on
+  a running shop (dev and prod origin verified 2026-11-30).
 - Open: 2.4 (type scale and radius ratchet), the owner's look at `backend/apps/storefront/review/design-stage2/`
   (git-ignored), and `next lint`'s 11 older errors (untouched files).
 

@@ -3,6 +3,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { useEffect, useState } from "react"
 
+import { WEBSITE_URL } from "@lib/data/legal-links"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type Props = {
@@ -81,6 +82,15 @@ const MobileMenu = ({ categories }: Props) => {
           </button>
         </div>
         <ul className="flex flex-col gap-0.5 p-2">
+          <li>
+            <a
+              href={`${WEBSITE_URL}/`}
+              data-website-link
+              className="block rounded-lg px-2.5 py-3 text-[14.5px] font-semibold hover:bg-bo-surface-2"
+            >
+              Service &amp; Termine
+            </a>
+          </li>
           {categories?.map((c) =>
             c.category_children?.length ? (
               <li key={c.id}>

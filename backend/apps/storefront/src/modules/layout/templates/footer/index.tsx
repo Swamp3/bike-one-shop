@@ -2,7 +2,11 @@ import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { visibleTopLevel } from "@lib/util/category-tree"
 import { COMPANY } from "@lib/data/company"
-import { DATENSCHUTZ_URL, IMPRESSUM_URL } from "@lib/data/legal-links"
+import {
+  DATENSCHUTZ_URL,
+  IMPRESSUM_URL,
+  WEBSITE_URL,
+} from "@lib/data/legal-links"
 import { hoursLine, specialLines, STORES } from "@lib/data/stores"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -167,6 +171,13 @@ export default async function Footer() {
           © {new Date().getFullYear()} {COMPANY.name}
         </span>
         <span>{STORES.map((s) => s.name).join(" · ")}</span>
+        <a
+          href={`${WEBSITE_URL}/`}
+          data-website-link
+          className="inline-flex min-h-11 items-center text-bo-ink-muted hover:text-bo-accent-strong hover:underline"
+        >
+          {new URL(WEBSITE_URL).host}
+        </a>
       </div>
     </footer>
   )

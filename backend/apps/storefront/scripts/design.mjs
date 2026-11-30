@@ -7,6 +7,8 @@
 //  (d) src/lib/data/business.generated.ts is byte-equal to business-data/dist/storefront (fix: `make data-sync`), and no other file
 //      in src/ writes a store fact as a literal (phone numbers in any spacing, store e-mails, the streets, opening time ranges):
 //      they come from that module, so a change in business-data/ reaches every page. No allowlist.
+//  (e) no website origin (bike-one.org, bike-one.dev) written in src/: links use WEBSITE_URL (lib/data/legal-links.ts), which
+//      picks the origin by NEXT_PUBLIC_SITE_ENV. Self-check of the rendered links: scripts/check-website-links.mjs.
 // No dependency; pure node. Self-check: scripts/check-design.mjs.
 import fs from "node:fs"
 import path from "node:path"
@@ -23,6 +25,7 @@ export const RULES = {
   colorFunction: /\b(?:rgba?|hsla?)\(/gi,
   arbitraryColor: /\b[a-z-]+-\[(?:#|rgba?\(|hsla?\()/gi,
 }
+export const WEBSITE_HOST = /bike-one\.(?:org|dev)\b/i
 export const GOOGLE_FONTS = /next\/font\/google|fonts\.(?:googleapis|gstatic)\.com/
 
 /** { hex: n, colorFunction: n, arbitraryColor: n } for one file's text. */
@@ -81,6 +84,7 @@ function run() {
   const files = walk(path.join(APP, "src")).filter((f) => /\.(tsx?|jsx?|mjs|cjs|css)$/.test(f) && !f.startsWith(SYNCED + path.sep))
   for (const f of files) {
     const text = fs.readFileSync(f, "utf8"), c = count(text), rel = path.relative(APP, f)
+    if (f !== GENERATED && WEBSITE_HOST.test(text)) problems.push(`${rel}: writes the website origin; use WEBSITE_URL from src/lib/data/legal-links.ts`)
     if (f !== GENERATED) for (const [what, re] of facts) if (re.test(text)) problems.push(`${rel}: writes ${what} as a literal; use STORES from src/lib/data/stores.ts (business-data/)`)
     if (GOOGLE_FONTS.test(text)) problems.push(`${rel}: loads a font from Google; the fonts are self-hosted (next/font/local on src/styles/design-system/fonts)`)
     for (const k of Object.keys(RULES)) totals[k] += c[k]

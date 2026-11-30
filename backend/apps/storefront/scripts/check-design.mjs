@@ -1,6 +1,6 @@
 // Self-check for scripts/design.mjs: `node scripts/check-design.mjs`.
 import assert from "node:assert/strict"
-import { count, factPatterns, GOOGLE_FONTS, ratchet } from "./design.mjs"
+import { count, factPatterns, GOOGLE_FONTS, ratchet, WEBSITE_HOST } from "./design.mjs"
 
 assert.deepEqual(count(`className="bg-[#ff0000] text-bo-ink"`), { hex: 1, colorFunction: 0, arbitraryColor: 1 })
 assert.deepEqual(count(`border-[rgba(245,242,238,.5)] color: rgb(0 0 0); hsl(1 2% 3%)`), { hex: 0, colorFunction: 3, arbitraryColor: 1 })
@@ -28,5 +28,9 @@ assert.deepEqual(hits(`Mo–Fr 10:00–18:00`), ["an opening time range"])
 assert.deepEqual(hits(`Sa 9:30 - 14:00`), ["an opening time range"])
 // not facts: a single time, another street, a short number
 assert.deepEqual(hits(`ab 10:00 Uhr, Rheinland, 0441 12 34`), [])
+
+assert.ok(WEBSITE_HOST.test(`href="https://bike-one.org/termin-buchen/"`))
+assert.ok(WEBSITE_HOST.test(`https://bike-one.dev`))
+assert.ok(!WEBSITE_HOST.test(`info@bike-one.de`))
 
 console.log("check-design: ok")
