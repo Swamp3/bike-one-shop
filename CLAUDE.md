@@ -51,6 +51,7 @@ make dev     # runs both backend (:9000) and storefront (:8000)
 
 `make help` lists every target (`backend`, `storefront`, `migrate`, `down`, `reset-db`, `clean`, etc.) — see the `Makefile`. `make setup` is idempotent. `make reset-db` and `clean` are destructive (wipe DB / node_modules) — confirm with the user before running them.
 
+- Website and design system (Node 22.23.4 from their `.nvmrc`, picked up through nvm): `make web-dev`, `web-build`, `web-verify` (all checks; starts and stops the review server), `web-release`, `web-test`, `web-gates` (build + verify + test, the gates of every commit); `make design` (check + tests), `design-build`, `design-sync` (copy tokens into the website), `design-install` (once). `make help` lists them.
 - Backend health check: `curl http://localhost:9000/health`
 - Storefront: `http://localhost:8000` (redirects to the seeded `/de` region — Germany-only for now)
 - Admin dashboard: `http://localhost:9000/app` (`make setup` prints the dev admin login)
