@@ -1,0 +1,29 @@
+// npm run check: dist/ is what tokens.json builds, every contrast pair of pairs.json passes in the light AND the dark scheme
+// (text 4.5:1, controls and the focus ring 3:1, as each pair says), and every dark value is a colour. No dependency.
+import fs from 'node:fs';
+import path from 'node:path';
+import { render } from './build.mjs';
+import { evaluatePairs, flatten, isHex, isMain, readJson, ROOT, scheme } from './lib.mjs';
+
+/** Problems of one tokens.json and pairs.json against the files in `dist` ({ name: text }); [] when all is well. */
+export function problemsOf(source, pairs, dist) {
+  const problems = [];
+  const list = flatten(source);
+  for (const t of list) if (t.type === 'color' || t.group === 'color') for (const v of [t.dark].filter(Boolean)) if (!isHex(v)) problems.push(`${t.name}: dark value "${v}" is not a #hex colour`);
+  for (const mode of ['light', 'dark']) for (const p of evaluatePairs(pairs, scheme(list, mode))) if (!p.ok) problems.push(`${mode}: ${p.problem}`);
+  for (const [name, text] of Object.entries(render(source, pairs))) {
+    if (dist[name] === undefined) problems.push(`dist/${name} is missing: run npm run build`);
+    else if (dist[name] !== text) problems.push(`dist/${name} is out of date: run npm run build`);
+  }
+  return problems;
+}
+
+if (isMain(import.meta.url)) {
+  const source = readJson('tokens/tokens.json'), pairs = readJson('pairs.json');
+  const dist = Object.fromEntries(['tokens.css', 'tokens-dark.css', 'tokens.mjs', 'tailwind-preset.cjs', 'tailwind-preset.mjs', 'tokens.md']
+    .flatMap((n) => { const f = path.join(ROOT, 'dist', n); return fs.existsSync(f) ? [[n, fs.readFileSync(f, 'utf8')]] : []; }));
+  const problems = problemsOf(source, pairs, dist);
+  for (const p of problems) console.error(`  ${p}`);
+  console.log(problems.length ? `design-system check: FAILED (${problems.length})` : `design-system check: ok (v${source.version}, ${pairs.length} pairs x 2 schemes)`);
+  process.exit(problems.length ? 1 : 0);
+}
