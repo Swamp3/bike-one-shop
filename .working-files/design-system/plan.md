@@ -9,8 +9,32 @@ No network access was used; every claim about libraries below is from memory unl
 - Recommendation (one line): a folder `design-system/` at the repo root with ONE hand-edited `tokens.json` (W3C DTCG shape) + a ~100-line dependency-free generator that writes `tokens.css`, a Tailwind preset, a flat `tokens.mjs` and a token reference page; the outputs are committed and COPIED ("synced") into each app by a script; a `design` check in each app's gate fails when a copy differs from the source or when a CSS/TSX file uses a hard-coded colour. Components stay CSS-first (shared base CSS + documented markup recipes), not shared framework components.
 - Why not a workspace package: `website/` is a standalone npm project (Node 22.23+, Cloudflare Pages, zero third parties), `backend/` is a turborepo whose hoisting is documented as fragile (`CLAUDE.md`: `@medusajs/framework` and `@medusajs/medusa` must stay in the root `node_modules`; `next` is pinned nested by overrides). Adding a workspace package or a `file:` dependency would touch exactly that. A synced copy touches nothing.
 - Order: website first with zero visual change (about 14 h), documentation in parallel (about 8 h), storefront second (about 28 h, visible changes, owner review), admin: leave on Medusa UI.
-- Biggest decision that blocks the storefront stage: which fonts are the brand (website: Roboto + Roboto Condensed; wireframes and storefront: Inter + Oswald + JetBrains Mono). Default: the website's.
+- Fonts decided by the owner (2026-11-30, section 0.1): Space Grotesk (display) + Inter (body), replacing Roboto and Roboto Condensed on the website. The website changes visibly, so it gets its own Stage 1c after the zero-change token extraction.
 - Total effort: about 50 to 58 h for website + docs + storefront; about 3 h per additional project afterwards.
+
+## 0.1 Owner decision, 2026-11-30: the brand fonts are Space Grotesk and Inter
+
+Owner spec (pasted): display = Space Grotesk 500/600/700 (`@fontsource/space-grotesk`, variable: `@fontsource-variable/space-grotesk`), body = Inter 400/500/600/700 (`@fontsource/inter`, variable: `@fontsource-variable/inter`), both with a `sans-serif` fallback. This answers open question 1 and replaces the default "Roboto family everywhere". It also supersedes the website's decision d36 (Roboto + Roboto Condensed). The mono face is not in the spec, so JetBrains Mono is dropped (question 2 follows: prices and labels in Inter with tabular numerals).
+
+What follows from it:
+- **The website changes visibly.** Stage 1 as written (zero visual change, Roboto kept) stays valid as Stage 1a, because it proves the token extraction without noise. The font switch becomes Stage 1c, a separate commit with before/after screenshots and the owner's eye. Never mix the two in one commit.
+- **No condensed face.** Roboto Condensed 700 sets the h1/h2 today (hero headline, section titles). Space Grotesk is wider, so headings wrap earlier: the hero copy, the 390 px headings, the nav and the Beiträge cards must be re-checked at 390/768/1440 (`ui` text-on-photo measurement, `hit`, `size`).
+- **Weights actually needed.** The website uses 400 and 700 today. Start with Inter 400, 600, 700 and Space Grotesk 600, 700 (5 files), add 500 only where a token uses it. Each file must stay inside the `size` check's font budget; the one above-the-fold preload moves to the Space Grotesk 700 file.
+- **Self-hosting stays.** `@fontsource` pinned versions, woff2 via Vite, German-only (latin) subset, no googleapis/gstatic. Prefer the static per-weight packages over the variable ones (smaller for 2 to 3 weights, no axis ranges to ship); switch to the variable packages only if more than 3 weights per family end up in use.
+- **Layout shift.** The metric-matched fallbacks (`size-adjust`, ascent/descent overrides, `fonts.css`) must be rebuilt for both new families and checked with `npm run perf` (CLS 0 on home at 390 and 1440).
+- **The storefront gets closer, not further.** It already runs Inter; only Oswald (headings) becomes Space Grotesk and JetBrains Mono goes. Stage 2.3 shrinks from 5 h to about 3 h. The wireframes' Oswald headings are superseded by the "superseded by design-system/" note.
+- **Licences.** Both families are SIL OFL 1.1 (Google Fonts, `@fontsource`); to be confirmed from `node_modules` when installed, and the licence text ships next to the font files, as planned for Roboto.
+- **To verify when building, not assumed:** that Space Grotesk's Latin subset covers every German character on the site (the `size` check already fails on any page character that falls back), and its OpenType tabular figures (`tnum`); prices use Inter, which has `tnum`.
+
+New stage (insert after Stage 1b):
+
+| # | Task | Acceptance | h |
+|---|---|---|---|
+| 1c.1 | Install Space Grotesk and Inter (`@fontsource`, pinned), build the German subsets, new `fonts.css`, token values `font.display`, `font.body`, rebuilt fallback metrics, one new preload, `docs/fonts.md` and decision row (supersedes d36) | no request to a third party; `size` and `net` green; font bytes within budget | 3 |
+| 1c.2 | Type scale re-tuned for the wider display face (h1, h2, h3, hero clamp, nav, buttons, cards) | no overflow or clipped heading at 390/768/1440; `ui`, `hit`, `a11y` green | 3 |
+| 1c.3 | Screenshot review 16 pages x 3 widths, owner look; `npm run perf` before/after (LCP, CLS) | LCP not worse than today (about the same transferred font bytes), CLS 0 | 3 |
+
+Effort delta: about +9 h for 1c, -2 h in Stage 2.3, so the total moves to about 59 to 65 h.
 
 ## 1. Inventory
 
@@ -202,7 +226,9 @@ Second Pages project for bike-one.org: same `design:sync` and check as the websi
 | Stage 2 storefront | 28 |
 | Stage 3 admin | 0 to 2 |
 | Stage 4 per extra project | 3 |
-| Total (stages 0 to 3 incl. docs) | about 52 to 54, up to 58 with buffer for the font switch |
+| Stage 1c font switch (new, section 0.1) | 9 |
+| Stage 2.3 shrinks by | -2 |
+| Total (stages 0 to 3 incl. docs, with 1c) | about 59 to 65 |
 
 ## 7. Risks
 
@@ -219,8 +245,8 @@ Second Pages project for bike-one.org: same `design:sync` and check as the websi
 
 ## 8. Open questions for the owner (max 8, each with a default)
 
-1. Which fonts are the brand: Roboto + Roboto Condensed (website) or Inter + Oswald + JetBrains Mono (wireframes, shop)? Default: Roboto family everywhere (already subset, metric-matched, performance-budgeted, decision d36 was the owner's); the shop follows.
-2. JetBrains Mono for prices and labels in the shop: keep as a third "data" face or drop? Default: drop, use Roboto tabular numerals (one less font file, one brand voice).
+1. ANSWERED by the owner (2026-11-30): Space Grotesk (display, 500/600/700) + Inter (body, 400/500/600/700), self-hosted via `@fontsource`. See section 0.1.
+2. JetBrains Mono for prices and labels in the shop: keep as a third "data" face or drop? The owner's spec names two fonts only. Default: drop, use Inter tabular numerals (one less font file, one brand voice).
 3. Dark mode: does BikeOne want a dark scheme at all (shop ships one now, website decided "not yet")? Default: no dark scheme for the website; keep the shop's dark values in `tokens-dark.css` as "draft", contrast-checked, until you decide; never ship it half-way on one app only without your yes.
 4. Logo masters and rules: do you have the vector originals (AI/SVG/PDF) and a brand book from whoever drew the logo? Default: use the storefront SVGs as the working master (not verified to be the original), mark clear space (height of the 1) and minimum size (20 px wordmark, red 1 alone below that) as "proposed", ask the designer to confirm; consider a short paid brand-book pass (logo, colours, photo style) only if more partners or print material appear.
 5. Tone: "du" on website and shop everywhere (the site is "du" except legal text), or "Sie" in the shop's checkout and account? Default: "du" in marketing and service, plain neutral wording without addressing the reader in checkout, legal texts only from the lawyer.
