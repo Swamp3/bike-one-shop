@@ -18,7 +18,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
   }
 
   return (
-    <div className="content-page pb-12 print:pb-0" data-testid="account-page">
+    <div className="pb-12 print:pb-0" data-testid="account-page">
       <div className="print:hidden">
         <PlpBreadcrumb items={[{ label: "Start", href: "/" }, { label: "Mein Konto" }]} />
       </div>

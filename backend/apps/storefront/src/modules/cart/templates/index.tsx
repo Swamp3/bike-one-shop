@@ -12,7 +12,7 @@ const CartTemplate = ({
   customer: HttpTypes.StoreCustomer | null
 }) => {
   return (
-    <div className="content-container py-6 md:py-8" data-testid="cart-container">
+    <div className="page-gutter py-6 md:py-8" data-testid="cart-container">
       <h1 className="m-0 mb-4">
         Warenkorb
       </h1>

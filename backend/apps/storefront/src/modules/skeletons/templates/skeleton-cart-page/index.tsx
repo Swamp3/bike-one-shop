@@ -8,7 +8,7 @@ import SkeletonOrderSummary from "@modules/skeletons/components/skeleton-order-s
 const SkeletonCartPage = () => {
   return (
     <div className="py-12">
-      <div className="content-container">
+      <div className="page-gutter">
         <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
           <div className="flex flex-col bg-white p-6 gap-y-6">
             <div className="bg-white flex items-start justify-between">

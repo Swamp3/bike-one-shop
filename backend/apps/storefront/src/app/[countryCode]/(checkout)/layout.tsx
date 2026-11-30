@@ -18,7 +18,7 @@ export default function CheckoutLayout({
   return (
     <div className="min-h-screen w-full bg-bo-bg">
       <header className="dark sticky top-0 z-40 border-b border-bo-header-line bg-bo-header text-bo-header-text">
-        <div className="site-container flex h-bo-header-h items-center gap-3">
+        <div className="page-gutter flex h-bo-header-h items-center gap-3">
           <LocalizedClientLink
             href="/"
             className="flex min-h-12 shrink-0 items-center leading-none"
@@ -68,7 +68,7 @@ export default function CheckoutLayout({
       <footer className="dark bg-bo-header text-bo-header-text">
         <nav
           aria-label="Rechtliches"
-          className="site-container flex flex-wrap gap-x-5 gap-y-2 py-4 touch:gap-y-0"
+          className="page-gutter flex flex-wrap gap-x-5 gap-y-2 py-4 touch:gap-y-0"
         >
           <a
             href={IMPRESSUM_URL}

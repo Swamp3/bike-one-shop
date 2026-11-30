@@ -28,7 +28,7 @@ export default async function OrderCompletedTemplate({
   const itemCount = order.items?.reduce((sum, i) => sum + i.quantity, 0) ?? 0
 
   return (
-    <div className="content-container max-w-[720px] py-8 md:py-12">
+    <div className="page-gutter max-w-[720px] py-8 md:py-12">
       {isOnboarding && <OnboardingCta orderId={order.id} />}
 
       <div

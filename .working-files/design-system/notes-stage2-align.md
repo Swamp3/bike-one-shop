@@ -18,7 +18,7 @@ Decisions: `design-system/docs/guidelines.md` 12a; measured differences before: 
 | Focus | global ring 3px `--focus`, offset 3px; `.dark` `--focus-on-dark`; light panels inside the dark header (`.light`: mobile menu, cart dropdown) red again | |
 | Buttons | `.btn`, `.btn--ghost`, `.dark .btn--ghost` in `globals.css` (48px, Inter 700 `--text-base`, 2px border, `--radius`); every former dark `--ink` button is the primary, outlined ones ghost; ui `Button` primary/secondary use them | no label ends with a full stop (checked) |
 | Links | `.link`: `--accent-strong`, underlined (0.15em offset), hover `--accent-strong-hover`; no more dashed or grey text links | |
-| Width | listing pages unchanged (full width, `px-4 md:px-6`); Standorte, Kontakt, legal pages, account in `.content-page` = `--container` of content plus the shop's gutter (text starts at the website's 144px at 1440) | legal pages take the website's prose (46rem, h2 `--text-10`, `--ink`) |
+| Width | one start edge (owner, variant B, after a06fcac/1ba4cac tried the website's container): `.page-gutter` = full width with the shop's gutter (1rem, from 48rem 1.5rem) for header bar (exactly `--header-h`), category bar, footer, checkout chrome and every page; nothing centred. Line lengths from the text blocks (lead 39em, prose 46rem). Measured logo = first category text = h1/breadcrumb = footer column x (24 from 768px, 16 below) on 10 pages at 1440/1024/768/390: `backend/apps/storefront/review/align/round3/start-edge-table.txt` | legal pages take the website's prose (46rem, h2 `--text-10`, `--ink`) |
 | Check | `scripts/design.mjs` ratchets `fontSize` (`text-[..px]`, `txt-*`, CSS `font-size` numbers), `radius` (`rounded-[..]`, CSS `border-radius` numbers), `chWidth` (`60ch`); baseline 0 for all three; self-check cases in `check-design.mjs` | red proof: one `text-[12.5px] rounded-[7px] max-w-[60ch]` line fails with 3 counts + 3 "most" lines |
 | Touch | 44px: header icon buttons, logo targets (48px), breadcrumbs, sort select, filter rows, swatches, cart quantity, checkout checkbox row, the closed mobile menu is `inert` | |
 
@@ -49,7 +49,7 @@ Screenshots (git-ignored): `backend/apps/storefront/review/align/before-after/` 
 - Filter price "OK": ghost button 44px high with `--space-3` padding (the 48px recipe squeezes the inputs in the 270px sidebar).
 - The small `AccountButton`/`AccountSecondaryButton` variant is 44px high.
 - The radius table puts the old 10px option cards (shipping, payment, store select) on `--radius` (8px), not `--radius-lg`.
-- Header and footer stay full width with the shop's gutter (logo at 24px), the website's sit in `--container`; no decision covers it.
+- Header and footer: full width with the shop's gutter, like every page (owner variant B); the website's sit in `--container`.
 - Cart's section labels (LIEFERART, GUTSCHEINCODE, ZWISCHENSUMME) are not headings and keep their uppercase label style.
 
 ## Open
@@ -59,5 +59,5 @@ Screenshots (git-ignored): `backend/apps/storefront/review/align/before-after/` 
   container if the owner ever wants listing pages capped.
 - The English Medusa starter free-shipping popup (`free-shipping-price-nudge`, only with a free-shipping threshold) still has its own
   black/white styles and `outline-none` on its links; not touched.
-- The product card's brand line (grey Inter uppercase) is not the website's eyebrow (Display 700 `--accent-strong`); not decided.
+- The product brand line is now the website's eyebrow (`.eyebrow`) on the product card, the product page and the cart line (a06fcac).
 - `next lint`: the same 11 older errors (global-error.tsx, cart.ts, language-select), none added.
