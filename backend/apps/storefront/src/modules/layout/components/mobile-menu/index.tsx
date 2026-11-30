@@ -54,8 +54,8 @@ const MobileMenu = ({ categories }: Props) => {
       {/* light panel inside the dark header (focus ring --focus); inert while closed, so its links are not tab stops off screen */}
       <div
         inert={!open}
-        className={`light fixed inset-y-0 left-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`light fixed inset-y-0 right-0 z-[61] flex w-[82%] max-w-[320px] flex-col bg-bo-surface text-bo-ink shadow-2xl transition-transform duration-200 ${
+          open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between border-b border-bo-header-line bg-bo-header px-4 py-3.5">

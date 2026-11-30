@@ -18,7 +18,7 @@ export default function CheckoutLayout({
   return (
     <div className="min-h-screen w-full bg-bo-bg">
       <header className="dark sticky top-0 z-40 border-b border-bo-header-line bg-bo-header text-bo-header-text">
-        <div className="site-container flex items-center gap-3 py-3">
+        <div className="site-container flex h-bo-header-h items-center gap-3">
           <LocalizedClientLink
             href="/"
             className="flex min-h-12 shrink-0 items-center leading-none"

@@ -21,9 +21,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50" data-print-chrome>
       <header className="dark border-b border-bo-header-line bg-bo-header text-bo-header-text">
-        <div className="site-container relative flex items-center gap-2.5 py-2.5 md:gap-4 md:py-3">
-          {/* Mobile only: mobile menu drawer trigger. Left untouched per scope. */}
-          <MobileMenu categories={topLevelCategories ?? null} />
+        <div className="site-container relative flex h-bo-header-h items-center gap-2.5 md:gap-4">
           <LocalizedClientLink
             href="/"
             className="flex min-h-12 shrink-0 items-center leading-none"
@@ -84,6 +82,8 @@ export default async function Nav() {
             >
               <CartButton />
             </Suspense>
+            {/* Mobile only: the menu button sits at the right end like the website's, so the logo starts at the container edge. */}
+            <MobileMenu categories={topLevelCategories ?? null} />
           </div>
         </div>
       </header>
@@ -94,17 +94,17 @@ export default async function Nav() {
           className="dark hidden border-b border-bo-header-line bg-bo-header text-bo-header-text md:block"
         >
           {/* Desktop has room for every subcategory, so each top-level group lists its children inline instead of a hover dropdown. */}
-          <ul className="site-container m-0 flex list-none flex-wrap items-center justify-center gap-x-1">
+          <ul className="site-container flex list-none flex-wrap items-center">
             {topLevelCategories.map((c, i) => (
               <li key={c.id} className="flex items-center">
                 {i > 0 && (
                   <span
                     aria-hidden="true"
-                    className="mx-4 h-4 w-px bg-bo-header-line-strong"
+                    className="mx-5 h-4 w-px bg-bo-header-line-strong"
                   />
                 )}
                 <ul className="m-0 flex list-none items-center gap-0 p-0">
-                  <li className="mx-3">
+                  <li>
                     <CategoryBarLink
                       href={`/categories/${c.handle}`}
                       className={`${CATEGORY_LINK} text-bo-header-text`}
@@ -113,7 +113,7 @@ export default async function Nav() {
                     </CategoryBarLink>
                   </li>
                   {c.category_children.map((child) => (
-                    <li key={child.id} className="mx-3">
+                    <li key={child.id} className="ml-6">
                       <CategoryBarLink
                         href={`/categories/${child.handle}`}
                         className={`${CATEGORY_LINK} text-bo-header-muted hover:text-bo-header-text aria-[current=page]:text-bo-header-text`}
