@@ -21,7 +21,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50" data-print-chrome>
       <header className="dark border-b border-bo-header-line bg-bo-header text-bo-header-text">
-        <div className="relative flex items-center gap-2.5 px-4 py-2.5 md:gap-4 md:px-6 md:py-3">
+        <div className="site-container relative flex items-center gap-2.5 py-2.5 md:gap-4 md:py-3">
           {/* Mobile only: mobile menu drawer trigger. Left untouched per scope. */}
           <MobileMenu categories={topLevelCategories ?? null} />
           <LocalizedClientLink
@@ -94,7 +94,7 @@ export default async function Nav() {
           className="dark hidden border-b border-bo-header-line bg-bo-header text-bo-header-text md:block"
         >
           {/* Desktop has room for every subcategory, so each top-level group lists its children inline instead of a hover dropdown. */}
-          <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-1 px-4">
+          <ul className="site-container m-0 flex list-none flex-wrap items-center justify-center gap-x-1">
             {topLevelCategories.map((c, i) => (
               <li key={c.id} className="flex items-center">
                 {i > 0 && (

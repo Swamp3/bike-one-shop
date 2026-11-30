@@ -46,7 +46,7 @@ export default async function Footer() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-x-6 gap-y-8 px-4 pt-bo-7 sm:grid-cols-2 md:px-6 small:grid-cols-4">
+      <div className="site-container grid grid-cols-1 gap-x-6 gap-y-8 pt-bo-7 sm:grid-cols-2 small:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <h2 className="col-title">
             Standorte
@@ -175,7 +175,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="mt-bo-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-bo-header-line px-4 py-4 text-bo-2 text-bo-header-muted md:px-6">
+      <div className="mt-bo-6 flex flex-wrap items-center gap-x-4 gap-y-2 site-container border-t border-bo-header-line py-4 text-bo-2 text-bo-header-muted">
         <span className="tabular-nums">
           © {new Date().getFullYear()} {COMPANY.name}
         </span>

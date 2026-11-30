@@ -109,7 +109,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {brand && (
-          <div className="tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+          <div className="eyebrow">
             {brand}
           </div>
         )}

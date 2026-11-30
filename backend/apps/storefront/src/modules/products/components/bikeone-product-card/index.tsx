@@ -89,7 +89,7 @@ export default function BikeOneProductCard({
             </ul>
           )}
         </div>
-        <div className="h-[15px] truncate tabular-nums text-bo-1 uppercase leading-[15px] tracking-wide text-bo-ink-faint">
+        <div className="eyebrow h-[15px] truncate leading-[15px]">
           {product.collection?.title}
         </div>
         <p className="m-0 line-clamp-2 min-h-[2.5em] font-heading text-bo-base font-bold leading-tight md:text-bo-8">
