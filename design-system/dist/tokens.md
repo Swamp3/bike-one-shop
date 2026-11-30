@@ -26,13 +26,19 @@
 | `--header-line` | `#333333` | same | hairlines on the dark chrome |
 | `--header-text` | `#ffffff` | same | text on the dark chrome |
 | `--header-muted` | `#c2c2c2` | same | secondary text on the dark chrome |
+| `--header-line-strong` | `#6b6b6b` | same | border of a control on the dark chrome (menu button, ghost button): 3:1 against header-bg |
+| `--focus-on-dark` | `#ffffff` | same | focus ring on the dark chrome and the hero |
+| `--header-hover` | `rgb(255 255 255 / 0.102)` | same | hover fill of a ghost button on the dark chrome (white at 10 %) |
+| `--header-outline` | `rgb(255 255 255 / 0.502)` | same | outline of a control over a photo (white at 50 %) |
 
 ### font
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--font-body` | `'Roboto', 'Roboto Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif` | same |  |
-| `--font-head` | `'Roboto Condensed', 'Roboto Condensed Fallback', 'Arial Narrow', Arial, sans-serif` | same |  |
+| `--font-display` | `'Space Grotesk', sans-serif` | same | headings, eyebrows, nav (Space Grotesk 600 and 700); metric-matched fallback stack follows in Stage 1c |
+| `--font-body` | `'Inter', sans-serif` | same | running text, buttons, forms (Inter 400, 600 and 700); metric-matched fallback stack follows in Stage 1c |
+| `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | same | a slot, not a loaded face: system monospace, used nowhere yet (how to retrofit JetBrains Mono: README) |
+| `--font-numeric` | `tabular-nums` | same | font-variant-numeric for prices and tables: font-variant-numeric: var(--font-numeric); unused yet |
 
 ### size
 
@@ -48,8 +54,57 @@
 | `--space-8` | `4.5rem` | same |  |
 | `--radius` | `0.5rem` | same |  |
 | `--radius-lg` | `1rem` | same |  |
+| `--radius-pill` | `999px` | same | pills (brand list, round buttons) |
 | `--container` | `72rem` | same |  |
 | `--header-h` | `4rem` | same |  |
+
+### scrim
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--scrim-12` | `rgb(18 18 18 / 0.122)` | same | shade over a photo (header-bg colour): the ladder is named by opacity in percent; the alphas are the old hex alphas written with 3 decimals, so the 8-bit value is unchanged |
+| `--scrim-20` | `rgb(18 18 18 / 0.2)` | same |  |
+| `--scrim-31` | `rgb(18 18 18 / 0.314)` | same |  |
+| `--scrim-70` | `rgb(18 18 18 / 0.702)` | same |  |
+| `--scrim-73` | `rgb(18 18 18 / 0.733)` | same |  |
+| `--scrim-85` | `rgb(18 18 18 / 0.851)` | same |  |
+| `--scrim-90` | `rgb(18 18 18 / 0.902)` | same |  |
+| `--scrim-94` | `rgb(18 18 18 / 0.941)` | same |  |
+
+### text
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--text-1` | `0.85rem` | same | one step per font size the website uses today; Stage 1b consolidates them |
+| `--text-2` | `0.9rem` | same |  |
+| `--text-3` | `0.95rem` | same |  |
+| `--text-4` | `1.05rem` | same |  |
+| `--text-5` | `1.075rem` | same |  |
+| `--text-6` | `1.1rem` | same |  |
+| `--text-7` | `1.15rem` | same |  |
+| `--text-8` | `1.25rem` | same |  |
+| `--text-9` | `1.35rem` | same |  |
+| `--text-10` | `1.5rem` | same |  |
+| `--text-11` | `1.6rem` | same |  |
+| `--text-base` | `1rem` | same | body size |
+| `--text-h1` | `clamp(2rem, 1.2rem + 3.6vw, 3.5rem)` | same | h1 |
+| `--text-h2` | `clamp(1.6rem, 1.1rem + 2vw, 2.4rem)` | same | h2 |
+
+### z
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--z-under` | `-2` | same | photo and film behind the copy |
+| `--z-shade` | `-1` | same | scrim between photo and copy |
+| `--z-raised` | `2` | same | a control on top of the hero (pause button) |
+| `--z-header` | `50` | same | sticky header |
+| `--z-skip` | `100` | same | skip link |
+
+### motion
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--motion-slow` | `0.6s` | same | fade of the hero film |
 
 ## Contrast pairs (pairs.json, checked in both schemes)
 
@@ -81,4 +136,4 @@
 | `--header-muted` on `--header-surface` | 4.5:1 | menu hover | 9.36 | 9.36 |
 | `--header-text` on `--header-bg` | 3:1 | focus ring on dark surfaces (white) | 18.73 | 18.73 |
 | `--accent` on `--header-bg` | 3:1 | current page bar in the menu | 4.49 | 4.49 |
-| `#6b6b6b` on `--header-bg` | 3:1 | menu button border and ghost button border on dark | 3.52 | 3.52 |
+| `--header-line-strong` on `--header-bg` | 3:1 | menu button border and ghost button border on dark | 3.52 | 3.52 |

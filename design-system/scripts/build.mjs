@@ -1,8 +1,10 @@
-// Writes dist/ from tokens/tokens.json: tokens.css, tokens-dark.css, tokens.mjs, tailwind-preset.{cjs,mjs}, tokens.md.
+// Writes dist/ from tokens/tokens.json: tokens.css, tokens-dark.css, tokens.mjs, tailwind-preset.{cjs,mjs}, tokens.md, fonts.css, index.html
+// (the specimen page) and copies the woff2 files and their licences from node_modules into dist/fonts/.
 // `node scripts/build.mjs` writes; `render(source, pairs)` is pure (check.mjs and the tests call it).
 import fs from 'node:fs';
 import path from 'node:path';
 import { evaluatePairs, flatten, isMain, readJson, ROOT, scheme } from './lib.mjs';
+import { FONTS, fontFile, fontsCss, page } from './specimen.mjs';
 
 const banner = (v, what) => `GENERATED from design-system v${v} (tokens/tokens.json) by scripts/build.mjs${what}. Do not edit: change the source, then run \`npm run build\` in design-system/ and \`design:sync\` in the app.`;
 const block = (list, indent, line) => list.map(line).join('\n').replace(/^/gm, indent);
@@ -22,7 +24,7 @@ export function render(source, pairs) {
     'tokens.css': css, 'tokens-dark.css': darkCss, 'tokens.mjs': mjs,
     'tailwind-preset.cjs': `${tw}module.exports = ${JSON.stringify(preset, null, 2)};\n`,
     'tailwind-preset.mjs': `${tw}export default ${JSON.stringify(preset, null, 2)};\n`,
-    'tokens.md': markdown(source, list, pairs),
+    'tokens.md': markdown(source, list, pairs), 'fonts.css': fontsCss(banner(v, '')), 'index.html': page(source, list, pairs),
   };
 }
 
@@ -49,9 +51,20 @@ function markdown(source, list, pairs) {
   return `<!-- ${banner(source.version, '')} -->\n# Token reference (v${source.version})\n\n${tables.join('\n')}\n## Contrast pairs (pairs.json, checked in both schemes)\n\n| Pair | Minimum | Use | Light | Dark |\n| --- | --- | --- | --- | --- |\n${pairRows.join('\n')}\n`;
 }
 
+/** The font files dist/fonts/ must hold: { name in dist/fonts, path of the source in node_modules }. */
+export const fontSources = () => FONTS.flatMap((f) => [
+  ...f.weights.map((w) => ({ name: fontFile(f.pkg, w), from: `node_modules/@fontsource/${f.pkg}/files/${fontFile(f.pkg, w)}` })),
+  { name: `LICENSE-${f.pkg}.txt`, from: `node_modules/@fontsource/${f.pkg}/LICENSE` },
+]);
+
 if (isMain(import.meta.url)) {
-  const out = render(readJson('tokens/tokens.json'), readJson('pairs.json'));
-  fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
+  const source = readJson('tokens/tokens.json');
+  const out = render(source, readJson('pairs.json'));
+  fs.mkdirSync(path.join(ROOT, 'dist/fonts'), { recursive: true });
   for (const [name, text] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, 'dist', name), text);
-  console.log(`design-system: wrote ${Object.keys(out).length} files to dist/ (v${readJson('tokens/tokens.json').version})`);
+  for (const { name, from } of fontSources()) {
+    if (!fs.existsSync(path.join(ROOT, from))) { console.error(`design-system: ${from} is missing: run npm install in design-system/ (the fonts are devDependencies)`); process.exit(2); }
+    fs.copyFileSync(path.join(ROOT, from), path.join(ROOT, 'dist/fonts', name));
+  }
+  console.log(`design-system: wrote ${Object.keys(out).length} files and ${fontSources().length} font files to dist/ (v${source.version})`);
 }

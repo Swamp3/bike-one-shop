@@ -25,5 +25,5 @@
   {"fg":"--header-muted","bg":"--header-surface","min":4.5,"use":"menu hover"},
   {"fg":"--header-text","bg":"--header-bg","min":3,"use":"focus ring on dark surfaces (white)"},
   {"fg":"--accent","bg":"--header-bg","min":3,"use":"current page bar in the menu"},
-  {"fg":"#6b6b6b","bg":"--header-bg","min":3,"use":"menu button border and ghost button border on dark"}
+  {"fg":"--header-line-strong","bg":"--header-bg","min":3,"use":"menu button border and ghost button border on dark"}
 ]

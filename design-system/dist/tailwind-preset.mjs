@@ -25,15 +25,33 @@ export default {
           "header-surface": "var(--header-surface)",
           "header-line": "var(--header-line)",
           "header-text": "var(--header-text)",
-          "header-muted": "var(--header-muted)"
+          "header-muted": "var(--header-muted)",
+          "header-line-strong": "var(--header-line-strong)",
+          "focus-on-dark": "var(--focus-on-dark)",
+          "header-hover": "var(--header-hover)",
+          "header-outline": "var(--header-outline)",
+          "scrim-12": "var(--scrim-12)",
+          "scrim-20": "var(--scrim-20)",
+          "scrim-31": "var(--scrim-31)",
+          "scrim-70": "var(--scrim-70)",
+          "scrim-73": "var(--scrim-73)",
+          "scrim-85": "var(--scrim-85)",
+          "scrim-90": "var(--scrim-90)",
+          "scrim-94": "var(--scrim-94)"
         }
       },
       "fontFamily": {
+        "bo-display": [
+          "var(--font-display)"
+        ],
         "bo-body": [
           "var(--font-body)"
         ],
-        "bo-head": [
-          "var(--font-head)"
+        "bo-mono": [
+          "var(--font-mono)"
+        ],
+        "bo-numeric": [
+          "var(--font-numeric)"
         ]
       },
       "spacing": {
@@ -48,13 +66,40 @@ export default {
       },
       "borderRadius": {
         "bo-radius": "var(--radius)",
-        "bo-radius-lg": "var(--radius-lg)"
+        "bo-radius-lg": "var(--radius-lg)",
+        "bo-radius-pill": "var(--radius-pill)"
       },
       "maxWidth": {
         "bo-container": "var(--container)"
       },
       "height": {
         "bo-header-h": "var(--header-h)"
+      },
+      "fontSize": {
+        "bo-1": "var(--text-1)",
+        "bo-2": "var(--text-2)",
+        "bo-3": "var(--text-3)",
+        "bo-4": "var(--text-4)",
+        "bo-5": "var(--text-5)",
+        "bo-6": "var(--text-6)",
+        "bo-7": "var(--text-7)",
+        "bo-8": "var(--text-8)",
+        "bo-9": "var(--text-9)",
+        "bo-10": "var(--text-10)",
+        "bo-11": "var(--text-11)",
+        "bo-base": "var(--text-base)",
+        "bo-h1": "var(--text-h1)",
+        "bo-h2": "var(--text-h2)"
+      },
+      "zIndex": {
+        "bo-under": "var(--z-under)",
+        "bo-shade": "var(--z-shade)",
+        "bo-raised": "var(--z-raised)",
+        "bo-header": "var(--z-header)",
+        "bo-skip": "var(--z-skip)"
+      },
+      "transitionDuration": {
+        "bo-slow": "var(--motion-slow)"
       }
     }
   }

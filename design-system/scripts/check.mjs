@@ -2,7 +2,7 @@
 // (text 4.5:1, controls and the focus ring 3:1, as each pair says), and every dark value is a colour. No dependency.
 import fs from 'node:fs';
 import path from 'node:path';
-import { render } from './build.mjs';
+import { fontSources, render } from './build.mjs';
 import { evaluatePairs, flatten, isHex, isMain, readJson, ROOT, scheme } from './lib.mjs';
 
 /** Problems of one tokens.json and pairs.json against the files in `dist` ({ name: text }); [] when all is well. */
@@ -20,9 +20,14 @@ export function problemsOf(source, pairs, dist) {
 
 if (isMain(import.meta.url)) {
   const source = readJson('tokens/tokens.json'), pairs = readJson('pairs.json');
-  const dist = Object.fromEntries(['tokens.css', 'tokens-dark.css', 'tokens.mjs', 'tailwind-preset.cjs', 'tailwind-preset.mjs', 'tokens.md']
+  const dist = Object.fromEntries(Object.keys(render(source, pairs))
     .flatMap((n) => { const f = path.join(ROOT, 'dist', n); return fs.existsSync(f) ? [[n, fs.readFileSync(f, 'utf8')]] : []; }));
   const problems = problemsOf(source, pairs, dist);
+  for (const { name, from } of fontSources()) { // the font files: present, and equal to node_modules when that is installed
+    const have = path.join(ROOT, 'dist/fonts', name), src = path.join(ROOT, from);
+    if (!fs.existsSync(have)) problems.push(`dist/fonts/${name} is missing: run npm run build`);
+    else if (fs.existsSync(src) && !fs.readFileSync(have).equals(fs.readFileSync(src))) problems.push(`dist/fonts/${name} differs from ${from}: run npm run build`);
+  }
   for (const p of problems) console.error(`  ${p}`);
   console.log(problems.length ? `design-system check: FAILED (${problems.length})` : `design-system check: ok (v${source.version}, ${pairs.length} pairs x 2 schemes)`);
   process.exit(problems.length ? 1 : 0);

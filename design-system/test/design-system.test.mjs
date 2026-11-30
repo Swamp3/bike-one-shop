@@ -79,3 +79,18 @@ test('sync: copies, reports a difference, --check writes nothing', () => {
     assert.throws(() => sync('storefront', { root }), /unknown app/);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+test('render: fonts.css has one face per weight pointing into fonts/, the specimen page names the fonts and escapes values', () => {
+  const out = render({ ...source, font: { ...source.font, body: { $value: "'Inter', <b>" } } }, pairs);
+  assert.equal((out['fonts.css'].match(/@font-face/g) ?? []).length, 5);
+  assert.match(out['fonts.css'], /font-family: 'Space Grotesk'; .*font-weight: 700; src: url\(\.\/fonts\/space-grotesk-latin-700-normal\.woff2\) format\('woff2'\)/);
+  assert.match(out['index.html'], /<link rel="stylesheet" href="fonts\.css">/);
+  assert.match(out['index.html'], /&lt;b>/);
+  assert.doesNotMatch(out['index.html'], /https?:\/\//);
+});
+
+test('every font file named by the build exists in dist/fonts (and carries its licence)', async () => {
+  const { fontSources } = await import('../scripts/build.mjs');
+  for (const { name } of fontSources()) assert.ok(fs.existsSync(path.join(import.meta.dirname, '../dist/fonts', name)), name);
+  assert.match(fs.readFileSync(path.join(import.meta.dirname, '../dist/fonts/LICENSE-inter.txt'), 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
+});
