@@ -1,6 +1,6 @@
 # Stage 2 notes (design system, the shop adopts it)
 
-Branch `website-import`, not pushed. Commits 82fe9ec (2.1, 2.2), 8ce880f (2.3, 2.5), 7ae56c7 (2.6), then the docs commit. design-system 1.2.0. Task 2.4 (type scale, radius) not done.
+Branch `website-import`, not pushed. Commits 82fe9ec (2.1, 2.2), 8ce880f (2.3, 2.5), 7ae56c7 (2.6), then the docs commit. design-system 1.2.0. Task 2.4 (type scale, radius) done with the owner's alignment decisions: `notes-stage2-align.md`.
 
 ## What was done
 

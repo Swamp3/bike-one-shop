@@ -1711,8 +1711,16 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   desktop header (left of search) and at the top of the mobile menu, the website host in the
   footer's bottom row, all `WEBSITE_URL` (`NEXT_PUBLIC_SITE_ENV`). `npm run links` checks them on
   a running shop (dev and prod origin verified 2026-11-30).
-- Open: 2.4 (type scale and radius ratchet), the owner's look at `backend/apps/storefront/review/design-stage2/`
-  (git-ignored), and `next lint`'s 11 older errors (untouched files).
+- Aligned with the website (2026-11-30, owner decisions in `design-system/docs/guidelines.md` 12a; notes
+  `.working-files/design-system/notes-stage2-align.md`; this closes 2.4): Tailwind `text-*`/`rounded-*` map onto
+  the `--text-*`/`--radius*` tokens, body `--text-base`, nothing below `--text-1`; headings Space Grotesk 700 by
+  role (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, card titles `--text-8`), no weight 500; dark footer and
+  category bar; `.btn`/`.btn--ghost`/`.link` recipes; content pages in `--container`, listing pages full width;
+  global focus ring; 44px touch targets. `scripts/design.mjs` ratchets font sizes, radii and `ch` widths too
+  (334 / 46 / 7 before, all 0). axe contrast 0 on 18 views. Screenshots `backend/apps/storefront/review/align/`.
+- Open: the owner's look at `review/align/` and `review/design-stage2/` (git-ignored), proposed tokens
+  (`--radius-sm`, `--shadow-overlay`, z steps for drawers) in the align notes, and `next lint`'s 11 older errors
+  (untouched files).
 
 ### Task 19 — One source for store and company facts (`business-data/`)
 
