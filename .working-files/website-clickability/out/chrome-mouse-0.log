@@ -1,0 +1,21 @@
+chrome mouse 1440 /
+chrome mouse 1440 /datenschutz/
+chrome mouse 1440 /impressum/
+chrome mouse 1440 /so-erkennst-du-fruehzeitig-fahrrad-ermuedungserscheinungen-und-wie-bikeone-vorbeugt/
+chrome mouse 1440 /termin-buchen-osnabrueck/
+chrome mouse 1440 /wann-sich-ein-professioneller-fahrradservice-wirklich-lohnt-und-woran-du-ihn-erkennst/
+chrome mouse 390 /
+chrome mouse 390 /datenschutz/
+chrome mouse 390 /impressum/
+chrome mouse 390 /so-erkennst-du-fruehzeitig-fahrrad-ermuedungserscheinungen-und-wie-bikeone-vorbeugt/
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at act (/Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:119:77)
+    at async file:///Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:155:25 {
+  log: []
+}
+
+Node.js v22.23.4

@@ -1,0 +1,21 @@
+chrome mouse 1440 /blog/
+chrome mouse 1440 /fahrrad-leasing-die-smarte-alternative-zum-autopendeln-und-warum-es-sich-jetzt-mehr-denn-je-lohnt/
+chrome mouse 1440 /sicherheit-auf-zwei-raedern-so-faehrst-du-entspannt-und-geschuetzt-durch-den-stadtverkehr/
+chrome mouse 1440 /termin-buchen-oldenburg/
+chrome mouse 1440 /ueber-uns/
+chrome mouse 390 /blog/
+chrome mouse 390 /fahrrad-leasing-die-smarte-alternative-zum-autopendeln-und-warum-es-sich-jetzt-mehr-denn-je-lohnt/
+chrome mouse 390 /sicherheit-auf-zwei-raedern-so-faehrst-du-entspannt-und-geschuetzt-durch-den-stadtverkehr/
+chrome mouse 390 /termin-buchen-oldenburg/
+chrome mouse 390 /ueber-uns/
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at act (/Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:116:14)
+    at async file:///Users/timo.alts/dev/bike-one-shop/.working-files/website-clickability/audit.mjs:155:25 {
+  log: []
+}
+
+Node.js v22.23.4

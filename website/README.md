@@ -12,7 +12,7 @@ Requires Node 22.23.4 or newer (`nvm use`), then `npm install`.
 | `npm run preview` | Serve `dist/` with Astro's preview server |
 | `npm run review:serve` | Serve `dist/` on :4321 with `_redirects` applied (the browser checks need it: `node scripts/review-serve.mjs --background`) |
 | `npm test` | Unit tests under `test/` (needs a build for the page tests) |
-| `npm run verify` | The ten checks `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds` on `dist/` (about 3 minutes); each runs alone as `npm run <name>` |
+| `npm run verify` | The eleven checks `redirects`, `links`, `seo`, `wp`, `headers`, `size`, `a11y`, `ui`, `net`, `embeds`, `hit` on `dist/` (about 3 minutes); each runs alone as `npm run <name>` |
 | `npm run verify:release` | The same checks for the indexable launch build (`PUBLIC_INDEXABLE=true npm run build` first) |
 | `npm run perf` | LCP, CLS, requests and bytes per page from the review server (`--throttle fast4g\|slow4g`, `--browsers chrome,webkit`) |
 | `npm run screens` | Full-page screenshots of every page at 390, 768 and 1440 px into `review/` (git-ignored) |

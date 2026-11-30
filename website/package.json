@@ -24,6 +24,7 @@
     "headers": "node tools/checks/headers.mjs",
     "ui": "node tools/checks/ui.mjs",
     "embeds": "node tools/checks/embeds.mjs",
+    "hit": "node tools/checks/hit.mjs",
     "perf": "node tools/perf.mjs",
     "screens": "node tools/screens.mjs",
     "a11y": "node tools/checks/a11y.mjs",
