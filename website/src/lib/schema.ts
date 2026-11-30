@@ -1,5 +1,5 @@
 // JSON-LD builders. Every value comes from the content collections or the captured footer/Impressum text:
-// no geo coordinates, ratings, price ranges or invented hours (plan: SEO).
+// no ratings, price ranges or invented hours (plan: SEO). geo comes from the stores' lat/lng (decision d102).
 import { berlinIso, INFO_EMAIL, LEGAL_NAME, SITE_NAME, TAGLINE } from './site.mjs';
 import type { Store } from './stores';
 
@@ -23,6 +23,7 @@ export function storeNode(origin: string, store: Store): Json {
       addressLocality: d.city,
       addressCountry: 'DE',
     },
+    geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng },
     telephone: d.phoneTel,
     email: d.email,
     openingHoursSpecification: d.hours.map((h) => ({

@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StoreCard from '../components/StoreCard.astro';
+import StoresMap from '../components/StoresMap.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getStores } from '../lib/stores';
 import { breadcrumbNode, storeNode } from '../lib/schema';
@@ -33,8 +34,9 @@ const nodes = [...stores.map((s) => storeNode(origin, s)), breadcrumbNode(origin
       <Breadcrumbs crumbs={crumbs} />
       <h2 id="stores-title">Standorte &amp; Öffnungszeiten</h2>
       <div class="store-grid">
-        {stores.map((s) => <StoreCard store={s} map />)}
+        {stores.map((s) => <StoreCard store={s} onMap />)}
       </div>
+      <StoresMap stores={stores} />
     </div>
   </section>
 

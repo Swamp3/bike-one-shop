@@ -18,7 +18,9 @@ const stores = defineCollection({
     email: z.string().email(),
     bookingPath: z.string().startsWith('/').endsWith('/'),
     bookingUrl: z.string().url().startsWith('https://www.etermin.net/'),
-    mapQuery: z.string(),
+    // WGS84, 5 decimals (about 1 m): one Nominatim lookup of the address, decision d102
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
     hours: z.array(z.object({
       label: z.string(),
       short: z.string(),

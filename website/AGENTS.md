@@ -18,7 +18,9 @@ Start with `README.md` (commands), `docs/redesign.md` (why the site is built thi
   booking pages), `feed/index.xml.js` (RSS), `robots.txt.js`. Tokens, base styles and fonts: `src/styles/` and `src/assets/brand-fonts/` (`tokens.css`, `tokens.mjs`, `fonts.css` and the font files there are synced copies of the design system, see below). Photos: `src/assets/photos/`
   (`astro:assets`, AVIF and WebP).
 - Content collections (`src/content.config.ts`): `stores`, `brands`, `legal` (Impressum and Datenschutz, the old site's text unchanged), `blog` (five posts).
-- Third-party content (etermin.net booking, Google Maps, the JobRad calculator) only loads behind the click-to-load `components/Embed.astro`.
+- Third-party content (etermin.net booking, the JobRad calculator) only loads behind the click-to-load `components/Embed.astro`; the one store map on Ueber uns
+  (`components/StoresMap.astro`, d102) loads Leaflet (pinned npm dependency, bundled, a dynamic import) and the OpenStreetMap tiles only after its own "Karte laden" click.
+  Store cards link Google Maps and Apple Maps routes and OpenStreetMap as plain links.
 - The home hero plays a short silent film (decision d83, `docs/hero-video.md`): its poster is the film's first frame (`HeroPoster.astro`, a portrait crop
   below 48rem), `HeroVideo.astro` sets the `src` and plays only after the load event and an idle moment, with the hero in view, on a screen of at least
   48rem with a mouse, without reduced motion, Save-Data or a metered or slow connection; a pause button stays. Files: `public/hero.webm` (AV1) and
@@ -45,22 +47,23 @@ npm test
   - `ui` (Chrome; the focus walk and Enter on the hero button also in WebKit with Option+Tab, d93): focus rings, 44 px targets at 390, menu with the keyboard, reduced motion, the hero film's pause button with the keyboard, the
     poster against the film's first frame (at most 6 of 255), white text on the photos (pixel measurement of the hero poster, frames of the film
     and the Ueber uns banner), no horizontal scrolling.
-  - `size`: budgets, image, preload (one per AVIF `<source>`) and font rules (and that no page character falls back from the German font subset: every character of its range is mapped by each subset file, read from the woff2) on
+  - `size`: budgets (the lazily loaded Leaflet JS and CSS of the store map have their own, outside every page's), image, preload (one per AVIF `<source>`) and font rules (and that no page character falls back from the German font subset: every character of its range is mapped by each subset file, read from the woff2) on
     every page; video: only the home hero's, each file at most 1.0 MiB, the mp4 H.264 faststart without audio, no audio anywhere.
   - `headers`: `_headers`, `_redirects` limits, mixed content. `wp`: no trace of the old site's platform in `dist/` or `src/` (no allowlist; redirect
     sources and `docs/` are not scanned).
   - `net` loads every page in Chrome and WebKit at 1440 and 390 wide against the review server, applies the CSP of `dist/_headers`, fails on any
-    non-local request, any static file fetched twice, any console or page error, any video request outside the home hero's rules (none before
+    non-local request, any lazily loaded file (the Leaflet chunk), any static file fetched twice, any console or page error, any video request outside the home hero's rules (none before
     the load event, none at 390, with reduced motion, a touch screen, Save-Data, cellular, 3g or 2g; exactly one, at most 1 MiB, otherwise), and that
     Chrome parses the speculation rules and prefetches a menu link on pointer down.
   - `embeds` clicks, Enter-presses and Space-presses every click-to-load embed under the CSP with every foreign request aborted (never register a
-    route after `abortForeign`: Playwright asks the newest route first). Never contact an embed host or the old site from a script or a browser.
+    route after `abortForeign`: Playwright asks the newest route first); the store map also by tap at 390, with reduced motion and from the store cards
+    (no request before "Karte laden", markers, popups, centring, "Reset"; tiles aborted). Never contact an embed host, tile.openstreetmap.org or the old site from a script or a browser.
   - `design` (pure node, about 1 s, no build needed; d99, d100): `src/styles/tokens.css` and `tokens.mjs`, `src/assets/brand-fonts/fonts.css` and every file of `brand-fonts/fonts/` byte-equal to `design-system/dist` (no other file there), no colour literal (`#hex`, `rgb()`, `hsl()`, named colour), no raw `font-size` or `font` size and no font family that is not a font token in `src/**/*.{astro,css,ts}` outside the synced files, every `var(--x)` is a token, no custom property defined anywhere outside `tokens.css`. No allowlist; the helpers are in `tools/lib/design.mjs` (`test/design.test.mjs`).
   - `hit` (Chrome and WebKit, 1440 and 390, about 25 s): every visible link, button, summary and form control of the 16 pages is the top-most element at the
     centre of its first box (`elementFromPoint`; the menu opened at 390, the hero film playing once), and the primary calls to action (home hero, header and
     footer "Termin buchen" and "Shop") really navigate when clicked (1440) or tapped (390). A photo or shade on top of a control passes every other check, since
-    Tab, Enter and `focus()` ignore it, and fails here (d91). `mailto:` and `tel:` links are only hit-tested and their href validated, **never clicked** (they
-    open a mail client or the phone); the shop link is asserted as one navigation request to `SHOP_URL`, aborted by the check, as is every other non-local request.
+    Tab, Enter and `focus()` ignore it, and fails here (d91). `mailto:`, `tel:` and the Google Maps and Apple Maps route links are only hit-tested and their href validated, **never clicked** (they
+    open a mail client, the phone or a maps app); the shop link is asserted as one navigation request to `SHOP_URL`, aborted by the check, as is every other non-local request.
 - Playwright is not an npm dependency: the checks import it from `PLAYWRIGHT_MODULE` or `/Users/timo.alts/dev/astro-conversion-kit/node_modules/playwright`
   (system Chrome and WebKit).
 - Measuring, not gating: `npm run perf` (LCP element and time, CLS, requests, bytes; `--throttle fast4g|slow4g`, `--browsers chrome,webkit`) and
@@ -81,7 +84,7 @@ npm test
 
 ## Hosting
 - Target: Cloudflare Pages, static output. Headers in `public/_headers` (one `/*` rule: security headers, a CSP without third parties, `frame-src`
-  only the three embed hosts, and the `Speculation-Rules` header that names `/speculation-rules.json`; cache rules for `/_astro/*`, the icons, the film files and the rules
+  only the two embed hosts, `img-src` adds tile.openstreetmap.org, and the `Speculation-Rules` header that names `/speculation-rules.json`; cache rules for `/_astro/*`, the icons, the film files and the rules
   file). Launch steps: `docs/LAUNCH.md`.
 
 ## Files

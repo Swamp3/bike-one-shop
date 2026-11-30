@@ -1,0 +1,83 @@
+---
+// One map with every store, behind a click like Embed.astro (same consent sentence): Leaflet, its CSS and the OpenStreetMap
+// tiles load only after the click (src/lib/stores-map.mjs, a dynamic import). Each store's popup is a <template> here.
+// Store cards with onMap ask the map for their store ("Auf der Karte zeigen"); before the load that only leads to the gate.
+import type { Store } from '../lib/stores';
+import { appleRouteUrl, googleRouteUrl, storeAddress } from '../lib/maps.mjs';
+interface Props { stores: Store[] }
+const { stores } = Astro.props;
+---
+<div class="map" data-map>
+  <div class="canvas" data-map-canvas role="region" aria-label="Karte mit den BikeOne-Standorten"></div>
+  <div class="gate">
+    <p>Die Karte wird von OpenStreetMap bereitgestellt. Beim Laden verbindet sich dein Browser mit OpenStreetMap und deine IP-Adresse wird übertragen.</p>
+    <button type="button" class="btn btn--ghost" data-map-load>Karte laden</button>
+  </div>
+  {stores.map(({ id, data: d }) => (
+    <template data-store={id} data-lat={d.lat} data-lng={d.lng} data-title={`BikeOne ${d.name}`}>
+      <div class="pop">
+        <p class="pop-name">BikeOne {d.name}</p>
+        <p>{d.street}<br />{d.postalCode} {d.city}</p>
+        <a href={googleRouteUrl(storeAddress(d))}>Route mit Google Maps<span class="visually-hidden"> nach BikeOne {d.name}</span></a>
+        <a href={appleRouteUrl(storeAddress(d))}>Route mit Apple Maps<span class="visually-hidden"> nach BikeOne {d.name}</span></a>
+        <a href={d.bookingPath}>Termin buchen<span class="visually-hidden"> in {d.name}</span></a>
+      </div>
+    </template>
+  ))}
+</div>
+<style>
+  /* isolation: Leaflet's panes and controls use z-index 400 to 1000, they stay below the sticky header */
+  /* width 100 %: with an auto width, min-height would widen the box through the aspect ratio. min-height: a popup fits above a
+     store in the centre (popups do not pan the map, the store stays centred) */
+  .map { position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 9; min-height: 36rem; margin-top: var(--space-5); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .canvas { position: absolute; inset: 0; }
+  .gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-4); text-align: center; background: var(--surface-2); }
+  .gate p { margin: 0; max-width: 32rem; font-size: var(--text-3); color: var(--ink-muted); }
+  .map :global(.leaflet-container) { font-family: var(--font-body); font-size: var(--text-3); background: var(--surface-2); }
+  .map :global(.store-pin) { border-radius: var(--radius-pill); }
+  .map :global(.store-pin)::after { content: ''; position: absolute; inset: 0.6rem; border-radius: var(--radius-pill); background: var(--accent-strong); border: 3px solid var(--surface); }
+  .map :global(.map-all) { background: var(--surface); }
+  .map :global(.leaflet-popup-content) { margin: var(--space-3) 2.75rem var(--space-3) var(--space-4); font-size: var(--text-3); line-height: 1.4; }
+  .map :global(.leaflet-popup-content a), .map :global(.leaflet-control-attribution a) { color: var(--accent-strong); }
+  .map :global(a.leaflet-popup-close-button) { width: 2.75rem; height: 2.75rem; line-height: 2.75rem; }
+  .pop p { margin: 0 0 var(--space-2); }
+  .pop .pop-name { font-weight: 700; }
+  .pop a { display: flex; align-items: center; min-height: 2.75rem; }
+  @media (max-width: 47.99rem), (pointer: coarse) { .map :global(.leaflet-bar a) { width: 2.75rem; height: 2.75rem; line-height: 2.75rem; } }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-map]');
+  const load = box?.querySelector<HTMLButtonElement>('[data-map-load]');
+  let map: { show(id: string): void } | undefined;
+  let wanted: string | undefined; // the store a card asked for before the map was loaded: shown right after the load
+
+  load?.addEventListener('click', async () => {
+    if (!box || load.disabled) return;
+    load.disabled = true;
+    try {
+      const { mountStoresMap } = await import('../lib/stores-map.mjs');
+      map = await mountStoresMap(box);
+      if (wanted) map.show(wanted);
+    } catch {
+      load.disabled = false; // the chunk did not load (offline): the visitor can try again
+    }
+  });
+
+  // A store card asks for its store. The map is never loaded by this: before the load the visitor is taken to "Karte laden"
+  // and the store is shown once they load the map (consent stays the click on that button).
+  const showStore = (id: string) => {
+    if (!box) return;
+    box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (map) map.show(id);
+    else { wanted = id; load?.focus({ preventScroll: true }); }
+  };
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const button = target.closest<HTMLElement>('[data-show-store]');
+    if (button) { showStore(button.dataset.showStore ?? ''); return; }
+    // the card's free area does the same; its links and buttons keep their own action, and selecting text is no request
+    const card = target.closest<HTMLElement>('[data-store-card]');
+    if (!card || target.closest('a, button, input, select, textarea, summary, label, [role=button]') || getSelection()?.toString()) return;
+    showStore(card.dataset.storeCard ?? '');
+  });
+</script>

@@ -7,7 +7,8 @@ Decisions that are taken live in `docs/plan.md`; why the site looks as it does i
 
 Nothing in the legal texts is edited by an engineer without the lawyer's text; the pages render `src/content/legal/*.md` as they are.
 
-- [ ] Datenschutz names Google Maps, eTermin and the JobRad calculator as embeds, each with provider, data (the visitor's IP address and browser data go to the provider once the visitor clicks "laden") and legal basis; owner and lawyer, blocked by the legal review.
+- [ ] Datenschutz names eTermin, the JobRad calculator and the OpenStreetMap tile server as embeds, each with provider, data (the visitor's IP address and browser data go to the provider once the visitor clicks "laden") and legal basis; owner and lawyer, blocked by the legal review.
+- [ ] Datenschutz: the store map is no longer Google Maps (d102; `src/content/legal/datenschutz.md` names no map provider at all, checked 2026-11-30, so there is no Google Maps paragraph to remove). It must name the OpenStreetMap Foundation (UK, a third country: the lawyer checks the basis of the transfer) as the provider of the map tiles on Ueber uns: after the click on "Karte laden" the browser sends the IP address, browser data and the site's origin (Referer) to tile.openstreetmap.org; legal basis consent by the click or legitimate interest, the lawyer decides. Whether the plain route links to Google Maps and Apple Maps (nothing is sent before they are followed) need a sentence; owner and lawyer, blocked by the legal review. Engineers do not edit the legal text.
 - [ ] Datenschutz drops the shop-only items about payment and shipping that this site does not have (they belong to the shop's own policy); owner and lawyer.
 - [ ] Datenschutz typos "ZugriƯ" and "IPAdresse" (and the URL cut by a line break) are fixed in `src/content/legal/datenschutz.md`; engineer, as soon as the lawyer's final text exists.
 - [ ] Impressum cites the TMG and must cite the DDG (Digitale-Dienste-Gesetz, in force since May 2024), and must name both stores and the legal entity details (today it names only the Oldenburg address); owner and lawyer.
@@ -85,7 +86,8 @@ The home hero plays an 8 s showroom loop behind the headline; its first frame is
 - [ ] Firefox: Playwright's Firefox does not start on this machine (`Could not find profile folder`); run the site once in real Firefox on macOS or Windows; engineer.
 - [ ] Android Chrome (Save-Data, cellular behaviour, touch targets on a real device); engineer or owner with a phone.
 - [ ] The menu button's `aria-expanded` in Safari (native for popover invokers in Chrome, unverified in Safari); a three-line script would set it everywhere if wanted; engineer.
-- [ ] How the Google Maps embed URL (`https://www.google.com/maps?q=...&output=embed`, no API key) behaves with redirects and the CSP `frame-src` in real browsers: tested only with every foreign request aborted; engineer, after the first real click on the deployed site.
+- [ ] The store map with real tiles (d102): tested only with every request to tile.openstreetmap.org aborted, so the tile images, the Referer the server receives and the attribution over real tiles are unseen; load the map once on the deployed site (Chrome, Safari, a phone); engineer, after the first deploy.
+- [ ] The route links "Route mit Google Maps" and "Route mit Apple Maps" (d102) are never followed by any check (they can open an app): follow each once by hand on a desktop and on a phone and confirm the destination is the store; owner or engineer.
 
 ## Repository
 

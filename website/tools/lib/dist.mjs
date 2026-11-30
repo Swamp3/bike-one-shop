@@ -54,6 +54,16 @@ export function resolveBuilt(urlPath) {
   return rewrite ? resolveBuilt(rewrite.to) : null;
 }
 
+/** The JS and CSS files of dist/_astro that no page names in a <script src> or <link rel=stylesheet>: they load on demand only
+ *  (today the Leaflet chunk and stylesheet of the store map, decision d102). [{ url: '/_astro/x.js', file, bytes }] */
+export function lazyAssets() {
+  const named = new Set();
+  const isAsset = (n) => (n.tagName === 'script' && attr(n, 'src')) || (n.tagName === 'link' && attr(n, 'rel') === 'stylesheet');
+  for (const p of pages()) for (const n of find(parseHtml(p.file), isAsset)) named.add(attr(n, 'src') ?? attr(n, 'href'));
+  return fs.readdirSync(path.join(DIST, '_astro')).filter((f) => /\.(js|css)$/.test(f)).map((f) => `/_astro/${f}`).filter((url) => !named.has(url))
+    .map((url) => ({ url, file: path.join(DIST, url), bytes: fs.statSync(path.join(DIST, url)).size }));
+}
+
 // --- HTML ---
 export const parseHtml = (file) => parse(fs.readFileSync(file, 'utf8'), { sourceCodeLocationInfo: false });
 

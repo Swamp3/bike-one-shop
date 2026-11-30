@@ -20,7 +20,7 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 | Old URL(s) | New | Notes |
 |---|---|---|
 | `/` | `/` home | Hero (a showroom film behind the headline, poster = its first frame, d83): the short tagline as h1 (d88), "Termin buchen", "Zum Shop"; then, alternating light and white: Service (five blocks), Marken (the seven brand names as text), Standorte (the two stores), Beiträge (the three newest posts) (d89). Product tiles are gone. |
-| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours, click-to-load map; links to service, Beiträge (the blog) and jobs. |
+| `/ueber-uns/` | `/ueber-uns/` | Both stores with address, phone, e-mail, hours and route links (Google Maps, Apple Maps, OpenStreetMap), below them one click-to-load map of both stores (Leaflet, OpenStreetMap tiles, d102); links to service, Beiträge (the blog) and jobs. |
 | `/termin-buchen/`, `/termin-buchen-oldenburg/`, `/termin-buchen-osnabrueck/` | same URLs | Overview of both stores; the two booking pages embed etermin.net behind a click, with a plain link for visitors without JavaScript. |
 | `/blog/` and the 5 posts | same URLs and slugs; the index is labelled "Beiträge" everywhere (menu, footer, breadcrumbs, home section, 404, RSS title "BikeOne Beiträge"), the URL stays `/blog/` (d90) | Markdown collection, text word for word, `Article` data, RSS at `/feed/`. `BLOG_LABEL` in `src/lib/site.mjs` is the one source of the label; the `seo` check asserts it. |
 | `/impressum/`, `/datenschutz/` | same URLs | Text of the old site unchanged (legal review open, `TODO.md`). |
@@ -45,9 +45,9 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 - No inline styles or scripts and no `data:` assets, so the CSP stays `default-src 'self'` (d31). The menu is a popover without JavaScript (d39).
 - Images through `astro:assets` from `src/assets/photos/` (AVIF and WebP, width and height set); the LCP image is preloaded with exactly its
   srcset (d67). Home hero: an 8 s loop of the showroom film (AV1 0.49 MiB, H.264 0.67 MiB; the old 17.7 MiB file stalled and was left out, d71) that starts after the load event, with the first frame as the poster (d83, `docs/hero-video.md`); fonts are German-only subsets (d81, `docs/fonts.md`); AVIF quality 45 (d80); internal pages are prefetched on pointer down in Chromium (d82).
-- Click-to-load embeds name provider and IP transfer in the placeholder (d40, d66). The map uses the key-free Google embed URL.
+- Click-to-load embeds name provider and IP transfer in the placeholder (d40, d66). The store map on Ueber uns is Leaflet (npm, bundled, loaded on the click) with OpenStreetMap tiles behind the same kind of placeholder (d102).
 - Structured data on every page: Organization and WebSite, a BikeStore per store, Article, BreadcrumbList; no geo, rating, price range or
-  invented hours (d59, d60). Titles 30 to 60 and descriptions 70 to 160 characters, unique, from each page's own text.
+  invented hours (d59, d60); geo from the stores' coordinates (d102). Titles 30 to 60 and descriptions 70 to 160 characters, unique, from each page's own text.
 - Brand spelling: Cervélo with the accent in every label, slugs stay ASCII (d73).
 
 ## Structure
@@ -55,7 +55,7 @@ native Astro; the shop is a separate site. The plan and the notes of each stage 
 ```
 src/pages/        index, ueber-uns, service, stellenangebote, termin-buchen, blog, 404, [legal], [post], [booking], feed/index.xml.js, robots.txt.js
 src/layouts/      Base.astro
-src/components/   SEO, Header, Footer, Embed, StoreCard, ServiceBlock, PostCard, Breadcrumbs
+src/components/   SEO, Header, Footer, Embed, StoreCard, StoresMap, ServiceBlock, PostCard, Breadcrumbs
 src/content/      stores/, brands.json, legal/, blog/        (collections: src/content.config.ts)
 src/lib/          site.mjs (origin, shop URL, constants), schema.ts (JSON-LD), stores.ts, posts.ts, preload.ts
 src/styles/       tokens.css, base.css, fonts.css

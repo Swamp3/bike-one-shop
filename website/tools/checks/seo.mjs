@@ -3,9 +3,10 @@
 //        description must occur in the page's own text; one h1; lang de; canonical on the build origin; Open Graph and
 //        Twitter cards that agree with each other, with a 1200x630 image under 300 KB; a dev build is noindex everywhere,
 //        the 404 page in every build, and it has no canonical.
-//  JSON-LD: parses; only the types the capture supports (no JobPosting, ratings, geo, price ranges); the node set each
+//  JSON-LD: parses; only the types the capture supports (no JobPosting, ratings, price ranges); the node set each
 //        page type must carry; every @id reference resolves inside the page; breadcrumbs equal the visible crumbs and
-//        end at the canonical URL; Article matches h1, canonical, date and image; BikeStore matches the visible text.
+//        end at the canonical URL; Article matches h1, canonical, date and image; BikeStore matches the visible text,
+//        and its geo equals lat and lng of its src/content/stores file (decision d102).
 //  links: no vague anchor text, the same text never points at two targets on one page, every page is linked from the
 //        content (not the menu) of another page.
 //  files: robots.txt and sitemap by build mode (the sitemap lists exactly the indexable pages), RSS feed matches the posts.
@@ -16,8 +17,11 @@ import { BLOG_LABEL } from '../../src/lib/site.mjs';
 import { attr, byTag, DIST, find, isMain, nativePages, nodes as walk, ORIGIN, parseHtml, RELEASE, report, resolveBuilt, ROOT, squash, text } from '../lib/dist.mjs';
 
 const sharp = createRequire(path.join(ROOT, 'package.json'))('sharp');
-const FORBIDDEN_LD_KEYS = ['geo', 'aggregateRating', 'review', 'priceRange', 'sameAs', 'hasMap'];
+const FORBIDDEN_LD_KEYS = ['aggregateRating', 'review', 'priceRange', 'sameAs', 'hasMap'];
 const ALLOWED_LD_TYPES = new Set(['Organization', 'WebSite', 'BikeStore', 'BreadcrumbList', 'Article']);
+// the store files by id (file name), as the BikeStore @id names them (/#store-<id>)
+const STORE_DIR = path.join(ROOT, 'src/content/stores');
+const STORES = Object.fromEntries(fs.readdirSync(STORE_DIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(STORE_DIR, f), 'utf8'))]));
 const OG_MAX_BYTES = 300 * 1024;
 const VAGUE = /^(hier|hier klicken|klicken sie hier|mehr|mehr erfahren|mehr lesen|mehr dazu|weiter|weiterlesen|lesen|link|details|jetzt|zur seite|seite)$/i;
 // Words that make a claim. In a title or description each one must occur in the text of the page itself.
@@ -167,6 +171,9 @@ export async function run() {
           if (!(h.opens < h.closes)) at(`BikeStore hours ${h.opens} to ${h.closes} are not in order`);
           if (!pageText.includes(`${h.opens}–${h.closes}`)) at(`BikeStore hours ${h.opens}–${h.closes} are not in the page text`);
         }
+        const s = STORES[String(n['@id']).split('#store-')[1]];
+        if (!s) at(`BikeStore ${n['@id']} has no store file`);
+        else if (n.geo?.['@type'] !== 'GeoCoordinates' || n.geo.latitude !== s.lat || n.geo.longitude !== s.lng) at(`BikeStore geo ${JSON.stringify(n.geo)} is not ${s.lat}, ${s.lng} of its store file`);
         if (n.url !== `${ORIGIN}${/^\/termin-buchen-[a-z]+\/$/.test(page.url) ? page.url : `/termin-buchen-${a.addressLocality.toLowerCase().replace('ü', 'ue')}/`}`) at(`BikeStore url ${n.url} is not its booking page`);
       }
       if (n['@type'] === 'BreadcrumbList') {

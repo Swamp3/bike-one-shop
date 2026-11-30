@@ -9,7 +9,8 @@
   "email": "OL@bike-one.de",
   "bookingPath": "/termin-buchen-oldenburg/",
   "bookingUrl": "https://www.etermin.net/bike-one",
-  "mapQuery": "Rheinstraße 16, 26135 Oldenburg",
+  "lat": 53.13903,
+  "lng": 8.22985,
   "hours": [
     { "label": "Montag bis Freitag", "short": "Mo–Fr", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00" },
     { "label": "Samstag", "short": "Sa", "days": ["Saturday"], "opens": "10:00", "closes": "14:00" }

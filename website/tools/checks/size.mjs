@@ -7,18 +7,22 @@
 // Video (decision d83): only the home hero film. Every video file in dist/ is at most 1.0 MiB and named by the home page's <video>
 // (data-webm, data-mp4); that <video> is muted, loop, playsinline, preload=none, without autoplay, src or source children; the mp4 is
 // H.264 (avc1), faststart, without an audio track; no other page has a video, and no page has audio.
+// Lazily loaded files (lazyAssets: JS and CSS of dist/_astro that no page names, today the Leaflet chunk and stylesheet of the store map,
+// decision d102) count for no page and have their own budget: JS 160 KB, CSS 16 KB.
 // Prints the home page's static transfer budget.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { info as mp4Info } from '../mp4-info.mjs';
 import { woff2CodePoints } from '../lib/woff2-cmap.mjs';
-import { attr, byTag, DIST, find, isMain, nativePages, nodes, parseHtml, report, walk } from '../lib/dist.mjs';
+import { attr, byTag, DIST, find, isMain, lazyAssets, nativePages, nodes, parseHtml, report, walk } from '../lib/dist.mjs';
 
 const MAX_FILE = 20 * 1024 * 1024;
 const MAX_VIDEO = 1024 * 1024;
 const CSS_BUDGET = 30 * 1024;
 const JS_BUDGET = 10 * 1024;
+const LAZY_JS_BUDGET = 160 * 1024; // Leaflet 1.9.4 minified is 146 KB
+const LAZY_CSS_BUDGET = 16 * 1024;
 // The `latin` font files of @fontsource cover this range; src/assets/brand-fonts/fonts/*-de-*.woff2 are German-only subsets of them (docs/fonts.md).
 // No character a latin file covers may fall back to a system font.
 const OLD_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
@@ -140,9 +144,13 @@ export function run() {
     const have = woff2CodePoints(fs.readFileSync(f)), lacks = [...used].filter((c) => c > 32 && covered(subset, c) && !have.has(c));
     if (lacks.length) problems.push(`${path.basename(f)} has no glyph for ${lacks.map(hex).join(', ')}, which pages show (the character falls back to a system font)`);
   }
+  const lazy = lazyAssets();
+  const lazyBytes = (ext) => lazy.filter((a) => a.url.endsWith(ext)).reduce((n, a) => n + a.bytes, 0);
+  if (lazyBytes('.js') > LAZY_JS_BUDGET) problems.push(`lazily loaded JS is ${kb(lazyBytes('.js'))} (budget ${kb(LAZY_JS_BUDGET)}): ${lazy.map((a) => a.url).join(', ')}`);
+  if (lazyBytes('.css') > LAZY_CSS_BUDGET) problems.push(`lazily loaded CSS is ${kb(lazyBytes('.css'))} (budget ${kb(LAZY_CSS_BUDGET)})`);
   const outside = [...used].filter((c) => c > 32 && !covered(subset, c)).map(hex);
   const gz = (f) => zlib.gzipSync(fs.readFileSync(f)).length;
-  const note = `home: HTML ${kb(htmlBytes)} (gzip ${kb(zlib.gzipSync(fs.readFileSync(home)).length)}), CSS ${kb(cssBytes)} in ${css.length} file(s) (gzip ${kb(css.reduce((n, f) => n + gz(f), 0))}), JS ${kb(jsBytes)} in ${js.length} file(s); fonts: ${subsetFiles.size} German subset files${outside.length ? `, ${outside.join(' ')} outside the subset (system font)` : ''}`;
+  const note = `home: HTML ${kb(htmlBytes)} (gzip ${kb(zlib.gzipSync(fs.readFileSync(home)).length)}), CSS ${kb(cssBytes)} in ${css.length} file(s) (gzip ${kb(css.reduce((n, f) => n + gz(f), 0))}), JS ${kb(jsBytes)} in ${js.length} file(s); lazily loaded JS ${kb(lazyBytes('.js'))} (gzip ${kb(lazy.filter((a) => a.url.endsWith('.js')).reduce((n, a) => n + gz(a.file), 0))}), CSS ${kb(lazyBytes('.css'))} in ${lazy.length} file(s); fonts: ${subsetFiles.size} German subset files${outside.length ? `, ${outside.join(' ')} outside the subset (system font)` : ''}`;
   return { problems, note };
 }
 

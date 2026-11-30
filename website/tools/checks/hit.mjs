@@ -6,8 +6,8 @@
 //    The skip link is exempt (off screen until focused).
 //  - click test: the primary calls to action navigate when clicked (1440, mouse) or tapped (390, touch context): home hero "Termin buchen"
 //    and "Zum Shop", header "Termin buchen" and "Shop", footer "Termin buchen" and "Shop". "Shop" makes exactly one navigation request, to SHOP.
-//  - mailto: and tel: links are only hit-tested and href-validated, never clicked (they would open a mail client or the phone; the click
-//    test refuses any such href).
+//  - mailto:, tel: and the Google Maps and Apple Maps route links are only hit-tested and href-validated, never clicked (they would open a
+//    mail client, the phone or a maps app; the click test refuses any such href; decision d102).
 //  - no request leaves the machine: every non-local request is aborted by the test (its abort route is registered last) and counted; one that
 //    was not aborted fails the check.
 import { isMain, nativePages, report, SHOP } from '../lib/dist.mjs';
@@ -75,8 +75,9 @@ export async function run() {
         await page.waitForTimeout(150);
         await test(p.url);
         if (touch) { await openMenu(); await test(`${p.url} (menu open)`, '#site-nav'); }
-        if (bname === 'chrome' && !touch) { // mailto: and tel: are validated here and nowhere clicked
-          for (const href of await page.$$eval('a[href^="mailto:" i], a[href^="tel:" i]', (as) => as.map((a) => a.getAttribute('href')))) {
+        if (bname === 'chrome' && !touch) { // mailto:, tel: and maps links are validated here and nowhere clicked
+          for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')))) {
+            if (!opensApp(href)) continue;
             contacts += 1;
             const bad = contactHrefProblem(href);
             if (bad) problems.push(`${p.url}: ${bad}`);
@@ -126,7 +127,7 @@ export async function run() {
     }
     await browser.close();
   }
-  return { problems, note: `${tested} controls hit-tested on ${pages.length} pages x 1440, 390 x chrome, webkit; ${clicks} calls to action clicked or tapped; ${contacts} mailto:/tel: links validated, none clicked; ${aborted} non-local requests, all aborted` };
+  return { problems, note: `${tested} controls hit-tested on ${pages.length} pages x 1440, 390 x chrome, webkit; ${clicks} calls to action clicked or tapped; ${contacts} mailto:, tel: and maps links validated, none clicked; ${aborted} non-local requests, all aborted` };
 }
 
 if (isMain(import.meta.url)) { const { problems, note } = await run(); process.exit(report('hit', problems, note)); }

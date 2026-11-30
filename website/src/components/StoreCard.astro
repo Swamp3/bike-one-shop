@@ -1,12 +1,14 @@
 ---
 import type { Store } from '../lib/stores';
-import Embed from './Embed.astro';
-interface Props { store: Store; map?: boolean; level?: 2 | 3 }
-const { store, map = false, level = 3 } = Astro.props;
+import { appleRouteUrl, googleRouteUrl, osmMapUrl, storeAddress } from '../lib/maps.mjs';
+// onMap: the page has the store map (StoresMap.astro); the card gets "Auf der Karte zeigen" and its free area shows the store there
+interface Props { store: Store; level?: 2 | 3; onMap?: boolean }
+const { store, level = 3, onMap = false } = Astro.props;
 const d = store.data;
+const address = storeAddress(d);
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
-<article class="card">
+<article class="card" data-store-card={onMap ? store.id : undefined}>
   <Heading class="name">{d.name}</Heading>
   <div class="cols">
     <div>
@@ -24,8 +26,15 @@ const Heading = `h${level}` as 'h2' | 'h3';
       </dl>
     </div>
   </div>
-  {map && <Embed src={`https://www.google.com/maps?q=${encodeURIComponent(d.mapQuery)}&output=embed`} title={`Karte: BikeOne ${d.name}`} provider="Google Maps" subject="Die Karte" label="Karte laden" ratio="wide" />}
-  <a class="btn" href={d.bookingPath}>Termin buchen in {d.name}</a>
+  <ul class="maps">
+    <li><a href={googleRouteUrl(address)}>Route mit Google Maps<span class="visually-hidden"> nach BikeOne {d.name}</span></a></li>
+    <li><a href={appleRouteUrl(address)}>Route mit Apple Maps<span class="visually-hidden"> nach BikeOne {d.name}</span></a></li>
+    <li><a href={osmMapUrl(d.lat, d.lng)}>In OpenStreetMap öffnen<span class="visually-hidden">: BikeOne {d.name}</span></a></li>
+  </ul>
+  <div class="actions">
+    <a class="btn" href={d.bookingPath}>Termin buchen in {d.name}</a>
+    {onMap && <button type="button" class="btn btn--ghost" data-show-store={store.id}>Auf der Karte zeigen<span class="visually-hidden">: BikeOne {d.name}</span></button>}
+  </div>
 </article>
 <style>
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
@@ -36,5 +45,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
   .hours { margin: 0; font-variant-numeric: var(--font-numeric); }
   .hours dt { font-weight: 700; }
   .hours dd { margin: 0 0 var(--space-2); }
-  .btn { align-self: flex-start; }
+  .maps { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--text-3); }
+  @media (max-width: 47.99rem), (pointer: coarse) { .maps a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>

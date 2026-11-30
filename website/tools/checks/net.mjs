@@ -1,11 +1,12 @@
 // Check `net`: load every native page in system Chrome and in WebKit, at 1440 and 390 wide, from the review server
 // (default http://localhost:4321, it serves dist/), scroll, open the menu, and fail on any request to a non-local host,
 // any 4xx/5xx, any console error or page error. The page's Content-Security-Policy from dist/_headers is applied, so a
-// violation shows up as a console error. Embeds stay unclicked. Only the home page at 1440 may request a video, and Chrome's
+// violation shows up as a console error. Embeds stay unclicked, and no page asks for a lazily loaded file (lazyAssets: the Leaflet
+// chunk and stylesheet of the store map, decision d102) or an OpenStreetMap tile while it loads and scrolls. Only the home page at 1440 may request a video, and Chrome's
 // requests for it are counted exactly (decision d83): none before the load event, none at 390, with reduced motion, with a touch
 // screen, with Save-Data, cellular, 3g or 2g; exactly one, at most 1 MiB, on a good connection. No page requests audio. Chrome also parses the speculation rules of the Speculation-Rules header (prefetch of
 // same-origin pages on pointer down, nothing foreign; decision d82). Prints requests and bytes of the home page.
-import { isMain, nativePages, report } from '../lib/dist.mjs';
+import { isMain, lazyAssets, nativePages, report } from '../lib/dist.mjs';
 import { abortForeign, applyHeaders, BASE, needServer, PLAYWRIGHT } from '../lib/browser.mjs';
 const MEDIA_FILE = /\.(mp4|m4v|webm|ogv|mov|mp3|ogg)(\?|$)/i;
 const VIEWPORTS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
@@ -15,6 +16,7 @@ export async function run() {
   const { chromium, webkit } = await import(PLAYWRIGHT);
   const problems = [];
   const pages = nativePages();
+  const lazy = new Set(lazyAssets().map((a) => a.url));
   let homeNote = '';
   const browsers = [['chrome', () => chromium.launch({ channel: 'chrome' })], ['webkit', () => webkit.launch()]];
   for (const [bname, launch] of browsers) {
@@ -29,7 +31,7 @@ export async function run() {
       page.on('console', (m) => { if (m.type() === 'error') at(current, `console error: ${m.text()}`); });
       page.on('requestfailed', (r) => at(current, `request failed: ${r.url()} ${r.failure()?.errorText ?? ''}`));
       let counts = new Map();
-      page.on('request', (r) => { if (!r.url().startsWith(BASE)) at(current, `request to ${r.url()}`); else if ((MEDIA_FILE.test(r.url()) || r.resourceType() === 'media') && !(current === '/' && viewport.width >= 768)) at(current, `video or audio requested: ${r.url()}`); else if (r.url().includes('/_astro/')) counts.set(r.url(), (counts.get(r.url()) ?? 0) + 1); });
+      page.on('request', (r) => { if (!r.url().startsWith(BASE)) at(current, `request to ${r.url()}`); else if ((MEDIA_FILE.test(r.url()) || r.resourceType() === 'media') && !(current === '/' && viewport.width >= 768)) at(current, `video or audio requested: ${r.url()}`); else if (lazy.has(new URL(r.url()).pathname)) at(current, `a lazily loaded file was requested without a click: ${r.url()}`); else if (r.url().includes('/_astro/')) counts.set(r.url(), (counts.get(r.url()) ?? 0) + 1); });
       page.on('response', async (r) => {
         if (r.status() >= 400) at(current, `${r.status()} ${r.url()}`);
         if (current === '/' && stats) { stats.count += 1; const len = Number(r.headers()['content-length'] ?? (await r.body().catch(() => Buffer.alloc(0))).length); stats.bytes += len; const t = r.headers()['content-type'] ?? ''; const k = /html/.test(t) ? 'html' : /css/.test(t) ? 'css' : /javascript/.test(t) ? 'js' : /font|woff/.test(t) ? 'font' : /image/.test(t) ? 'image' : 'other'; stats.by[k] = (stats.by[k] ?? 0) + len; }
