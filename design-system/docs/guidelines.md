@@ -1,6 +1,6 @@
 # BikeOne Design Guidelines
 
-Stand: design-system 1.1.0 (2026-11-30). Gilt für die Website (`website/`), den Shop (`backend/apps/storefront/`, Übernahme in Stage 2) und jedes weitere Projekt.
+Stand: design-system 1.2.0 (2026-11-30). Gilt für die Website (`website/`), den Shop (`backend/apps/storefront/`, seit Stage 2 angebunden) und jedes weitere Projekt.
 Die Werte stehen in `tokens/tokens.json` (Quelle) und `dist/` (erzeugt); die Spezimen-Seite `dist/index.html` zeigt alles gerendert, `dist/tokens.md` ist die vollständige Token- und Kontrasttabelle.
 Dieses Dokument erklärt, wann man was benutzt. Es wiederholt keine Werte, die der Generator schon ausgibt, außer dort, wo die Regel an der Zahl hängt.
 
@@ -62,6 +62,7 @@ Alle Werte kommen als `var(--name)`; ein Farbliteral (`#hex`, `rgb(`) im App-CSS
 | `--line-strong` | `#7b848c` | `#7b848c` | Rand eines Bedienelements (Ghost-Button, Formularfeld), 3:1 |
 | `--ink` | `#212529` | `#f8f9fa` | Fließtext |
 | `--ink-muted` | `#495057` | `#ced4da` | Lead, Datum, Brotkrumen |
+| `--ink-faint` | `#666e76` | `#9aa1a8` | Hinweistext, Platzhalter (Shop); besteht 4.5:1 auf `--surface`, `--bg`, `--surface-2` |
 
 ### Das Rot: Logo-Rot, UI-Akzent und Akzent-stark sind drei verschiedene Werte, nie vertauschen
 
@@ -80,10 +81,10 @@ Regel in einem Satz: `--accent` für Ring und Balken, `--accent-strong` für Tex
 
 | Token | Hell | Dunkel | Wann |
 | --- | --- | --- | --- |
-| `--ok`, `--ok-bg` | `#2b8a3e`, `#ebfbee` | `#51cf66`, `#193420` | Status "verfügbar" |
-| `--wait`, `--wait-bg` | `#e67700`, `#fff3bf` | `#fcc419`, `#3b2d0d` | Status "wartet" |
+| `--ok`, `--ok-bg` | `#277c38`, `#ebfbee` | `#51cf66`, `#193420` | Status "verfügbar" |
+| `--wait`, `--wait-bg` | `#a85700`, `#fff3bf` | `#fcc419`, `#3b2d0d` | Status "wartet" |
 
-**Offenes Kontrastproblem (hell):** `--ok` auf `--ok-bg` hat 4.07:1 (unter 4.5, also nicht für kleinen Text) und `--wait` auf `--wait-bg` 2.69:1 (unter 3:1, also nicht einmal als Symbol auf diesem Grund; auf `--surface` 3.00:1, gerade eben). Im dunklen Schema bestehen beide (6.74 und 8.33). Beide Paare stehen deshalb bewusst **nicht** in `pairs.json`. Bis das entschieden ist: Status-Text immer in `--ink` (14.37:1 auf `--ok-bg`, 13.83:1 auf `--wait-bg`), `--ok` und `--wait` nur als Punkt oder Rand, und der Zustand steht immer auch im Wort (Abschnitt 6, Status-Badge).
+**Status-Kontrast (seit 1.2.0 gelöst):** `--ok` und `--wait` wurden im hellen Schema dunkler (`#2b8a3e` → `#277c38`, `#e67700` → `#a85700`): `--ok` auf `--ok-bg` 4.86:1, `--wait` auf `--wait-bg` 4.67:1, beide jetzt als Text zulässig und als Paare in `pairs.json` (hell und dunkel) geprüft. Der Zustand steht trotzdem immer auch im Wort (Abschnitt 6, Status-Badge).
 
 ### Dunkle Chrome (Kopf, Fuß, Hero), in beiden Schemata gleich
 
@@ -94,6 +95,8 @@ Regel in einem Satz: `--accent` für Ring und Balken, `--accent-strong` für Tex
 | `--header-line` | `#333333` | Haarlinien |
 | `--header-text` | `#ffffff` | Text |
 | `--header-muted` | `#c2c2c2` | Nebentext |
+| `--header-surface-2` | `#222222` | zweite Fläche in der dunklen Chrome (Shop) |
+| `--header-accent` | `#ff6b78` | rote Schrift auf der dunklen Chrome (Shop-Filialwahl); statt `--accent-strong`, das dort nur 3.45:1 hat |
 | `--header-line-strong` | `#6b6b6b` | Rand eines Bedienelements (Menü-Button, Ghost-Button), 3:1 |
 | `--focus-on-dark` | `#ffffff` | Fokusring |
 | `--header-hover` | `rgb(255 255 255 / 0.102)` | Hover-Füllung Ghost-Button |
@@ -217,8 +220,8 @@ Offen: es gibt noch kein Fehler-Token. Bis der Inhaber eines will, trägt `--acc
 
 Pill-Form (`--radius-pill`), Fläche `--ok-bg` oder `--wait-bg`, Text immer in `--ink`, davor ein kleiner Punkt in `--ok` oder `--wait`. Das Wort trägt die Bedeutung ("Verfügbar", "Wartet auf Rückmeldung").
 
-Do: Wort plus Punkt; den Text in `--ink` setzen (Kontrast siehe Abschnitt 3, offenes Problem); die gleiche Form für beide Zustände.
-Don't: kein Status nur als Farbe; `--ok` oder `--wait` nicht als Textfarbe im hellen Schema (4.07:1 und 2.69:1); keine dritte Statusfarbe ohne neues Token und Paar.
+Do: Wort plus Punkt; Text in `--ink` oder in `--ok`/`--wait` (beide seit 1.2.0 geprüft, Abschnitt 3); die gleiche Form für beide Zustände.
+Don't: kein Status nur als Farbe; keine dritte Statusfarbe ohne neues Token und Paar in `pairs.json`.
 
 ### Consent-Box / Click-to-Load (`Embed`)
 
@@ -323,7 +326,7 @@ Don't: keine Anglizismen, wo ein deutsches Wort geläufig ist; keine Ausrufezeic
 | # | Frage | Standard, bis es beantwortet ist |
 | --- | --- | --- |
 | 1 | Dunkles Schema einschalten? | nein; Werte bleiben definiert und geprüft |
-| 2 | Status-Farben im hellen Schema korrigieren (`--ok` auf `--ok-bg` 4.07:1, `--wait` auf `--wait-bg` 2.69:1)? | Text in `--ink`, Farben nur als Punkt |
+| 2 | ~~Status-Farben im hellen Schema korrigieren~~ erledigt in 1.2.0 (Stage 2.2) | |
 | 3 | Schutzraum und Mindestgröße des Logos bestätigen (Designer) | Vorschlag aus Abschnitt 8 |
 | 4 | Foto-Stil und Rechte `DAY2_*` | nur technische Regeln |
 | 5 | Fehler-Token und Formular-Rezept bestätigen | `--accent-strong` plus Symbol |
