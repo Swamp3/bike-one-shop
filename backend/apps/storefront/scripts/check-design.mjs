@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import { count, factPatterns, GOOGLE_FONTS, ratchet, WEBSITE_HOST } from "./design.mjs"
 
-const none = { hex: 0, colorFunction: 0, arbitraryColor: 0, fontSize: 0, radius: 0 }
+const none = { hex: 0, colorFunction: 0, arbitraryColor: 0, fontSize: 0, radius: 0, chWidth: 0 }
 assert.deepEqual(count(`className="bg-[#ff0000] text-bo-ink"`), { ...none, hex: 1, arbitraryColor: 1 })
 assert.deepEqual(count(`border-[rgba(245,242,238,.5)] color: rgb(0 0 0); hsl(1 2% 3%)`), { ...none, colorFunction: 3, arbitraryColor: 1 })
 assert.deepEqual(count(`#fff #FFFFFF #ffffff80 #abcd`), { ...none, hex: 4 })
@@ -18,7 +18,11 @@ assert.ok(GOOGLE_FONTS.test(`import { Inter } from "next/font/google"`))
 assert.ok(GOOGLE_FONTS.test(`https://fonts.gstatic.com/s/inter`))
 assert.ok(!GOOGLE_FONTS.test(`import localFont from "next/font/local"`))
 
-const base = { hex: 5, colorFunction: 2, arbitraryColor: 1, fontSize: 3, radius: 1 }
+assert.deepEqual(count(`max-w-[60ch] width: 39.5ch`), { ...none, chWidth: 2 })
+// not ch widths: words with ch, a hex-like id
+assert.deepEqual(count(`touch:min-h-11 search Rechtliches #12ch max-w-[39em]`), none)
+
+const base = { hex: 5, colorFunction: 2, arbitraryColor: 1, fontSize: 3, radius: 1, chWidth: 0 }
 assert.deepEqual(ratchet(base, base), [])
 assert.match(ratchet({ ...base, hex: 6 }, base).join(), /hex: 6 hard-coded colours in src\/, the baseline allows 5/)
 assert.match(ratchet({ ...base, arbitraryColor: 0 }, base).join(), /lower "arbitraryColor" in design-baseline\.json to 0/)

@@ -54,7 +54,7 @@ export default function CategoryTemplate({
       <PlpPageHead title={category.name} />
 
       {category.description && (
-        <p className="max-w-[70ch] px-4 pb-2 text-bo-base text-bo-ink-muted md:px-6">
+        <p className="max-w-[39em] px-4 pb-2 text-bo-7 text-bo-ink-muted md:px-6">
           {category.description}
         </p>
       )}

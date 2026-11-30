@@ -153,7 +153,7 @@ const ProductTemplate = ({
           <h2 className="m-0 mb-4">
             Produktbeschreibung
           </h2>
-          <p className="max-w-[70ch] whitespace-pre-line text-bo-base leading-relaxed text-bo-ink-muted">
+          <p className="max-w-[46rem] whitespace-pre-line text-bo-base text-bo-ink-muted">
             {product.description}
           </p>
         </section>

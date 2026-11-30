@@ -6,6 +6,7 @@
 //      (text-[13px], Medusa's fixed txt-* classes, a CSS font-size number) and radii (rounded-[7px], a CSS border-radius number) may
 //      not exceed design-baseline.json; when a count drops, lower the baseline to it in the same change. Sizes and radii come from
 //      the tokens: text-bo-* or text-xs ... text-6xl (tailwind.config.js maps them onto --text-*), rounded / -lg / -full (--radius*).
+//      Line lengths in ch (max-w-[60ch]) count too: em or rem instead (guidelines 2).
 //  (d) src/lib/data/business.generated.ts is byte-equal to business-data/dist/storefront (fix: `make data-sync`), and no other file
 //      in src/ writes a store fact as a literal (phone numbers in any spacing, store e-mails, the streets, opening time ranges):
 //      they come from that module, so a change in business-data/ reaches every page. No allowlist.
@@ -28,9 +29,10 @@ export const RULES = {
   arbitraryColor: /\b[a-z-]+-\[(?:#|rgba?\(|hsla?\()/gi,
   fontSize: /\btext-\[\d*\.?\d+(?:px|r?em)\]|\btxt-[a-z]|font-size:\s*\.?\d/gi,
   radius: /\brounded(?:-[trblse]{1,2})?-\[|border-radius:\s*\.?\d/gi,
+  chWidth: /(?<![\w.#-])\d*\.?\d+ch\b/g,
 }
-const WHAT = { hex: "colours", colorFunction: "colours", arbitraryColor: "colours", fontSize: "font sizes", radius: "radii" }
-const FIX = { colours: "a token (bo-* class or var(--...))", "font sizes": "a token size (text-bo-*, text-sm ...)", radii: "rounded, rounded-lg or rounded-full (--radius*)" }
+const WHAT = { hex: "colours", colorFunction: "colours", arbitraryColor: "colours", fontSize: "font sizes", radius: "radii", chWidth: "ch widths" }
+const FIX = { colours: "a token (bo-* class or var(--...))", "font sizes": "a token size (text-bo-*, text-sm ...)", radii: "rounded, rounded-lg or rounded-full (--radius*)", "ch widths": "em or rem (ch follows the font and moves when it swaps)" }
 export const WEBSITE_HOST = /bike-one\.(?:org|dev)\b/i
 export const GOOGLE_FONTS = /next\/font\/google|fonts\.(?:googleapis|gstatic)\.com/
 
@@ -107,7 +109,7 @@ function run() {
     problems.push(`most ${what}: ${top.join(", ")}`)
   }
   for (const p of problems) console.error(`  ${p}`)
-  console.log(`design: ${problems.length ? `FAILED (${problems.length})` : "ok"} (${files.length} files; colours hex ${totals.hex}, rgb/hsl ${totals.colorFunction}, arbitrary classes ${totals.arbitraryColor}; font sizes ${totals.fontSize}; radii ${totals.radius})`)
+  console.log(`design: ${problems.length ? `FAILED (${problems.length})` : "ok"} (${files.length} files; colours hex ${totals.hex}, rgb/hsl ${totals.colorFunction}, arbitrary classes ${totals.arbitraryColor}; font sizes ${totals.fontSize}; radii ${totals.radius}; ch ${totals.chWidth})`)
   return problems.length ? 1 : 0
 }
 

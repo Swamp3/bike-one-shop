@@ -74,7 +74,7 @@ export default function ManufacturerInfo({
         </tbody>
       </table>
       {safety && (
-        <div className="mt-4 max-w-[70ch]">
+        <div className="mt-4 max-w-[46rem]">
           <h3 className="m-0 mb-1 text-bo-8">
             Sicherheitshinweise
           </h3>

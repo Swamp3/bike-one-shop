@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 
 export default function StandortePage() {
   return (
-    <div className="pb-16">
+    <div className="content-page pb-16">
       <PlpBreadcrumb items={[{ label: "Start", href: "/" }, { label: "Standorte" }]} />
 
       <div className="px-4 pt-3.5 md:px-6">
         <h1 className="m-0">
           Standorte
         </h1>
-        <p className="mt-1.5 max-w-[60ch] text-bo-base leading-relaxed text-bo-ink-muted">
+        <p className="mt-1.5 max-w-[39em] text-bo-7 text-bo-ink-muted">
           Wähle deine bevorzugte BikeOne-Filiale — für Beratung vor Ort, den
           Werkstatt-Kontakt und um sie im Header vorausgewählt zu haben.
         </p>
