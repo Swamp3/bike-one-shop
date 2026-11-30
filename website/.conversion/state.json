@@ -816,6 +816,15 @@
       "reason": "visitors saw the WordPress W in the tab; the query string and the new PNG names beat the days browsers and Google cache a favicon",
       "costIfWrong": "a mark a designer may replace later (docs/TODO.md); browsers that already cached the old icon keep it for days, purge /favicon.ico and /apple-touch-icon.png in Cloudflare after the deploy",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d87",
+      "topic": "wp check covers binaries, icons, file names and the sources outside src",
+      "choice": "tools/checks/wp.mjs (no allowlist, one exempt file: itself): every dist/ file is read, binaries as latin1, against a list of platform, plugin, tool, agency and staging-host names (wordpress, yoast, elementor, woocommerce, gravatar, adobe imageready, cvires, strato-hosting, la-studioweb, blackinc.cc, gmpg.org, api.w.org); no meta generator; no WordPress style file name in dist/ and public/ (wp-, cropped-, -scaled., -150x150, elementor, woocommerce, placeholder, gravatar); favicon.ico is not the known WordPress icon (SHA-256 denylist) and a real ICO with 16, 32 and 48 px; apple-touch-icon.png 180x180, icon-192.png and icon-512.png at their size; every page links an icon with sizes and an apple-touch-icon whose files exist; the text of public/, tools/ and test/ is scanned for the names. Pure readers in tools/lib/icons.mjs with unit tests (test/icons.test.mjs). The staging host in the test fixture of test/dev-origin.test.mjs became https://example.org/. Each assertion was proved red by hand (WordPress favicon restored, stray cropped file, ICO without 48 px, wrong apple-touch size, missing icon, Adobe ImageReady string in a binary, meta generator, link without sizes, link to a missing file, platform name in public/ and tools/)",
+      "default": "a grep over the text files of dist/ and src/",
+      "reason": "the WordPress favicon shipped because the check never looked at binaries, icon content or file names",
+      "costIfWrong": "a false positive blocks the build until the string or name is fixed; the check has no allowlist by design",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},

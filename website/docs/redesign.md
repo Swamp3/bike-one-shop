@@ -58,10 +58,10 @@ src/content/      stores/, brands.json, legal/, blog/        (collections: src/c
 src/lib/          site.mjs (origin, shop URL, constants), schema.ts (JSON-LD), stores.ts, posts.ts, preload.ts
 src/styles/       tokens.css, base.css, fonts.css
 src/assets/       brand/ (logo, icon), photos/
-public/           _headers, favicon.ico, apple-touch-icon.png
+public/           _headers, favicon.ico (16/32/48 px), icon-192.png, icon-512.png, apple-touch-icon.png (180 px), hero.webm, hero.mp4, speculation-rules.json
 tools/            redirect-map.mjs, redirects-build.mjs, sitemap-build.mjs, dev-origin.mjs, verify.mjs, checks/, lib/, perf.mjs, screens.mjs, mp4-info.mjs
 scripts/          review-serve.mjs, state.mjs, build-redirects.mjs, lib/
-test/             unit tests (redirect map, structured data, page text, dev origin)
+test/             unit tests (redirect map, structured data, page text, dev origin, icon readers)
 docs/             this file, plan.md (ledger), third-party.md, LAUNCH.md, TODO.md, old-urls.json
 ```
 
