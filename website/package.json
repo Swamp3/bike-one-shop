@@ -28,6 +28,8 @@
     "perf": "node tools/perf.mjs",
     "screens": "node tools/screens.mjs",
     "a11y": "node tools/checks/a11y.mjs",
+    "design": "node tools/checks/design.mjs",
+    "design:sync": "node ../design-system/scripts/sync.mjs --app website",
     "redirects:build": "node tools/redirects-build.mjs",
     "review:serve": "node scripts/review-serve.mjs"
   },
