@@ -852,6 +852,15 @@
       "reason": "owner decision; the URL stays for SEO, the old URL and the frozen redirect list; schema.org type names are not copy (none is emitted)",
       "costIfWrong": "change BLOG_LABEL and the few literal phrases (grep Beiträge in src/pages); the check follows the constant",
       "date": "2026-11-30"
+    },
+    {
+      "id": "d91",
+      "topic": "home hero and Ueber uns banner photo no longer cover the buttons",
+      "choice": ".hero :global(.bg-pic) and .banner :global(.bg-pic) get z-index: -2 (src/pages/index.astro, src/pages/ueber-uns.astro). The positioned picture box (position:absolute, inset:0) had z-index:auto, so it painted above the non-positioned .copy and elementFromPoint at Termin buchen and Zum Shop returned PICTURE.bg-pic: mouse and touch clicks did nothing, keyboard worked. Only the inner img had z-index -2. No visual change (full-page screenshots at 1440 and 390 of home, Ueber uns and seven other pages are bit-identical, run-to-run render jitter aside). The poster, shade (::after, z-index -1), hero film (z-index -2) and pause button (z-index 2) were checked and are not on top of any control; the Embed gate is a layer that holds its own button",
+      "default": "inner img only at z-index -2",
+      "reason": "owner report: the hero buttons cannot be clicked; found by the project manager audit, present since the native home page was created, not caused by the hero film",
+      "costIfWrong": "none visible: remove the two z-index lines",
+      "date": "2026-11-30"
     }
   ],
   "counts": {},
