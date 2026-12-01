@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function StandortePage() {
   return (
-    <div className="content-page pb-16">
+    <div className="pb-16">
       <PlpBreadcrumb items={[{ label: "Start", href: "/" }, { label: "Standorte" }]} />
 
       <div className="px-4 pt-3.5 md:px-6">

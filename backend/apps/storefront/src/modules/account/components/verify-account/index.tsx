@@ -21,7 +21,7 @@ const VerifyAccount = () => {
 
   return (
     <div
-      className="mx-auto flex w-full max-w-sm flex-col gap-y-4 rounded-xl border border-bo-line bg-bo-surface p-8"
+      className="flex w-full max-w-sm flex-col gap-y-4 rounded-xl border border-bo-line bg-bo-surface p-8"
       data-testid="verify-account-page"
     >
       <h1 className="m-0 text-center">

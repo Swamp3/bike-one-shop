@@ -22,7 +22,7 @@ export default async function Checkout() {
   const customer = await retrieveCustomer()
 
   return (
-    <div className="content-container py-6 md:py-8">
+    <div className="page-gutter py-6 md:py-8">
       <h1 className="m-0 mb-1">
         Kasse
       </h1>

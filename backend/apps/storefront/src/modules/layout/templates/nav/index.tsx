@@ -21,7 +21,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50" data-print-chrome>
       <header className="dark border-b border-bo-header-line bg-bo-header text-bo-header-text">
-        <div className="site-container relative flex h-bo-header-h items-center gap-2.5 md:gap-4">
+        <div className="page-gutter relative flex h-bo-header-h items-center gap-2.5 md:gap-4">
           <LocalizedClientLink
             href="/"
             className="flex min-h-12 shrink-0 items-center leading-none"
@@ -94,7 +94,7 @@ export default async function Nav() {
           className="dark hidden border-b border-bo-header-line bg-bo-header text-bo-header-text md:block"
         >
           {/* Desktop has room for every subcategory, so each top-level group lists its children inline instead of a hover dropdown. */}
-          <ul className="site-container flex list-none flex-wrap items-center">
+          <ul className="page-gutter flex list-none flex-wrap items-center">
             {topLevelCategories.map((c, i) => (
               <li key={c.id} className="flex items-center">
                 {i > 0 && (

@@ -1715,7 +1715,7 @@ Plan and notes: `.working-files/design-system/plan.md` (Stage 2), `notes-stage2.
   `.working-files/design-system/notes-stage2-align.md`; this closes 2.4): Tailwind `text-*`/`rounded-*` map onto
   the `--text-*`/`--radius*` tokens, body `--text-base`, nothing below `--text-1`; headings Space Grotesk 700 by
   role (h1 `--text-h1`, h2 `--text-h2`, h3 `--text-9`, card titles `--text-8`), no weight 500; dark footer and
-  category bar; `.btn`/`.btn--ghost`/`.link` recipes; content pages in `--container`, listing pages full width;
+  category bar; `.btn`/`.btn--ghost`/`.link` recipes; one start edge for the whole shop (`.page-gutter`: full width, 1rem / from 48rem 1.5rem; owner variant B, no centred container), header bar exactly `--header-h`, product brand line as the website eyebrow;
   global focus ring; 44px touch targets. `scripts/design.mjs` ratchets font sizes, radii and `ch` widths too
   (334 / 46 / 7 before, all 0). axe contrast 0 on 18 views. Screenshots `backend/apps/storefront/review/align/`.
 - Open: the owner's look at `review/align/` and `review/design-stage2/` (git-ignored), proposed tokens
