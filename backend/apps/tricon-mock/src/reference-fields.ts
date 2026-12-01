@@ -97,6 +97,14 @@ export const GRFA_KOMBI_FIELDS: FieldList = [
   ["GroesseBezeichnung", "string"],
 ]
 
+export const GROESSE_FIELDS: FieldList = [
+  ["GroesseID", "guid"],
+  ["Bezeichnung", "string"],
+  ["Positionsnummer", "int"],
+  ["CreateDate", "dateTime"],
+  ["LastChange", "dateTime"],
+]
+
 export const STOCK_BRANCH_FIELDS: FieldList = [
   ["StockBranchID", "guid"],
   ["ArtikelID", "guid"],

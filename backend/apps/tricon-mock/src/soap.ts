@@ -4,6 +4,7 @@ import {
   ARTIKEL_FIELDS,
   CUSTOMER_EXT_FIELDS,
   GRFA_KOMBI_FIELDS,
+  GROESSE_FIELDS,
   ORDER_FIELDS,
   ORDER_ITEMS_FIELDS,
   ORDER_STATE_FIELDS,
@@ -219,6 +220,11 @@ export const FUNCTIONS: Record<string, FunctionSpec> = {
     result: { recordName: "ArtikelGrFaKombi", fields: GRFA_KOMBI_FIELDS },
     handler: (store) =>
       list("ArtikelGrFaKombi", GRFA_KOMBI_FIELDS, store.state.grfaKombi.map(kombiRecord)),
+  },
+  DownloadGroesse: {
+    params: [],
+    result: { recordName: "Groesse", fields: GROESSE_FIELDS },
+    handler: (store) => list("Groesse", GROESSE_FIELDS, [...(store.state.groessen ?? [])]),
   },
   DownloadStockBranch: {
     params: [],

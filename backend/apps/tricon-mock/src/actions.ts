@@ -146,8 +146,17 @@ export function updateSettings(store: Store, input: Input) {
   return store.state.settings
 }
 
-/** Rebuilds catalog + stock from the seed file, wipes orders and the request log. */
-export function resetToSeed(store: Store, catalogPath: string) {
-  store.replace(buildSeedState(loadCatalog(catalogPath)))
-  return { seededAt: store.state.seededAt }
+/**
+ * Rebuilds catalog + stock from the seed file and wipes the request log. Orders are
+ * wiped too, unless `keepOrders` is set (JSON `true` or a checked form box), so state
+ * lookups of earlier test orders keep answering.
+ */
+export function resetToSeed(store: Store, catalogPath: string, input: Input = {}) {
+  const orders = store.state.orders
+  const state = buildSeedState(loadCatalog(catalogPath))
+  if (input.keepOrders === true || input.keepOrders === "on") {
+    state.orders = orders
+  }
+  store.replace(state)
+  return { seededAt: store.state.seededAt, ordersKept: state.orders.length }
 }

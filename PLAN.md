@@ -1496,6 +1496,25 @@ lowered stocked and reserved by the same quantity, and a forced full TriCon
 stock sync afterwards found all 124 rows unchanged, so there is no double
 count.
 
+**Catalog sync: sizes, texts, weights (2026-12-01).** The mock now models one
+Artikel per product and Schaltung with Kombis Farbe x test size, `DownloadGroesse`,
+test weights and `[TriCon-Mock]` descriptions (contract "Catalog model"; reset can
+keep orders). Client: `downloadGroesse()`, Kombi `Groesse`/`Farbe`, Artikel texts,
+`Gewicht`, `Hersteller`, `Modelljahr`. `syncTridataCatalogWorkflow`
+(`POST /admin/tridata/sync-catalog`, `{ "dry_run": true }` default): download ->
+`steps/sync-variants.ts` (pure planner `helpers/plan-variants.ts`) ->
+`steps/sync-product-details.ts` (`helpers/plan-details.ts`, `lib/text/strip-html.ts`)
+-> `link-products`. Mapping Artikel -> product in `metadata.tridata_artikel`
+(dev: `scripts/assign-tridata-artikel-from-mock.ts`). Decisions:
+`planning/3-Architecture_Tech_Stack/decisions.md`. Dev run 2026-12-01 (backup
+first): 44 products got the size option, 287 variants took over the first size,
+1084 new size variants, 1371 linked, stock synced (2742 levels), 44 descriptions,
+1371 weights; the second run changed nothing. The 62 links of the old draft seed
+products were removed (their Kombis are gone from the mock). Geometry and grouped
+equipment: `scripts/import-bike-details.ts` from manufacturer files (none real yet;
+`cervelo-s5.json` is an example file, imported in dev with `allow-example`). No admin
+button yet for the catalog sync (API only).
+
 Open: Click & Collect is deferred until the real TriCon endpoint (no pickup
 fulfillment set, every order goes out as `Versand`); checkout stock re-check
 (`DownloadStockByArtikel`) is in the client but not wired into checkout; the

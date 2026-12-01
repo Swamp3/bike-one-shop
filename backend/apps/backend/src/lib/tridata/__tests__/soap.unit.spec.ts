@@ -250,6 +250,61 @@ describe("TridataClient", () => {
   })
 })
 
+describe("catalog records", () => {
+  const logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn() }
+  const clientFor = (body: string) =>
+    new TridataClient(logger as never, {
+      endpointUrl: "http://localhost:3001/soap",
+      identifyGuid: "g",
+      namespace: "http://tempuri.org/",
+      timeoutMs: 1000,
+      fetchImpl: (async () =>
+        ({ status: 200, text: async () => body }) as unknown as Response) as unknown as typeof fetch,
+    })
+
+  it("maps Artikel texts, weight, manufacturer and model year", async () => {
+    const body = envelope(`<DownloadArtikelAllResponse xmlns="http://tempuri.org/"><DownloadArtikelAllResult>
+      <Artikel><ArtikelID>AB-CD</ArtikelID><ArtikelNummer>S5-FORCE</ArtikelNummer><ArtikelName>S5 Force</ArtikelName><GrFa>true</GrFa><I_VKbrutto>9999.00</I_VKbrutto>
+        <ArtikelBeschreibung>Text</ArtikelBeschreibung><Kurzbeschreibung>Kurz</Kurzbeschreibung><I_Beschreibung>&lt;p&gt;Erster &amp; zweiter&lt;/p&gt;</I_Beschreibung>
+        <Gewicht>7.4</Gewicht><Hersteller> Cerv&#233;lo </Hersteller><Modelljahr>2026</Modelljahr></Artikel>
+      <Artikel><ArtikelID>EF</ArtikelID><Gewicht /></Artikel>
+    </DownloadArtikelAllResult></DownloadArtikelAllResponse>`)
+    const { data } = await clientFor(body).downloadArtikelAll()
+    expect(data[0]).toMatchObject({
+      ArtikelID: "ab-cd",
+      ArtikelBeschreibung: "Text",
+      Kurzbeschreibung: "Kurz",
+      I_Beschreibung: "<p>Erster & zweiter</p>",
+      Gewicht: 7.4,
+      Hersteller: "Cervélo",
+      Modelljahr: "2026",
+    })
+    expect(data[1]).toMatchObject({ Gewicht: 0, I_Beschreibung: "", Hersteller: "" })
+  })
+
+  it("maps Kombi size/colour GUIDs and DownloadGroesse with an optional sort order", async () => {
+    const kombis = envelope(`<DownloadGrFaKombiResponse xmlns="http://tempuri.org/"><DownloadGrFaKombiResult>
+      <ArtikelGrFaKombi><ArtikelGrFaKombiID>K1</ArtikelGrFaKombiID><Artikel>A1</Artikel><Groesse>G-54</Groesse><Farbe>F-1</Farbe><Artikelnummer>SKU-1</Artikelnummer><GroesseBezeichnung>54</GroesseBezeichnung></ArtikelGrFaKombi>
+    </DownloadGrFaKombiResult></DownloadGrFaKombiResponse>`)
+    expect((await clientFor(kombis).downloadGrFaKombi()).data[0]).toMatchObject({
+      ArtikelGrFaKombiID: "k1",
+      Artikel: "a1",
+      Groesse: "g-54",
+      Farbe: "f-1",
+      GroesseBezeichnung: "54",
+    })
+    const sizes = envelope(`<DownloadGroesseResponse xmlns="http://tempuri.org/"><DownloadGroesseResult>
+      <Groesse><GroesseID>G-54</GroesseID><Bezeichnung> 54 </Bezeichnung><Positionsnummer>12</Positionsnummer></Groesse>
+      <Groesse><GroesseID>G-M</GroesseID><Bezeichnung>M</Bezeichnung><Positionsnummer /></Groesse>
+    </DownloadGroesseResult></DownloadGroesseResponse>`)
+    const { data } = await clientFor(sizes).downloadGroesse()
+    expect(data.map(({ raw: _raw, ...g }) => g)).toEqual([
+      { GroesseID: "g-54", Bezeichnung: "54", Positionsnummer: 12, LastChange: "" },
+      { GroesseID: "g-m", Bezeichnung: "M", Positionsnummer: null, LastChange: "" },
+    ])
+  })
+})
+
 describe("strict stock quantities", () => {
   const logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn() }
   const clientFor = (body: string) =>

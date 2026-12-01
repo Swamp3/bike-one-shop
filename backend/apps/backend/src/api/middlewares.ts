@@ -16,6 +16,7 @@ import {
   AdminTridataOrdersQuery,
   AdminTridataResolveBody,
   AdminTridataStockSnapshotsQuery,
+  AdminTridataSyncCatalogBody,
   AdminTridataSyncLogsQuery,
   AdminTridataSyncStockBody,
 } from './admin/tridata/validators'
@@ -162,6 +163,11 @@ export default defineMiddlewares({
       method: ['POST'],
       matcher: '/admin/tridata/link-products',
       middlewares: [validateAndTransformBody(AdminTridataEmptyBody)],
+    },
+    {
+      method: ['POST'],
+      matcher: '/admin/tridata/sync-catalog',
+      middlewares: [validateAndTransformBody(AdminTridataSyncCatalogBody)],
     },
     {
       method: ['POST'],

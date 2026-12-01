@@ -218,10 +218,10 @@ describe("matchProducts", () => {
       { ArtikelID: "a1", ArtikelNummer: "ADLAR", Matchcode: "ADLAR", GrFa: true },
       { ArtikelID: "a2", ArtikelNummer: "BOTTLE", Matchcode: "BOTTLE-1", GrFa: false },
       { ArtikelID: "a3", ArtikelNummer: "GONE", Matchcode: "NOPE", GrFa: false },
-    ].map((a) => ({ EAN: "", ArtikelName: "", I_VKbrutto: 0, MehrwertSteuerSatz: "", I_IstOnlineAktiv: true, LastChange: "", raw: {}, ...a }))
+    ].map((a) => ({ EAN: "", ArtikelName: "", I_VKbrutto: 0, MehrwertSteuerSatz: "", I_IstOnlineAktiv: true, LastChange: "", ArtikelBeschreibung: "", Kurzbeschreibung: "", I_Beschreibung: "", Gewicht: 0, Hersteller: "", Modelljahr: "", raw: {}, ...a }))
     const kombis = [
       { ArtikelGrFaKombiID: "k1", Artikel: "a1", Artikelnummer: "ADLAR-M-BLK" },
-    ].map((k) => ({ EAN: "200", Barcode: "", FarbeBezeichnung: "", GroesseBezeichnung: "", LastChange: "", raw: {}, ...k }))
+    ].map((k) => ({ EAN: "200", Barcode: "", Groesse: "", Farbe: "", FarbeBezeichnung: "", GroesseBezeichnung: "", LastChange: "", raw: {}, ...k }))
     const result = matchProducts(artikel, kombis, [
       { id: "v1", sku: "ADLAR-M-BLK", product_id: "p1" },
       { id: "v2", sku: "BOTTLE-1", product_id: "p2" },

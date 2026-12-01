@@ -5,6 +5,7 @@ import {
   formatDateTime,
   type Artikel,
   type GrFaKombi,
+  type Groesse,
   type MockState,
   type StockBranchRow,
   type StockColorSizeBranchRow,
@@ -24,10 +25,12 @@ export type CatalogProduct = {
   handle: string
   title: string
   description: string | null
+  /** Brand (Medusa collection title); TriBike `Hersteller`. */
+  brand?: string | null
   variants: CatalogVariant[]
 }
 
-export type Catalog = { products: CatalogProduct[] }
+export type Catalog = { note?: string; products: CatalogProduct[] }
 
 export function loadCatalog(filePath: string): Catalog {
   return JSON.parse(readFileSync(filePath, "utf8")) as Catalog
@@ -109,6 +112,22 @@ function seedQuantities(key: string, now: string): StockQuantities {
 const COLOR_OPTION = /farbe|colou?r/i
 const SIZE_OPTION = /gr(ö|oe)(ss|ß)e|size|rahmen/i
 
+/**
+ * Test sizes per brand, used when the shop catalog has no size option yet.
+ * Mock data only ("Testgrößen, keine Herstellerdaten"), never real frame sizes.
+ */
+export const TEST_SIZES: Record<string, string[]> = {
+  "Cervélo": ["48", "51", "54", "56", "58"],
+  Factor: ["49", "52", "54", "56", "58"],
+  Pinarello: ["50", "53", "55", "57"],
+  Specialized: ["49", "52", "54", "56", "58"],
+  Trek: ["50", "52", "54", "56", "58"],
+  Ridley: ["XS", "S", "M", "L"],
+  Wilier: ["XS", "S", "M", "L", "XL"],
+}
+const DEFAULT_TEST_SIZES = ["S", "M", "L"]
+const LETTER_SIZES = ["3XS", "2XS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "3XL"]
+
 function isDefaultOnly(variant: CatalogVariant) {
   return (
     variant.options.length === 0 ||
@@ -124,13 +143,49 @@ export function artikelNummerFor(handle: string) {
   return handle.toUpperCase().slice(0, 20)
 }
 
+/** Short, stable, uppercase code for a key (base 36 from SHA-256). */
+function code(key: string, length: number) {
+  return BigInt(`0x${sha256(key).subarray(0, 8).toString("hex")}`)
+    .toString(36)
+    .toUpperCase()
+    .slice(0, length)
+}
+
+/** Letter sizes in wearing order, then numbers ascending, then the rest alphabetically. */
+export function sizeSortKey(size: string): [number, number, string] {
+  const letter = LETTER_SIZES.indexOf(size.toUpperCase())
+  if (letter >= 0) return [0, letter, ""]
+  const number = Number(size.replace(",", "."))
+  if (Number.isFinite(number)) return [1, number, ""]
+  return [2, 0, size]
+}
+
+function compareSizes(a: string, b: string) {
+  const [ka, kb] = [sizeSortKey(a), sizeSortKey(b)]
+  return ka[0] - kb[0] || ka[1] - kb[1] || ka[2].localeCompare(kb[2])
+}
+
+/**
+ * One Artikel per product and value of the shop axes (Schaltung, ...: every option
+ * that is neither colour nor size), Kombis = colour x size. Kombis carry no price in
+ * TriBike, so prices per Schaltung need one Artikel each (plan pdp-sizes-geometry, A2).
+ */
 export function buildSeedState(catalog: Catalog, now: Date = new Date()): MockState {
   const nowStr = formatDateTime(now)
   const artikel: Artikel[] = []
   const grfaKombi: GrFaKombi[] = []
   const stockBranch: StockBranchRow[] = []
   const stockColorSizeBranch: StockColorSizeBranchRow[] = []
+  const sizeLabels = new Set<string>()
   const seenNummern = new Set<string>()
+  const seenSkus = new Set<string>()
+
+  const claim = (seen: Set<string>, value: string, what: string) => {
+    if (seen.has(value)) {
+      throw new Error(`${what} collision: ${value}`)
+    }
+    seen.add(value)
+  }
 
   for (const product of catalog.products) {
     const variants = product.variants
@@ -138,103 +193,157 @@ export function buildSeedState(catalog: Catalog, now: Date = new Date()): MockSt
       continue
     }
     const grfa = variants.length > 1 || variants.some((v) => !isDefaultOnly(v))
-    const artikelId = deterministicGuid(`artikel:${product.handle}`)
-    const nummer = artikelNummerFor(product.handle)
-    if (seenNummern.has(nummer)) {
-      throw new Error(`ArtikelNummer collision for ${product.handle} (${nummer})`)
-    }
-    seenNummern.add(nummer)
+    const manufacturer = product.brand || (product.title.split(/\s+/)[0] ?? "")
 
-    const prices = variants
-      .map((v) => v.price_eur)
-      .filter((p): p is number => typeof p === "number")
-    const brutto = prices.length ? Math.min(...prices) : 0
-    const singleSku = variants[0].sku ?? nummer
-    const manufacturer = product.title.split(/\s+/)[0] ?? ""
-
-    artikel.push({
-      ArtikelID: artikelId,
-      ArtikelNummer: nummer,
-      ArtikelName: product.title,
-      Matchcode: grfa ? nummer : singleSku,
-      GrFa: grfa,
-      I_VKbrutto: brutto,
-      MehrwertSteuerSatz: "19",
-      I_IstOnlineAktiv: true,
-      LastChange: nowStr,
-      CreateDate: nowStr,
-      extra: {
-        EAN: grfa ? "" : deterministicEan(singleSku),
-        ArtikelBeschreibung: product.description ?? "",
-        Kurzbeschreibung: product.title,
-        QuantityUnitCode: "Stk",
-        Hersteller: manufacturer,
-        Warengruppe: grfa ? "Fahrräder" : "Teile",
-        UVP: brutto,
-        Veroeffentlichungsdatum: nowStr,
-        MindestBestellmenge: 1,
-        MaximalBestellmenge: 0,
-        IStatus: true,
-        I_Beschreibung: product.description ?? "",
-        I_TextBezeichnung1: product.title,
-        Rahmennummerpflichtig: grfa,
-        Modelljahr: String(now.getUTCFullYear()),
-      },
-      source: {
-        productId: product.id,
-        handle: product.handle,
-        variantIds: variants.map((v) => v.id),
-      },
-    })
-
-    if (!grfa) {
-      for (const branch of BRANCHES) {
-        stockBranch.push({
-          StockBranchID: deterministicGuid(`stock-branch:${artikelId}:${branch}`),
-          ArtikelID: artikelId,
-          Filialname: branch,
-          ...seedQuantities(`${singleSku}:${branch}`, nowStr),
-        })
-      }
-      continue
-    }
-
+    // Group the variants by their shop-axis values; each group is one Artikel.
+    const groups = new Map<string, { axes: Record<string, string>; variants: CatalogVariant[] }>()
     for (const variant of variants) {
-      const sku = variant.sku ?? variant.id
-      const kombiId = deterministicGuid(`kombi:${sku}`)
-      const color = variant.options.find((o) => COLOR_OPTION.test(o.option))?.value ?? ""
-      const size = variant.options.find((o) => SIZE_OPTION.test(o.option))?.value ?? ""
-      const ean = deterministicEan(sku)
-      grfaKombi.push({
-        ArtikelGrFaKombiID: kombiId,
-        Artikel: artikelId,
-        Groesse: size ? deterministicGuid(`groesse:${size}`) : "",
-        Farbe: color ? deterministicGuid(`farbe:${color}`) : "",
-        Artikelnummer: sku,
-        EAN: ean,
-        Barcode: ean,
-        FarbeBezeichnung: color,
-        GroesseBezeichnung: size,
-        CreateDate: nowStr,
+      const axes: Record<string, string> = Object.fromEntries(
+        variant.options
+          .filter((o) => grfa && !COLOR_OPTION.test(o.option) && !SIZE_OPTION.test(o.option))
+          .map((o) => [o.option, o.value])
+          .sort(([a], [b]) => a.localeCompare(b))
+      )
+      const key = JSON.stringify(axes)
+      const group = groups.get(key) ?? { axes, variants: [] as CatalogVariant[] }
+      group.variants.push(variant)
+      groups.set(key, group)
+    }
+
+    for (const [key, group] of groups) {
+      const axisValues = Object.values(group.axes)
+      const hasAxes = axisValues.length > 0
+      const artikelId = deterministicGuid(hasAxes ? `artikel:${product.handle}:${key}` : `artikel:${product.handle}`)
+      const nummer = hasAxes
+        ? `${product.handle.toUpperCase().slice(0, 15)}-${code(`${product.handle}:${key}`, 4)}`
+        : artikelNummerFor(product.handle)
+      claim(seenNummern, nummer, "ArtikelNummer")
+
+      const prices = group.variants
+        .map((v) => v.price_eur)
+        .filter((p): p is number => typeof p === "number")
+      const brutto = prices.length ? Math.min(...prices) : 0
+      const singleSku = group.variants[0].sku ?? nummer
+      const name = [product.title, ...axisValues].join(" ")
+      const random = randomFor(`gewicht:${nummer}`)
+      const description = `<p>[TriCon-Mock] Beschreibung für ${product.title}.</p><p>Testtext aus dem TriCon-Mock, keine Herstellerangabe.</p>`
+
+      artikel.push({
+        ArtikelID: artikelId,
+        ArtikelNummer: nummer,
+        ArtikelName: name,
+        Matchcode: grfa ? nummer : singleSku,
+        GrFa: grfa,
+        I_VKbrutto: brutto,
+        MehrwertSteuerSatz: "19",
+        I_IstOnlineAktiv: true,
         LastChange: nowStr,
-        source: { variantId: variant.id },
+        CreateDate: nowStr,
+        extra: {
+          EAN: grfa ? "" : deterministicEan(singleSku),
+          ArtikelBeschreibung: product.description ?? "",
+          Kurzbeschreibung: name,
+          QuantityUnitCode: "Stk",
+          // Test weight in kg (mock only).
+          Gewicht: grfa ? round2(7 + Math.floor(random() * 35) / 10) : 0,
+          Hersteller: manufacturer,
+          Warengruppe: grfa ? "Fahrräder" : "Teile",
+          UVP: brutto,
+          Veroeffentlichungsdatum: nowStr,
+          MindestBestellmenge: 1,
+          MaximalBestellmenge: 0,
+          IStatus: true,
+          I_Beschreibung: grfa ? description : product.description ?? "",
+          I_TextBezeichnung1: name,
+          Rahmennummerpflichtig: grfa,
+          Modelljahr: String(now.getUTCFullYear()),
+        },
+        source: {
+          productId: product.id,
+          handle: product.handle,
+          variantIds: group.variants.map((v) => v.id),
+          axes: group.axes,
+        },
       })
-      for (const branch of BRANCHES) {
-        stockColorSizeBranch.push({
-          StockColorSizeBranchID: deterministicGuid(`stock-csb:${kombiId}:${branch}`),
-          ArtikelID: artikelId,
-          ArtikelGrFaKombinationenID: kombiId,
-          Filialname: branch,
-          ...seedQuantities(`${sku}:${branch}`, nowStr),
+
+      if (!grfa) {
+        for (const branch of BRANCHES) {
+          stockBranch.push({
+            StockBranchID: deterministicGuid(`stock-branch:${artikelId}:${branch}`),
+            ArtikelID: artikelId,
+            Filialname: branch,
+            ...seedQuantities(`${singleSku}:${branch}`, nowStr),
+          })
+        }
+        continue
+      }
+
+      // Colour x size: the shop's own sizes (and SKUs) when it has a size option, else the
+      // brand's test sizes with generated SKUs.
+      const valueOf = (v: CatalogVariant, pattern: RegExp) =>
+        v.options.find((o) => pattern.test(o.option))?.value ?? ""
+      const shopHasSizes = group.variants.some((v) => valueOf(v, SIZE_OPTION))
+      const pairs = new Map<string, { color: string; size: string; variantId: string; sku: string | null }>()
+      for (const variant of group.variants) {
+        const color = valueOf(variant, COLOR_OPTION)
+        const sizes = shopHasSizes
+          ? [valueOf(variant, SIZE_OPTION)]
+          : TEST_SIZES[manufacturer] ?? DEFAULT_TEST_SIZES
+        for (const size of sizes) {
+          const pairKey = `${color}\u0000${size}`
+          if (!pairs.has(pairKey)) {
+            pairs.set(pairKey, { color, size, variantId: variant.id, sku: shopHasSizes ? variant.sku : null })
+          }
+        }
+      }
+
+      for (const pair of pairs.values()) {
+        const { color, size, variantId } = pair
+        const sku = pair.sku || [nummer, color && code(`farbe:${color}`, 3), size].filter(Boolean).join("-")
+        claim(seenSkus, sku, "Kombi Artikelnummer")
+        if (size) sizeLabels.add(size)
+        const kombiId = deterministicGuid(`kombi:${sku}`)
+        const ean = deterministicEan(sku)
+        grfaKombi.push({
+          ArtikelGrFaKombiID: kombiId,
+          Artikel: artikelId,
+          Groesse: size ? deterministicGuid(`groesse:${size}`) : "",
+          Farbe: color ? deterministicGuid(`farbe:${color}`) : "",
+          Artikelnummer: sku,
+          EAN: ean,
+          Barcode: ean,
+          FarbeBezeichnung: color,
+          GroesseBezeichnung: size,
+          CreateDate: nowStr,
+          LastChange: nowStr,
+          source: { variantId },
         })
+        for (const branch of BRANCHES) {
+          stockColorSizeBranch.push({
+            StockColorSizeBranchID: deterministicGuid(`stock-csb:${kombiId}:${branch}`),
+            ArtikelID: artikelId,
+            ArtikelGrFaKombinationenID: kombiId,
+            Filialname: branch,
+            ...seedQuantities(`${sku}:${branch}`, nowStr),
+          })
+        }
       }
     }
   }
+
+  const groessen: Groesse[] = [...sizeLabels].sort(compareSizes).map((size, i) => ({
+    GroesseID: deterministicGuid(`groesse:${size}`),
+    Bezeichnung: size,
+    Positionsnummer: i + 1,
+    CreateDate: nowStr,
+    LastChange: nowStr,
+  }))
 
   return {
     seededAt: nowStr,
     artikel,
     grfaKombi,
+    groessen,
     stockBranch,
     stockColorSizeBranch,
     orders: [],

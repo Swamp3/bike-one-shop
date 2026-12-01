@@ -292,7 +292,7 @@ export function buildApp(config: AppConfig) {
     mutate(request, reply, "/", (input) => updateSettings(store, input))
   )
   app.post("/api/reset", async (request, reply) =>
-    mutate(request, reply, "/", () => resetToSeed(store, config.catalogPath))
+    mutate(request, reply, "/", (input) => resetToSeed(store, config.catalogPath, input))
   )
 
   // --- HTML UI ------------------------------------------------------------------

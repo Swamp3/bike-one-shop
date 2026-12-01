@@ -79,10 +79,14 @@ Confirmed by the user: **one TriCon connection covers both stores** (all-branche
 
 ## Catalog model and matching to Medusa
 
-- One TriBike `Artikel` per Medusa product. `ArtikelNummer` = Medusa product handle uppercased, truncated to 20 chars. `GrFa=true` if the product has more than one variant or any variant has options other than a default; otherwise `GrFa=false`.
-- `GrFa=true`: one `ArtikelGrFaKombi` per Medusa variant. **`ArtikelGrFaKombi.Artikelnummer` = Medusa variant SKU** (match key on the shop side). `Barcode`/`EAN` = generated 13-digit EAN. `FarbeBezeichnung`/`GroesseBezeichnung` from the variant's color/size-like option values (else empty). Stock for these comes only from `DownloadStockColorSizeBranch(Delta)`.
+**Assumption (open question 1 in the pdp-sizes-geometry plan, not yet confirmed by TriData/BikeOne):** Kombis have no price, prices differ per Schaltung, so in TriBike every equipment level (Schaltung) is its own `Artikel` with Kombis colour x size. One Medusa product = one model, fed by several Artikel.
+
+- One TriBike `Artikel` per Medusa product **and value of its shop axes** (every option that is neither colour nor size, e.g. `Schaltung`, `Upgrade Laufräder`). `ArtikelName` = product title + axis values. `ArtikelNummer` = handle uppercased, truncated to 15 chars, plus `-` and a 4-char code of handle + axis values (stable across reseeds); a product without shop axes keeps the handle uppercased, truncated to 20 chars. `GrFa=true` if the product has more than one variant or any variant has options other than a default; otherwise `GrFa=false`. `I_VKbrutto` = lowest variant price of that Artikel.
+- `GrFa=true`: Kombis = colour x size of that Artikel. If the shop product has a size-like option (`Größe`, `Frame Size`, ...), its sizes and variant SKUs are used (`Kombi.Artikelnummer` = SKU); otherwise the mock uses **test sizes per brand** (mock only, "Testgrößen, keine Herstellerdaten") and generates `Artikelnummer` = `ArtikelNummer-<colour code>-<size>`. The shop writes `Kombi.Artikelnummer` into the variant SKU (catalog sync), so **`ArtikelGrFaKombi.Artikelnummer` = Medusa variant SKU** stays the match key. `Barcode`/`EAN` = generated 13-digit EAN. `Groesse`/`Farbe` = deterministic GUIDs of the size/colour label. Stock for these comes only from `DownloadStockColorSizeBranch(Delta)`.
 - `GrFa=false`: the single variant is the item itself; its SKU is stored in `Artikel.Matchcode` (match key), stock comes from `DownloadStockBranch(Delta)`.
-- The mock seed is generated from the shop's current catalog by `backend/apps/backend/src/scripts/export-tricon-mock-seed.ts` into `backend/apps/tricon-mock/seed/catalog.json` (committed, so the mock runs without a shop DB). Matching on SKU is a mock convention; with real TriBike data, matching will be on whatever key BikeOne actually maintains (likely EAN or Artikelnummer) — revisit then.
+- Artikel texts and data in the mock: `Hersteller` = brand (Medusa collection title), `Modelljahr` = seed year, `Gewicht` = a test weight in kg, `I_Beschreibung` = `<p>[TriCon-Mock] Beschreibung für <title>.</p><p>Testtext aus dem TriCon-Mock, keine Herstellerangabe.</p>` (HTML on purpose, the shop strips it). No geometry fields: the reference has none.
+- The shop maps Artikel to products through `product.metadata.tridata_artikel` (`{ "<ArtikelNummer>": { "<axis title>": "<value>" } }`). The mock exposes the axis values of each Artikel as `source.axes` in `GET /api/items`; the shop's dev script `src/scripts/assign-tridata-artikel-from-mock.ts` writes the mapping from it.
+- The mock seed is generated from the shop's **published** products by `backend/apps/backend/src/scripts/export-tricon-mock-seed.ts` into `backend/apps/tricon-mock/seed/catalog.json` (committed, so the mock runs without a shop DB). Matching on SKU is a mock convention; with real TriBike data, matching will be on whatever key BikeOne actually maintains (likely EAN or Artikelnummer) — revisit then.
 
 ## Functions implemented by the mock
 
@@ -90,9 +94,10 @@ Parameters are child elements of the operation element (besides `IdentifyGuid`).
 
 | Function | Params | Result record | Shop relies on |
 | --- | --- | --- | --- |
-| `DownloadArtikelAll` | — | `Artikel` (all online items) | `ArtikelID`, `ArtikelNummer`, `ArtikelName`, `Matchcode`, `GrFa`, `I_VKbrutto`, `MehrwertSteuerSatz`, `I_IstOnlineAktiv`, `LastChange` |
+| `DownloadArtikelAll` | — | `Artikel` (all online items) | `ArtikelID`, `ArtikelNummer`, `ArtikelName`, `Matchcode`, `GrFa`, `I_VKbrutto`, `MehrwertSteuerSatz`, `I_IstOnlineAktiv`, `LastChange`; catalog sync also `ArtikelBeschreibung`, `Kurzbeschreibung`, `I_Beschreibung`, `Gewicht`, `Hersteller`, `Modelljahr` |
 | `DownloadArtikel` | `LastChange` | `Artikel` changed since | same |
-| `DownloadGrFaKombi` | — | `ArtikelGrFaKombi` (all) | `ArtikelGrFaKombiID`, `Artikel`, `Artikelnummer`, `EAN`, `Barcode`, `FarbeBezeichnung`, `GroesseBezeichnung`, `LastChange` |
+| `DownloadGrFaKombi` | — | `ArtikelGrFaKombi` (all) | `ArtikelGrFaKombiID`, `Artikel`, `Groesse`, `Farbe`, `Artikelnummer`, `EAN`, `Barcode`, `FarbeBezeichnung`, `GroesseBezeichnung`, `LastChange` |
+| `DownloadGroesse` | — | `Groesse` (all sizes used by a Kombi) | `GroesseID`, `Bezeichnung`, `Positionsnummer` (sort order: letter sizes XS..XL, then numbers ascending) |
 | `DownloadStockBranch` | — | `StockBranch` per non-GrFa item × branch | `ArtikelID`, `Lagerbestand`, `Reserviert`, `Bestellt`, `MengeVerfuegbar`, `Filialname`, `LastChange` |
 | `DownloadStockBranchDelta` | `LastChange` | same, changed since | same |
 | `DownloadStockColorSizeBranch` | — | `StockColorSizeBranch` per Kombi × branch | `ArtikelID`, `ArtikelGrFaKombinationenID`, the four quantities, `Filialname`, `LastChange` |
@@ -112,6 +117,10 @@ Parameters are child elements of the operation element (besides `IdentifyGuid`).
 ### Stock semantics (mock)
 
 `MengeVerfuegbar` defaults to `max(0, Lagerbestand - Reserviert)`; the UI can override it. Every stock edit bumps the row's `LastChange` to now, so the next `*Delta` call returns it.
+
+## Shop-side catalog sync (sizes, texts)
+
+`POST /admin/tridata/sync-catalog` (dry run by default) reads `DownloadArtikelAll`, `DownloadGrFaKombi` and `DownloadGroesse` and, per product with `metadata.tridata_artikel`, adds the `Größe` option (rank = order of `Positionsnummer`), gives each existing variant the Kombi of the first size and creates the other Kombis as variants (`sku = Kombi.Artikelnummer`, `ean`/`barcode` from the Kombi, `manage_inventory=true`); then it runs the usual linking. Product texts: `description` from `I_Beschreibung`, else `ArtikelBeschreibung` (tags stripped), `variant.weight` = `Gewicht` x 1000 (kg assumed), `metadata.tridata` from `Hersteller`, `Modelljahr`, `Kurzbeschreibung`. Rules and reasons: `decisions.md`, "Frame sizes, geometry and equipment".
 
 ## Shop-side mapping of stock
 

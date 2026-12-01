@@ -42,8 +42,21 @@ export type Artikel = {
   CreateDate: string
   /** Static extra fields (EAN, Hersteller, ArtikelBeschreibung, ...). */
   extra: Record<string, string | number | boolean>
-  /** Shop reference, informational only. */
-  source: { productId: string; handle: string; variantIds: string[] }
+  /**
+   * Shop reference, informational only. `axes`: the shop option values this Artikel
+   * stands for (Schaltung, ...); read by the shop's dev script that writes
+   * `product.metadata.tridata_artikel`.
+   */
+  source: { productId: string; handle: string; variantIds: string[]; axes?: Record<string, string> }
+}
+
+/** TriBike size master data (`DownloadGroesse`). */
+export type Groesse = {
+  GroesseID: string
+  Bezeichnung: string
+  Positionsnummer: number
+  CreateDate: string
+  LastChange: string
 }
 
 export type GrFaKombi = {
@@ -125,6 +138,8 @@ export type MockState = {
   seededAt: string
   artikel: Artikel[]
   grfaKombi: GrFaKombi[]
+  /** Missing in state files written before DownloadGroesse existed. */
+  groessen?: Groesse[]
   stockBranch: StockBranchRow[]
   stockColorSizeBranch: StockColorSizeBranchRow[]
   orders: Order[]
