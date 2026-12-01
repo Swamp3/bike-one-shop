@@ -74,14 +74,14 @@
 
 @layer components {
   /* The guidelines' buttons (section 6, website .btn / .btn--ghost): 48px, Inter 700 --text-base, 2px border, --radius.
-     Primary = --accent-strong fill; ghost = --line-strong border, on dark chrome (.dark) --header-line-strong. */
+     Primary = --button-bg fill (same in both schemes, like the website); ghost = --line-strong border, on dark chrome (.dark) --header-line-strong. */
   .btn {
-    @apply inline-flex items-center justify-center gap-bo-2 rounded border-2 border-bo-accent-strong bg-bo-accent-strong px-bo-5 py-bo-2 text-center font-sans text-bo-base font-bold text-bo-accent-ink no-underline;
+    @apply inline-flex items-center justify-center gap-bo-2 rounded border-2 border-bo-button-bg bg-bo-button-bg px-bo-5 py-bo-2 text-center font-sans text-bo-base font-bold text-bo-button-ink no-underline;
     min-height: 3rem;
     line-height: 1.2;
   }
   .btn:hover {
-    @apply border-bo-accent-strong-hover bg-bo-accent-strong-hover text-bo-accent-ink;
+    @apply border-bo-button-bg-hover bg-bo-button-bg-hover text-bo-button-ink;
   }
   .btn--ghost {
     @apply border-bo-line-strong bg-transparent text-bo-ink;
@@ -117,6 +117,12 @@
   .eyebrow {
     @apply m-0 font-heading text-bo-1 font-bold uppercase leading-none text-bo-accent-strong;
     letter-spacing: 0.14em;
+  }
+
+  /* Behind a product photo (card, gallery): the studio photos are cut out on white, so the well stays light in both schemes.
+     shortcut: the light value of --surface-2 as a literal, no scheme-fixed token yet; make it one when a third place needs it. */
+  .photo-well {
+    background-color: #f1f3f5;
   }
 
   /* Column title of the dark footer, as on the website. */

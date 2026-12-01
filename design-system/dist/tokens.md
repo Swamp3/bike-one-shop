@@ -1,5 +1,5 @@
-<!-- GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
-# Token reference (v1.2.1)
+<!-- GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. -->
+# Token reference (v1.3.0)
 
 ### color
 
@@ -14,9 +14,12 @@
 | `--ink-muted` | `#495057` | `#ced4da` | lead text, dates, breadcrumbs |
 | `--ink-faint` | `#666e76` | `#9aa1a8` | the shop's third text level (hints, counts, small labels): 4.5:1 on every surface; the shop's old #868e96 was 3.32:1 |
 | `--accent` | `#e63946` | `#e63946` | focus ring and the current-page bar; as text on white it is only 4.17:1, so text and buttons use accent-strong |
-| `--accent-strong` | `#c92a37` | `#ff6b78` | links, eyebrows and the fill of a button; dark: lighter, so it reads as text on dark surfaces |
+| `--accent-strong` | `#c92a37` | `#ff6b78` | links, eyebrows and small red fills (badges); dark: lighter, so it reads as text on dark surfaces. The primary button fill is button-bg |
 | `--accent-strong-hover` | `#a8222d` | `#ff8a94` | hover of accent-strong |
-| `--accent-ink` | `#ffffff` | `#121212` | label on an accent-strong button |
+| `--accent-ink` | `#ffffff` | `#121212` | label on an accent-strong fill (badges) |
+| `--button-bg` | `#c92a37` | `#c92a37` | fill and border of the primary button, the same in both schemes like on the website: only link text (accent-strong) gets lighter in dark, the fill does not need to because its label carries the contrast |
+| `--button-bg-hover` | `#a8222d` | `#a8222d` | hover of button-bg (darker in both schemes) |
+| `--button-ink` | `#ffffff` | `#ffffff` | label on a button-bg fill, the same in both schemes |
 | `--ok` | `#277c38` | `#51cf66` | status "available": text, icon and fill (label on it: surface); 4.5:1 on the surfaces and on ok-bg (was #2b8a3e, 4.07:1 on ok-bg) |
 | `--ok-bg` | `#ebfbee` | `#193420` | background of the ok status |
 | `--wait` | `#a85700` | `#fcc419` | status "wait": text, icon and border; 4.5:1 on the surfaces and on wait-bg (was #e67700, 2.69:1 on wait-bg) |
@@ -134,6 +137,10 @@
 | `--line-strong` on `--surface-2` | 3:1 | ghost button border | 3.42 | 3.67 |
 | `--accent-ink` on `--accent-strong` | 4.5:1 | button label | 5.43 | 6.80 |
 | `--accent-ink` on `--accent-strong-hover` | 4.5:1 | button label on hover | 7.16 | 8.31 |
+| `--button-ink` on `--button-bg` | 4.5:1 | primary button label | 5.43 | 5.43 |
+| `--button-ink` on `--button-bg-hover` | 4.5:1 | primary button label on hover | 7.16 | 7.16 |
+| `--button-bg` on `--bg` | 3:1 | primary button fill against the page | 5.15 | 3.45 |
+| `--button-bg` on `--header-bg` | 3:1 | primary button fill on the dark chrome | 3.45 | 3.45 |
 | `--header-text` on `--header-bg` | 4.5:1 | header and footer text | 18.73 | 18.73 |
 | `--header-text` on `--header-surface` | 4.5:1 | menu panel | 16.67 | 16.67 |
 | `--header-muted` on `--header-bg` | 4.5:1 | footer secondary text | 10.52 | 10.52 |

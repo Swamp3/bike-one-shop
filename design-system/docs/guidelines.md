@@ -1,6 +1,6 @@
 # BikeOne Design Guidelines
 
-Stand: design-system 1.2.0 (2026-11-30). Gilt für die Website (`website/`), den Shop (`backend/apps/storefront/`, seit Stage 2 angebunden) und jedes weitere Projekt.
+Stand: design-system 1.3.0 (2026-12-01). Gilt für die Website (`website/`), den Shop (`backend/apps/storefront/`, seit Stage 2 angebunden) und jedes weitere Projekt.
 Die Werte stehen in `tokens/tokens.json` (Quelle) und `dist/` (erzeugt); die Spezimen-Seite `dist/index.html` zeigt alles gerendert, `dist/tokens.md` ist die vollständige Token- und Kontrasttabelle.
 Dieses Dokument erklärt, wann man was benutzt. Es wiederholt keine Werte, die der Generator schon ausgibt, außer dort, wo die Regel an der Zahl hängt.
 
@@ -49,7 +49,7 @@ Regel: Zeilenbreite nie in `ch` (folgt der Schrift und verschiebt beim Schriftwe
 
 Alle Werte kommen als `var(--name)`; ein Farbliteral (`#hex`, `rgb(`) im App-CSS lässt den Check `design` scheitern. Hell und Dunkel stehen in `dist/tokens.css` und `dist/tokens-dark.css`.
 
-**Dunkles Schema:** definiert und kontrastgeprüft, aber **in keiner App eingeschaltet** (offene Entscheidung des Inhabers, Punkt 1 in Abschnitt 13). Wer es einschaltet, folgt den Schritten in `design-system/README.md` (Abschnitt "Dark scheme"). Kopf, Fuß und Hero (`--header-*`) sind in beiden Schemata dunkel.
+**Dunkles Schema:** definiert und kontrastgeprüft. **Der Shop hat es** (Entscheidung des Inhabers; Systemeinstellung oder `data-theme` auf `<html>`, nur am Bildschirm, Druck bleibt hell), **die Website nicht** (d97, Punkt 1 in Abschnitt 13). Wer es in einer weiteren App einschaltet, folgt den Schritten in `design-system/README.md` (Abschnitt "Dark scheme"). Kopf, Fuß und Hero (`--header-*`) sind in beiden Schemata dunkel.
 
 ### Flächen, Linien, Text
 
@@ -70,12 +70,15 @@ Alle Werte kommen als `var(--name)`; ein Farbliteral (`#hex`, `rgb(`) im App-CSS
 | --- | --- | --- | --- |
 | Logo-Rot | Verlauf `#b90000` bis `#b20000` (aus der PNG gemessen, **kein Token**) | nur im Logo (die rote 1) | nie als UI-Farbe, nie nachfärben. Auf `#121212` hat es 2.73:1: Logos sind von WCAG-Kontrast ausgenommen, das ist so gewollt und kein Fehler, den man "korrigiert" |
 | `--accent` | `#e63946` | Fokusring auf Flächen (hell), Balken der aktuellen Seite, Nicht-Text ab 3:1 | als Textfarbe: auf Weiß nur 4.17:1, auf `--bg` 3.95:1 |
-| `--accent-strong` | `#c92a37` (dunkel `#ff6b78`) | Links, Eyebrows, Füllung eines Buttons | als Text auf der dunklen Chrome im hellen Schema: 3.45:1 (selbst berechnet, nicht in `pairs.json`); dort `--header-text` nehmen |
-| `--accent-strong-hover` | `#a8222d` (dunkel `#ff8a94`) | Hover von `--accent-strong` | |
-| `--accent-ink` | `#ffffff` (dunkel `#121212`) | Beschriftung auf einem `--accent-strong`-Button | |
+| `--accent-strong` | `#c92a37` (dunkel `#ff6b78`) | Links, Eyebrows, kleine rote Flächen (Zähler-Badges) | als Füllung eines Buttons (dafür `--button-bg`); als Text auf der dunklen Chrome im hellen Schema: 3.45:1 (selbst berechnet, nicht in `pairs.json`); dort `--header-text` nehmen |
+| `--accent-strong-hover` | `#a8222d` (dunkel `#ff8a94`) | Hover eines Links | als Button-Hover (dafür `--button-bg-hover`) |
+| `--accent-ink` | `#ffffff` (dunkel `#121212`) | Beschriftung auf einer `--accent-strong`-Fläche (Zähler-Badge) | auf einem Button (dafür `--button-ink`) |
+| `--button-bg` | `#c92a37` (dunkel gleich) | Füllung und Rand des Primär-Buttons, in beiden Schemata gleich wie auf der Website | als Textfarbe im dunklen Schema (dort ist Text `--accent-strong`) |
+| `--button-bg-hover` | `#a8222d` (dunkel gleich) | Hover des Primär-Buttons, in beiden Schemata dunkler | |
+| `--button-ink` | `#ffffff` (dunkel gleich) | Beschriftung des Primär-Buttons | |
 | `--focus` | `#e63946` (dunkel `#ff6b78`) | Fokusring auf Flächen | |
 
-Regel in einem Satz: `--accent` für Ring und Balken, `--accent-strong` für Text und Buttons, das Logo-Rot nur im Logo.
+Regel in einem Satz: `--accent` für Ring und Balken, `--accent-strong` für Text (im Dunkeln heller), `--button-*` für die Button-Füllung (in beiden Schemata gleich), das Logo-Rot nur im Logo.
 
 ### Status
 
@@ -114,14 +117,16 @@ Regel in einem Satz: `--accent` für Ring und Balken, `--accent-strong` für Tex
 | Nicht-Text (Rand eines Bedienelements, Fokusring, Balken) | 3:1 | `pairs.json` |
 | Dekoration (`--line`) | keine | |
 
-Jedes der 27 Paare in `pairs.json` wird in beiden Schemata geprüft (`npm run check` im Design-System, `npm run a11y` in der Website). Ein neues Token mit Text- oder Randfunktion bekommt in derselben Änderung sein Paar. Auszug der Zahlen (hell, dunkel), die Regeln tragen:
+Jedes der 51 Paare in `pairs.json` wird in beiden Schemata geprüft (`npm run check` im Design-System, `npm run a11y` in der Website). Ein neues Token mit Text- oder Randfunktion bekommt in derselben Änderung sein Paar. Auszug der Zahlen (hell, dunkel), die Regeln tragen:
 
 | Paar | Min. | Hell | Dunkel |
 | --- | --- | --- | --- |
 | `--ink` auf `--bg` | 4.5 | 14.63 | 17.77 |
 | `--ink-muted` auf `--surface-2` (schwächstes Textpaar) | 4.5 | 7.35 | 9.35 |
 | `--accent-strong` auf `--surface-2` (schwächstes Link-Paar) | 4.5 | 4.88 | 5.07 |
-| `--accent-ink` auf `--accent-strong` (Button) | 4.5 | 5.43 | 6.80 |
+| `--accent-ink` auf `--accent-strong` (Zähler-Badge) | 4.5 | 5.43 | 6.80 |
+| `--button-ink` auf `--button-bg` / `--button-bg-hover` (Button) | 4.5 | 5.43 / 7.16 | 5.43 / 7.16 |
+| `--button-bg` auf `--bg` / `--header-bg` (Füllung gegen die Fläche) | 3 | 5.15 / 3.45 | 3.45 / 3.45 |
 | `--focus` auf `--bg` / `--surface` / `--surface-2` | 3 | 3.95 / 4.17 / 3.75 | 6.80 / 6.05 / 5.07 |
 | `--line-strong` auf `--bg` / `--surface` / `--surface-2` | 3 | 3.61 / 3.80 / 3.42 | 4.93 / 4.38 / 3.67 |
 | `--header-text` auf `--header-bg` | 4.5 | 18.73 | 18.73 |
@@ -129,7 +134,7 @@ Jedes der 27 Paare in `pairs.json` wird in beiden Schemata geprüft (`npm run ch
 | `--accent` auf `--header-bg` (Balken im Menü) | 3 | 4.49 | 4.49 |
 | `--header-line-strong` auf `--header-bg` | 3 | 3.52 | 3.52 |
 
-Alle 27 Paare: `dist/tokens.md`.
+Alle 51 Paare: `dist/tokens.md`.
 
 ## 4. Abstand, Radius, Tiefe, Bewegung, Ebenen, Breakpoints
 
@@ -160,9 +165,12 @@ Komponenten sind **CSS und dokumentiertes Markup, keine geteilten Framework-Komp
 
 | Variante | Rezept | Kontrast |
 | --- | --- | --- |
-| Primär (`.btn`) | Füllung und Rand `--accent-strong`, Text `--accent-ink`, hover `--accent-strong-hover`; Inter 700, `--text-base`, `min-height: 3rem`, `--radius`, 2px Rand | Text 5.43:1 (hover 7.16:1) hell |
+| Primär (`.btn`) | Füllung und Rand `--button-bg`, Text `--button-ink`, hover Füllung und Rand `--button-bg-hover`; Inter 700, `--text-base`, `min-height: 3rem`, `--radius`, 2px Rand. In beiden Schemata gleich (Entscheidung des Inhabers, 2026-12-01) | Text 5.43:1 (hover 7.16:1), hell und dunkel |
 | Sekundär (`.btn--ghost`) | transparent, Text `--ink`, Rand `--line-strong`; hover Füllung `--surface-2`, Rand `--ink` | Rand ab 3.42:1 |
 | Auf Dunkel (`.dark .btn--ghost`) | Text `--header-text`, Rand `--header-line-strong`; hover Füllung `--header-hover`, Rand `--header-text`. Der Primär-Button bleibt auf Dunkel unverändert | Rand 3.52:1 |
+| Deaktiviert (`.btn:disabled`, `[aria-disabled="true"]`; Shop) | Rand `--line`, Fläche `--surface-2`, Text `--ink-faint`, `cursor: not-allowed`; kein Hover | Text ab 4.5:1 (`--ink-faint` auf `--surface-2`); deaktivierte Bedienelemente sind von WCAG 1.4.3 und 1.4.11 ausgenommen |
+
+Füllkontrast: die Füllung hat auf `--bg` und `--header-bg` mindestens 3:1 (in `pairs.json`), auf `--surface-2` im dunklen Schema nur 2.57:1. Das ist zulässig und kein Paar: ein beschrifteter Button wird an seiner Beschriftung erkannt, WCAG 1.4.11 verlangt für ihn keinen Füllkontrast.
 
 Do:
 - Pro Bereich ein Primär-Button; die Hauptaktion heißt "Termin buchen".
@@ -321,7 +329,7 @@ Don't: keine Anglizismen, wo ein deutsches Wort geläufig ist; keine Ausrufezeic
 
 7. Mit dem Dunkel-Schema: `tokens-dark.css` in die Sync-Liste, Theme-Schalter mit `data-theme`, jede Seite in Dunkel prüfen, Dunkel-Paare in den Check der App, `theme-color` für Dunkel, Entscheidung festhalten (README, Abschnitt "Dark scheme").
 
-## 12a. Shop: Entscheidungen des Inhabers (2026-11-30)
+## 12a. Shop: Entscheidungen des Inhabers (2026-11-30, ergänzt 2026-12-01)
 
 Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Website, gilt diese Liste; Details und die gemessenen Unterschiede:
 `.working-files/design-system/gap-analysis.md`.
@@ -336,6 +344,10 @@ Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Websit
 | Markenzeile | über dem Produkttitel als Eyebrow wie auf der Website: Space Grotesk 700, Großbuchstaben, 0.14em, `--text-1`, `--accent-strong` |
 | Ecken | nur `--radius`, `--radius-lg`, `--radius-pill`; Buttons nie eckig |
 | Buttons | Rezept aus Abschnitt 6, Beschriftung ohne Schlusspunkt |
+| Button-Farbe | der Primär-Button sieht in beiden Schemata aus wie auf der Website: Füllung `#c92a37`, hover `#a8222d`, weiße Schrift (`--button-*`, seit 1.3.0). Im dunklen Schema wird nur Linktext heller (`--accent-strong`); die roten Zähler-Badges (Warenkorb, Filter, Bestellstatus, Bauteil-Gruppe) bleiben vorerst auf `--accent-strong` (offen, Punkt 8 in Abschnitt 13) (2026-12-01) |
+| Kaufbutton | Beschriftung ohne Preis ("In den Warenkorb"). Der Preis steht einmal, groß unter dem Produkttitel, live mit Variante und Aufpreis (`aria-live="polite"`), direkt darunter der PAngV-Hinweis "inkl. MwSt., zzgl. Versand"; in der mobilen Leiste Titel links und Preis rechts in einer Zeile (2026-12-01) |
+| Größenwahl | Größe als eigene Option direkt über dem Kaufbutton (Reihenfolge Schaltung, Farbe, Upgrade Laufräder, Größe), Knöpfe wie die übrigen Optionen (44 px, `aria-pressed`), Werte in TriCon-Reihenfolge. Die Größe ist beim Öffnen nicht gewählt (außer bei nur einer Größe oder `?v_id=`); der Kaufbutton heißt dann "Größe wählen", bleibt aktiv und setzt beim Klick den Fokus auf die erste Größe, darunter "Bitte wähle eine Größe." (`role="status"`, `--accent-strong` plus Symbol). Zweite Zeile je Knopf nur bei Bedarf: Aufpreis, "ausverkauft" oder "nicht verfügbar" (bleibt wählbar). Der Preis gilt für die Teilauswahl ("ab" nur, wenn die passenden Varianten verschieden kosten). Unter dem PAngV-Hinweis "Material · ca. Gewicht", unter den Größen "Passt bei etwa … cm Körpergröße" mit Link zur Geometrie, wenn Daten da sind. Mobile Leiste: beide Knöpfe öffnen in diesem Zustand die Auswahl (2026-12-01) |
+| Geometrietabelle | Abschnitt "Geometrie" in voller Breite: Größen als Spalten, erste Zeile Körpergröße, Einheit im Zeilenkopf, Zahlen de-DE mit Tabellenziffern; erste Spalte bleibt beim seitlichen Scrollen stehen, nur die Tabelle scrollt (fokussierbarer Bereich); Spalte der gewählten Größe wie ein gewählter Optionsknopf hinterlegt. Darunter die Quelle mit Stand. Die Abschnitte unter dem Kaufbereich (Beschreibung, Ausstattung, Herstellerinformationen, Geometrie, Versand & Rückgabe) sind offen, mit Ankerlinks; ein Abschnitt ohne Daten entfällt samt Link (2026-12-01) |
 | Link zur Website | Logo führt zur Shop-Startseite; ein sichtbarer Link "Service & Termine" im Kopf, im mobilen Menü und im Fuß führt zur Website (Plan: `.working-files/shop-hero-and-website-link/plan.md`) |
 | Hero | dasselbe Foto und dieselbe Abdunklung wie die Website (Poster des Films, auf dem Handy der Hochformat-Ausschnitt) |
 
@@ -343,10 +355,11 @@ Website und Shop sollen gleich aussehen. Wo der Shop mehr braucht als die Websit
 
 | # | Frage | Standard, bis es beantwortet ist |
 | --- | --- | --- |
-| 1 | Dunkles Schema einschalten? | nein; Werte bleiben definiert und geprüft |
+| 1 | Dunkles Schema auf der Website einschalten? (im Shop eingeschaltet, Entscheidung des Inhabers) | nein (d97); Werte bleiben definiert und geprüft |
 | 2 | ~~Status-Farben im hellen Schema korrigieren~~ erledigt in 1.2.0 (Stage 2.2) | |
 | 3 | Schutzraum und Mindestgröße des Logos bestätigen (Designer) | Vorschlag aus Abschnitt 8 |
 | 4 | Foto-Stil und Rechte `DAY2_*` | nur technische Regeln |
 | 5 | Fehler-Token und Formular-Rezept bestätigen | `--accent-strong` plus Symbol |
 | 6 | Zahlen-, Datums- und Zeitformate bestätigen | Abschnitt 9 |
 | 7 | Stage 1b: elf Schriftstufen auf etwa sieben | offen, Major-Version |
+| 8 | Rote Zähler-Badges (Warenkorb, Filter, Bestellstatus, Bauteil-Gruppe) wie der Button auf `--button-*`? | nein: `--accent-strong`/`--accent-ink`, im dunklen Schema hellrot mit dunkler Schrift |

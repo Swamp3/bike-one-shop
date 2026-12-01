@@ -82,7 +82,7 @@ How to retrofit JetBrains Mono, if the owner ever wants it:
 
 Defined and contrast-checked (every pair of `pairs.json` passes WCAG AA in both schemes). **The shop has it** (owner decision; `globals.css` imports `tokens-dark.css` for screen only, so print stays light; switching is the system setting or `data-theme` on `<html>`, as before). The website does not (d97): it has not been reviewed in dark.
 Values: the website's dark chrome (header, footer and hero stay dark in both schemes) and the shop's draft dark values (`backend/apps/storefront/src/styles/globals.css`), with a lighter `--accent-strong`/`--focus`
-(`#ff6b78`) and a dark `--accent-ink` so links and buttons keep 4.5:1 on dark surfaces.
+(`#ff6b78`) and a dark `--accent-ink` so links and badges keep 4.5:1 on dark surfaces. The primary button (`--button-bg`, `--button-bg-hover`, `--button-ink`, since 1.3.0) has the same values in both schemes, like on the website.
 `dist/tokens-dark.css` has the two selectors an app needs: `:root[data-theme="dark"]` (explicit choice) and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` (system setting unless the visitor chose light), so an explicit toggle always wins over the system.
 
 To switch it on in an app: add `tokens-dark.css` to the sync list in `sync.mjs`, import it right after `tokens.css`, add a theme toggle that sets `data-theme` on `<html>` (and remembers it), review every page in dark (photos, scrims, embeds, the `ui` text-on-photo measurement), add the dark pairs to the app's `a11y` check, and decide it in the decision ledger.

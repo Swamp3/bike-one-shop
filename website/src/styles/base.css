@@ -35,10 +35,10 @@ address { font-style: normal; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-height: 3rem; padding: 0.7rem 1.4rem; border: 2px solid var(--accent-strong); border-radius: var(--radius);
-  background: var(--accent-strong); color: var(--accent-ink); font: 700 var(--text-base)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  min-height: 3rem; padding: 0.7rem 1.4rem; border: 2px solid var(--button-bg); border-radius: var(--radius);
+  background: var(--button-bg); color: var(--button-ink); font: 700 var(--text-base)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
 }
-.btn:hover { background: var(--accent-strong-hover); border-color: var(--accent-strong-hover); color: var(--accent-ink); }
+.btn:hover { background: var(--button-bg-hover); border-color: var(--button-bg-hover); color: var(--button-ink); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn--ghost:hover { background: var(--surface-2); color: var(--ink); border-color: var(--ink); }
 .dark .btn--ghost { color: var(--header-text); border-color: var(--header-line-strong); }

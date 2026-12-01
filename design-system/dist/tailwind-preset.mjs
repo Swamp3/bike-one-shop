@@ -1,4 +1,4 @@
-// GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+// GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
 // Tokens only, every value a var(): the dark scheme needs no second preset. Keys carry a bo prefix so extend never overrides a Tailwind default.
 export default {
   "theme": {
@@ -17,6 +17,9 @@ export default {
           "accent-strong": "var(--accent-strong)",
           "accent-strong-hover": "var(--accent-strong-hover)",
           "accent-ink": "var(--accent-ink)",
+          "button-bg": "var(--button-bg)",
+          "button-bg-hover": "var(--button-bg-hover)",
+          "button-ink": "var(--button-ink)",
           "ok": "var(--ok)",
           "ok-bg": "var(--ok-bg)",
           "wait": "var(--wait)",
