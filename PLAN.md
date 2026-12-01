@@ -358,6 +358,24 @@ Status: **done**
 - Verified in-browser: real add-to-cart end-to-end (select a size →
   cart mutation → header badge count updates), all 4 product pages
   render, mobile sticky bar now visually consistent.
+- **Update 2026-12-01 (sizes, geometry, gallery fix):** size selection
+  (`Größe` option, not preselected; cart button "Größe wählen" focuses the
+  sizes and says why; "ausverkauft" / "nicht verfügbar" per value; price
+  and surcharges for the partial selection; "Material · ca. Gewicht" under
+  the price; fit note "Passt bei etwa … cm Körpergröße"), sections
+  Beschreibung / Ausstattung (overview + equipment groups from
+  `metadata.details`) / Herstellerinformationen / Geometrie (sizes as
+  columns, sticky first column) / Versand with anchor links. Selection,
+  matching variants and selected variant live in
+  `product-options-context` (also the `?v_id=` sync). Gallery now follows
+  the variant <-> image links, so changing the Schaltung changes the photo
+  (`lib/util/gallery-images.ts`). Rules: guide 12a "Größenwahl",
+  "Geometrietabelle"; data decisions:
+  `planning/3-Architecture_Tech_Stack/decisions.md` ("Frame sizes, geometry
+  and equipment"). Self-checks: `scripts/check-gallery-images.mjs`,
+  `check-variant-selection.mjs`, `check-bike-details.mjs`. Geometry and
+  equipment are only example data on `cervelo-s5` in dev; real
+  manufacturer files are open (TODO.md).
 
 ### Task 10 — Custom storefront: cart & checkout
 Status: **done**

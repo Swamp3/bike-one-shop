@@ -40,7 +40,7 @@ export default function BikeOneProductCard({
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-bo-line bg-bo-surface transition-colors hover:border-bo-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-accent"
     >
       {/* Fixed light grey in dark mode too: multiply would darken the bike on a dark stage. */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#f1f3f5]">
+      <div className="relative aspect-[16/10] overflow-hidden photo-well">
         {image ? (
           <Image
             src={image}

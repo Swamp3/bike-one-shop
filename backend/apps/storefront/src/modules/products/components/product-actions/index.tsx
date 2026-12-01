@@ -6,21 +6,25 @@ import {
   ResolvedConfigurableSlot,
   ResolvedConfigurableSlotOption,
 } from "@lib/types/configurable-slot"
+import { parseBikeDetails, weightText } from "@lib/util/bike-details"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { convertToLocale } from "@lib/util/money"
+import { optionAvailability, optionSurcharges } from "@lib/util/variant-selection"
 import { HttpTypes } from "@medusajs/types"
 import { useProductOptionsContext } from "@modules/products/components/product-options-context"
 import ColorSwatchSelect from "@modules/products/components/product-actions/color-swatch-select"
 import ConfigurableSlotSelect from "@modules/products/components/product-actions/configurable-slot-select"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
-import { isColorOption } from "@modules/products/components/product-actions/option-title"
-import { isEqual } from "lodash"
-import { useParams, usePathname, useSearchParams } from "next/navigation"
+import {
+  isColorOption,
+  isSizeOption,
+  sortOptions,
+} from "@modules/products/components/product-actions/option-title"
+import { useParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import PriceNote from "@modules/products/components/price-note"
 import MobileActions from "./mobile-actions"
-import { useRouter } from "next/navigation"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -30,28 +34,18 @@ type ProductActionsProps = {
   configurableSlots?: ResolvedConfigurableSlot[]
 }
 
-const optionsAsKeymap = (
-  variantOptions: HttpTypes.StoreProductVariant["options"]
-) => {
-  return variantOptions?.reduce((acc: Record<string, string>, varopt) => {
-    if (varopt.option_id) acc[varopt.option_id] = varopt.value
-    return acc
-  }, {})
-}
-
 export default function ProductActions({
   product,
   disabled,
   configurableSlots = [],
 }: ProductActionsProps) {
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-
   // Shared with `BikeOneGallery` via `ProductOptionsProvider` (see
   // `templates/index.tsx`) so selecting a color also updates the gallery
   // caption, instead of each component holding its own selection state.
-  const { options, setOptionValue } = useProductOptionsContext()
+  const { options, setOptionValue, matchingVariants, selectedVariant } =
+    useProductOptionsContext()
+  // After a click on "Größe wählen": focus the size row and say why nothing happened.
+  const [selectionHint, setSelectionHint] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
   const countryCode = useParams().countryCode as string
 
@@ -85,41 +79,12 @@ export default function ProductActions({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [configurableSlots])
 
-  const selectedVariant = useMemo(() => {
-    if (!product.variants || product.variants.length === 0) {
-      return
-    }
-
-    return product.variants.find((v) => {
-      const variantOptions = optionsAsKeymap(v.options)
-      return isEqual(variantOptions, options)
-    })
-  }, [product.variants, options])
-
-  //check if the selected options produce a valid variant
-  const isValidVariant = useMemo(() => {
-    return product.variants?.some((v) => {
-      const variantOptions = optionsAsKeymap(v.options)
-      return isEqual(variantOptions, options)
-    })
-  }, [product.variants, options])
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString())
-    const value = isValidVariant ? selectedVariant?.id : null
-
-    if (params.get("v_id") === value) {
-      return
-    }
-
-    if (value) {
-      params.set("v_id", value)
-    } else {
-      params.delete("v_id")
-    }
-
-    router.replace(pathname + "?" + params.toString())
-  }, [selectedVariant, isValidVariant])
+  const sortedOptions = useMemo(
+    () => sortOptions(product.options ?? []),
+    [product.options]
+  )
+  // The first option still to choose (in practice the size), if any.
+  const missingOption = sortedOptions.find((o) => options[o.id] === undefined)
 
   // check if the selected variant is in stock
   const inStock = useMemo(() => {
@@ -238,9 +203,24 @@ export default function ProductActions({
     product,
     variantId: selectedVariant?.id,
   })
-  const activePrice = selectedVariant ? variantPrice : cheapestPrice
+  // Without a complete selection: the prices of the variants matching what is chosen
+  // so far (the size open); "ab" only when they differ.
+  const partial = useMemo(() => {
+    const priced = matchingVariants.filter((v) => v.calculated_price)
+    const amounts = priced.map((v) => v.calculated_price!.calculated_amount ?? 0)
+    if (!priced.length) return null
+    const cheapest = priced[amounts.indexOf(Math.min(...amounts))]
+    return {
+      price: getProductPrice({ product, variantId: cheapest.id }).variantPrice,
+      from: Math.max(...amounts) > Math.min(...amounts),
+    }
+  }, [product, matchingVariants])
+  const activePrice = selectedVariant
+    ? variantPrice
+    : partial?.price ?? cheapestPrice
+  const showFrom = !selectedVariant && (partial ? partial.from : true)
 
-  // The running total shown on the CTA/mobile bar: the selected variant's
+  // The running total shown under the title and in the mobile bar: the selected variant's
   // price plus the live-computed slot delta, so switching Laufradsatz
   // options updates it immediately.
   const totalPrice =
@@ -250,40 +230,134 @@ export default function ProductActions({
           currency_code: activePrice.currency_code,
         })
       : activePrice?.calculated_price
+  const priceLabel = totalPrice ? `${showFrom ? "ab " : ""}${totalPrice}` : undefined
 
+  // "Carbon · ca. 7,4 kg": material, and the weight of the selected variant, else the lightest match.
+  const specLine = [
+    product.material,
+    weightText((selectedVariant ? [selectedVariant] : matchingVariants).map((v) => v.weight)),
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
+  // "Passt bei etwa 170-178 cm Körpergröße" under the sizes, from the manufacturer data.
+  const details = useMemo(() => parseBikeDetails(product.metadata?.details), [product.metadata])
+  const sizeOption = sortedOptions.find((o) => isSizeOption(o.title))
+  const riderHeight = sizeOption
+    ? details?.geometry?.rider_height_cm?.[options[sizeOption.id] ?? ""]
+    : undefined
+  const fitNote = riderHeight ? (
+    <p className="m-0 text-bo-2 text-bo-ink-muted" data-testid="size-fit-note">
+      Passt bei etwa {riderHeight} cm Körpergröße
+      {details?.source.example ? " (Beispieldaten)" : ""}.{" "}
+      <a href="#geometrie" className="link">
+        Geometrie ansehen
+      </a>
+    </p>
+  ) : undefined
+
+  const currencyCode = activePrice?.currency_code
+  // "+ 1.000 €" per option value, from the real variant prices under the current selections.
+  const surcharges = useMemo(() => {
+    const result: Record<string, Record<string, string>> = {}
+    if (!currencyCode) return result
+    const amounts = optionSurcharges(product.variants ?? [], product.options ?? [], options)
+    for (const [optionId, values] of Object.entries(amounts)) {
+      result[optionId] = Object.fromEntries(
+        Object.entries(values).map(([value, amount]) => [
+          value,
+          `+ ${convertToLocale({
+            amount,
+            currency_code: currencyCode,
+            // whole euros without cents, like configurable-slot-select; never round a cent surcharge away
+            maximumFractionDigits: Number.isInteger(amount) ? 0 : undefined,
+          })}`,
+        ])
+      )
+    }
+    return result
+  }, [product.variants, product.options, options, currencyCode])
+
+  // "ausverkauft" / "nicht verfügbar" per option value under the other current selections.
+  const availability = useMemo(
+    () => optionAvailability(product.variants ?? [], product.options ?? [], options),
+    [product.variants, product.options, options]
+  )
+
+  const showHint = selectionHint && !!missingOption
   const ctaDisabled =
-    !inStock || !selectedVariant || !!disabled || isAdding || !isValidVariant
+    !!disabled || isAdding || (!missingOption && (!selectedVariant || !inStock))
 
-  const ctaLabel = !selectedVariant
-    ? "Größe wählen"
-    : !inStock || !isValidVariant
+  const ctaLabel = missingOption
+    ? `${missingOption.title} wählen`
+    : !selectedVariant
+    ? "Nicht verfügbar"
+    : !inStock
     ? "Ausverkauft"
     : isAdding
     ? "Wird hinzugefügt …"
-    : totalPrice
-    ? `In den Warenkorb — ${totalPrice}`
     : "In den Warenkorb"
+
+  const onCta = () => {
+    if (missingOption) {
+      setSelectionHint(true)
+      document
+        .querySelector<HTMLButtonElement>(`#option-${missingOption.id} button`)
+        ?.focus()
+      return
+    }
+    handleAddToCart()
+  }
 
   return (
     <>
       <div className="flex flex-col gap-y-4" ref={actionsRef}>
+        {totalPrice && (
+          <div className="-mt-1 mb-1">
+            <p
+              className="m-0 font-sans text-bo-11 font-bold leading-tight tabular-nums text-bo-ink"
+              data-testid="product-price"
+              aria-live="polite"
+            >
+              {priceLabel}
+            </p>
+            <PriceNote href="#versand" className="mt-1" />
+            {specLine && (
+              <p className="m-0 mt-1 text-bo-2 tabular-nums text-bo-ink-muted" data-testid="product-spec-line">
+                {specLine}
+              </p>
+            )}
+          </div>
+        )}
+
         {(product.variants?.length ?? 0) > 1 && (
           <div className="flex flex-col gap-y-4">
-            {(product.options || []).map((option) => {
-              const isColor = isColorOption(option.title)
-              const Selector = isColor ? ColorSwatchSelect : OptionSelect
+            {sortedOptions.map((option) => {
+              const props = {
+                option,
+                current: options[option.id],
+                updateOption: setOptionValue,
+                title: option.title ?? "",
+                surcharges: surcharges[option.id],
+                disabled: !!disabled || isAdding,
+              }
               return (
-                <div key={option.id}>
-                  <Selector
-                    option={option}
-                    current={options[option.id]}
-                    updateOption={setOptionValue}
-                    title={option.title ?? ""}
-                    data-testid={
-                      isColor ? "product-options-color" : "product-options"
-                    }
-                    disabled={!!disabled || isAdding}
-                  />
+                <div key={option.id} id={`option-${option.id}`}>
+                  {isColorOption(option.title) ? (
+                    <ColorSwatchSelect {...props} data-testid="product-options-color" />
+                  ) : (
+                    <OptionSelect
+                      {...props}
+                      availability={availability[option.id]}
+                      hint={
+                        showHint && missingOption?.id === option.id
+                          ? `Bitte wähle eine ${option.title}.`
+                          : undefined
+                      }
+                      note={option.id === sizeOption?.id ? fitNote : undefined}
+                      data-testid="product-options"
+                    />
+                  )}
                 </div>
               )
             })}
@@ -315,25 +389,27 @@ export default function ProductActions({
 
         <button
           type="button"
-          onClick={handleAddToCart}
+          onClick={onCta}
           disabled={ctaDisabled}
           data-testid="add-product-button"
           className="btn w-full"
         >
           {ctaLabel}
         </button>
-        <PriceNote href="#versand" className="-mt-2 text-center" />
         <MobileActions
           product={product}
-          variant={selectedVariant}
-          options={options}
           updateOptions={setOptionValue}
-          inStock={inStock}
+          options={options}
+          sortedOptions={sortedOptions}
+          ctaLabel={ctaLabel}
+          ctaDisabled={ctaDisabled}
+          needsSelection={!!missingOption}
           handleAddToCart={handleAddToCart}
-          isAdding={isAdding}
           show={!inView}
           optionsDisabled={!!disabled || isAdding}
-          priceOverride={totalPrice}
+          price={priceLabel}
+          surcharges={surcharges}
+          availability={availability}
         />
       </div>
     </>

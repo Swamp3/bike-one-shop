@@ -1,6 +1,9 @@
 "use client"
 
+import { matchesSelection } from "@lib/util/variant-selection"
 import { HttpTypes } from "@medusajs/types"
+import { isSizeOption } from "@modules/products/components/product-actions/option-title"
+import { isEqual } from "lodash"
 import {
   createContext,
   useContext,
@@ -22,6 +25,10 @@ type ProductOptionsContextValue = {
   getOptionValueByTitle: (title: string) => string | undefined
   /** `product.metadata.color_swatches`: colour name -> hex, edited in the admin's product metadata. */
   colorSwatches: unknown
+  /** Variants that have a value for every option and match every *selected* option. */
+  matchingVariants: HttpTypes.StoreProductVariant[]
+  /** The one variant matching a complete selection, if any. */
+  selectedVariant: HttpTypes.StoreProductVariant | undefined
 }
 
 const ProductOptionsContext = createContext<ProductOptionsContextValue | null>(
@@ -53,11 +60,25 @@ const defaultVariant = (product: HttpTypes.StoreProduct) => {
 }
 
 /**
+ * The selection a page opens with: the default variant's values, except the size
+ * (the shopper picks it, as on Canyon), unless there is only one size.
+ */
+const initialSelection = (product: HttpTypes.StoreProduct): SelectedOptions => {
+  const selection: SelectedOptions = optionsAsKeymap(defaultVariant(product)?.options) ?? {}
+  for (const option of product.options ?? []) {
+    if (isSizeOption(option.title) && (option.values?.length ?? 0) > 1) {
+      delete selection[option.id]
+    }
+  }
+  return selection
+}
+
+/**
  * Owns the single source of truth for the shopper's option selection
- * (Frame Size, Farbe, ...) on a PDP, so it can be shared between
- * `ProductActions` (which reads it to resolve the selected variant) and
- * `BikeOneGallery` (which reads it to caption the placeholder with the
- * selected color) without either building its own parallel state.
+ * (Schaltung, Farbe, Größe, ...) on a PDP, so it can be shared between
+ * `ProductActions` (selected variant, price, availability), `BikeOneGallery`
+ * (photos of the matching variants) and the spec/geometry sections, without
+ * any of them building its own parallel state.
  */
 export function ProductOptionsProvider({
   product,
@@ -66,18 +87,40 @@ export function ProductOptionsProvider({
   product: HttpTypes.StoreProduct
   children: React.ReactNode
 }) {
-  // Preselect a variant so the page never opens with nothing chosen.
-  const [options, setOptions] = useState<SelectedOptions>(
-    () => optionsAsKeymap(defaultVariant(product)?.options) ?? {}
+  // Preselect everything but the size, so price and photos are right from the start.
+  const [options, setOptions] = useState<SelectedOptions>(() =>
+    initialSelection(product)
   )
 
   // A shared link (?v_id=...) wins over the default. Read on the client only,
   // so the page needs no Suspense boundary for useSearchParams.
+  const [urlRead, setUrlRead] = useState(false)
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("v_id")
     const fromUrl = product.variants?.find((v) => v.id === id)
     if (fromUrl) setOptions(optionsAsKeymap(fromUrl.options) ?? {})
+    setUrlRead(true)
   }, [product.variants])
+
+  // Keep ?v_id= in step with the selection, but only after the link was read:
+  // writing earlier replaced a shared variant with the default one.
+  // replaceState instead of router.replace: no server round trip per click.
+  useEffect(() => {
+    if (!urlRead) return
+    const variant = product.variants?.find((v) =>
+      isEqual(optionsAsKeymap(v.options), options)
+    )
+    const params = new URLSearchParams(window.location.search)
+    if (params.get("v_id") === (variant?.id ?? null)) return
+    if (variant) params.set("v_id", variant.id)
+    else params.delete("v_id")
+    const query = params.toString()
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + (query ? `?${query}` : "")
+    )
+  }, [urlRead, options, product.variants])
 
   const setOptionValue = (optionId: string, value: string) => {
     setOptions((prev) => ({
@@ -94,15 +137,33 @@ export function ProductOptionsProvider({
     return options[option.id]
   }
 
+  const matchingVariants = useMemo(
+    () =>
+      (product.variants ?? []).filter((v) =>
+        matchesSelection(v, product.options ?? [], options)
+      ),
+    [product.options, product.variants, options]
+  )
+
+  const selectedVariant = useMemo(
+    () =>
+      (product.options ?? []).every((o) => options[o.id] !== undefined)
+        ? matchingVariants[0]
+        : undefined,
+    [product.options, options, matchingVariants]
+  )
+
   const value = useMemo(
     () => ({
       options,
       setOptionValue,
       getOptionValueByTitle,
       colorSwatches: product.metadata?.color_swatches,
+      matchingVariants,
+      selectedVariant,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [options, product.options]
+    [options, product.options, matchingVariants, selectedVariant]
   )
 
   return (

@@ -3,6 +3,7 @@
 import { HttpTypes } from "@medusajs/types"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
+import { galleryImages } from "@lib/util/gallery-images"
 import { useProductOptionsContext } from "@modules/products/components/product-options-context"
 
 type BikeOneGalleryProps = {
@@ -14,35 +15,25 @@ type BikeOneGalleryProps = {
  * clickable via the thumbnails, plus the honest "Produktfoto folgt"
  * placeholder when the product has no photo at all.
  *
- * Two kinds of image:
- * - tagged (`image.metadata.option_title` / `option_value`): shown only
- *   while that option value is selected (read via `getOptionValueByTitle`,
- *   shared with `ProductActions` through `ProductOptionsProvider`). Nothing
- *   is hardcoded to "Farbe", per PLAN.md Task 13's "gap surfaced by the
- *   real assets" note.
- * - untagged: shared photos (detail shots, ...), shown for every selection
- *   after the tagged ones, and instead of the placeholder when the
- *   selection has no tagged photo.
+ * Which photos: the images linked to the variants that match the selection
+ * (`galleryImages`, selection shared with `ProductActions` through
+ * `ProductOptionsProvider`), so switching Schaltung changes the photo too.
+ * Products without variant <-> image links fall back to the
+ * `image.metadata.option_title`/`option_value` tags plus untagged photos.
  */
 const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
-  const { getOptionValueByTitle } = useProductOptionsContext()
+  const { getOptionValueByTitle, matchingVariants } =
+    useProductOptionsContext()
   const trackRef = useRef<HTMLDivElement>(null)
   const frame = useRef(0)
   const [active, setActive] = useState(0)
 
-  const all = product.images ?? []
-  const isTagged = (image: HttpTypes.StoreProductImage) =>
-    typeof image.metadata?.option_title === "string" &&
-    typeof image.metadata?.option_value === "string"
-  const images = [
-    ...all.filter(
-      (image) =>
-        isTagged(image) &&
-        getOptionValueByTitle(image.metadata!.option_title as string) ===
-          image.metadata!.option_value
-    ),
-    ...all.filter((image) => !isTagged(image)),
-  ]
+  const images = galleryImages(
+    product.images ?? [],
+    product.variants ?? [],
+    matchingVariants,
+    getOptionValueByTitle
+  )
 
   const selectedColor = getOptionValueByTitle("Farbe")
 
@@ -71,11 +62,11 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
 
   if (images.length > 0) {
     const arrow =
-      "absolute top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-bo-line bg-bo-surface/90 text-bo-ink shadow-sm hover:border-bo-accent hover:text-bo-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-bo-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-bo-line disabled:hover:text-bo-ink md:flex"
+      "absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-bo-line-strong bg-bo-surface text-bo-ink transition-colors hover:border-bo-ink hover:bg-bo-surface-2 disabled:invisible touch:h-11 touch:w-11 md:flex"
 
     return (
       <div className="md:sticky md:top-[140px]">
-        <div className="relative overflow-hidden rounded-xl border border-bo-line bg-bo-surface-2">
+        <div className="photo-well relative overflow-hidden rounded-xl border border-bo-line">
           <div
             ref={trackRef}
             onScroll={onScroll}
@@ -89,7 +80,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
             role="group"
             aria-roledescription="Karussell"
             aria-label={`${product.title} Bilder`}
-            className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-accent motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-bo-focus motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
           >
             {images.map((image, i) => (
               <div
@@ -145,7 +136,8 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
           )}
         </div>
         {images.length > 1 && (
-          <div className="mt-2.5 hidden gap-2 overflow-x-auto md:flex">
+          // Padding with a matching negative margin, so the scroll row does not clip the 3px + 3px focus ring.
+          <div className="-mx-1.5 -mb-1.5 mt-1 hidden gap-2 overflow-x-auto p-1.5 md:flex">
             {images.map((image, i) => (
               <button
                 key={image.id}
@@ -153,7 +145,7 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
                 aria-label={`Bild ${i + 1} von ${images.length}`}
                 aria-current={i === active}
                 onClick={() => goTo(i)}
-                className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-accent ${
+                className={`photo-well relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border transition-colors ${
                   i === active
                     ? "border-bo-accent ring-1 ring-bo-accent"
                     : "border-bo-line hover:border-bo-line-strong"
@@ -163,8 +155,8 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
                   src={image.url}
                   alt=""
                   fill
-                  className="object-cover"
-                  sizes="64px"
+                  className="object-contain p-1"
+                  sizes="80px"
                 />
               </button>
             ))}
@@ -176,14 +168,15 @@ const BikeOneGallery = ({ product }: BikeOneGalleryProps) => {
 
   return (
     <div className="md:sticky md:top-[140px]">
-      <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-bo-line bg-bo-surface-2 [background-image:repeating-linear-gradient(135deg,var(--bo-line)_0px,var(--bo-line)_1px,transparent_1px,transparent_9px)]">
-        <div className="text-center tabular-nums text-bo-1 uppercase tracking-wide text-bo-ink-faint">
+      <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-bo-line bg-bo-surface-2 p-bo-5">
+        <div className="text-center text-bo-2 text-bo-ink-muted">
           <svg
             viewBox="0 0 20 20"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
-            className="mx-auto mb-2 h-8 w-8"
+            className="mx-auto mb-2 h-8 w-8 text-bo-ink-faint"
+            aria-hidden="true"
           >
             <path d="M15.3 3.2H4.7c-.8 0-1.5.7-1.5 1.5v10.6c0 .8.7 1.5 1.5 1.5h10.6c.8 0 1.5-.7 1.5-1.5V4.7c0-.8-.7-1.5-1.5-1.5Z" />
             <path d="M7.9 9.2a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" />
