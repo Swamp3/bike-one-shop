@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DIST, isMain, report, walk } from '../lib/dist.mjs';
 
-const FRAME_HOSTS = ['https://www.etermin.net', 'https://bike-leasing-calculator.jobrad.org'];
+const FRAME_HOSTS = ['https://www.etermin.net', 'https://www.jobrad.org'];
 const IMG_SRC = "'self' data: https://tile.openstreetmap.org";
 const NAMESPACES = /^http:\/\/(www\.w3\.org|www\.sitemaps\.org|purl\.org|www\.rssboard\.org)\//;
 

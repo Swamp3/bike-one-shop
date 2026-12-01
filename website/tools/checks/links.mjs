@@ -7,9 +7,9 @@ import { attr, DIST, find, isMain, nativePages, ORIGIN, parseHtml, RELEASE, repo
 // Hosts a page may link to (a href only; nothing is requested from them while rendering): the shop, the two
 // "open in a new page" fallbacks next to the click-to-load embeds, and the maps of the store cards and the map's popups
 // (openstreetmap.org, the Google Maps and Apple Maps route links; decision d102).
-const LINK_HOSTS = new Set([new URL(SHOP).host, 'www.etermin.net', 'bike-leasing-calculator.jobrad.org', 'www.openstreetmap.org', 'www.google.com', 'maps.apple.com']);
+const LINK_HOSTS = new Set([new URL(SHOP).host, 'www.etermin.net', 'www.jobrad.org', 'www.openstreetmap.org', 'www.google.com', 'maps.apple.com']);
 // Hosts an iframe may point to (click-to-load embeds; the CSP frame-src names the same two).
-const EMBED_HOSTS = new Set(['www.etermin.net', 'bike-leasing-calculator.jobrad.org']);
+const EMBED_HOSTS = new Set(['www.etermin.net', 'www.jobrad.org']);
 
 const refs = (doc) => {
   const out = [];

@@ -34,6 +34,11 @@ export const AdminTridataSyncStockBody = z.object({
 })
 export type AdminTridataSyncStockBodyType = z.infer<typeof AdminTridataSyncStockBody>
 
+export const AdminTridataSyncCatalogBody = z
+  .object({ dry_run: z.boolean().optional().default(true) })
+  .strict()
+export type AdminTridataSyncCatalogBodyType = z.infer<typeof AdminTridataSyncCatalogBody>
+
 export const AdminTridataEmptyBody = z.object({}).strict()
 
 export const AdminTridataResolveBody = z.object({

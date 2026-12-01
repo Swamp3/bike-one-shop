@@ -11,12 +11,14 @@ type ColorSwatchSelectProps = {
   updateOption: (title: string, value: string) => void
   title: string
   disabled: boolean
+  /** Formatted surcharge per value ("+ 200 €"); values without one show none. */
+  surcharges?: Record<string, string>
   "data-testid"?: string
 }
 
 /**
  * A distinct, widely-recognized swatch pattern for color options — small
- * circles instead of the text buttons used for Frame Size — while reusing
+ * circles instead of the text buttons used for Schaltung and Größe — while reusing
  * the exact same `updateOption` mechanism as `OptionSelect`, so selecting a
  * color updates the shared option-selection state (and, through it, the
  * gallery caption) the same way selecting a size does.
@@ -28,6 +30,7 @@ const ColorSwatchSelect: React.FC<ColorSwatchSelectProps> = ({
   title,
   "data-testid": dataTestId,
   disabled,
+  surcharges,
 }) => {
   const values = (option.values ?? []).map((v) => v.value)
   const { colorSwatches } = useProductOptionsContext()
@@ -39,6 +42,7 @@ const ColorSwatchSelect: React.FC<ColorSwatchSelectProps> = ({
         {current && (
           <span className="ml-1.5 tabular-nums text-bo-1 font-normal normal-case text-bo-ink-muted">
             — {current}
+            {surcharges?.[current] && `, ${surcharges[current]}`}
           </span>
         )}
       </span>
@@ -51,19 +55,19 @@ const ColorSwatchSelect: React.FC<ColorSwatchSelectProps> = ({
               key={v}
               onClick={() => updateOption(option.id, v)}
               disabled={disabled}
-              title={v}
-              aria-label={v}
+              title={surcharges?.[v] ? `${v}, ${surcharges[v]}` : v}
+              aria-label={surcharges?.[v] ? `${v}, Aufpreis ${surcharges[v]}` : v}
               aria-pressed={isSelected}
               data-testid="option-color-swatch"
               className={clx(
-                "flex h-9 w-9 shrink-0 touch:h-11 touch:w-11 items-center justify-center rounded-full border-[1.5px] transition-shadow",
+                "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 p-0.5 transition-colors disabled:cursor-not-allowed disabled:opacity-60",
                 isSelected
-                  ? "border-bo-accent ring-2 ring-bo-accent ring-offset-2 ring-offset-bo-bg"
-                  : "border-bo-line hover:border-bo-line-strong"
+                  ? "border-bo-accent"
+                  : "border-transparent hover:border-bo-line-strong"
               )}
             >
               <span
-                className="h-6 w-6 rounded-full border border-black/10"
+                className="h-full w-full rounded-full border border-black/10"
                 style={{ backgroundColor: swatchColor(v, colorSwatches) }}
               />
             </button>

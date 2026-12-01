@@ -16,6 +16,24 @@ export type TridataArtikel = {
   MehrwertSteuerSatz: string
   I_IstOnlineAktiv: boolean
   LastChange: string
+  /** Texts as delivered (plain text or HTML, format unconfirmed); the catalog sync strips tags. */
+  ArtikelBeschreibung: string
+  Kurzbeschreibung: string
+  I_Beschreibung: string
+  /** Unit not documented; assumed kg. 0 when empty. */
+  Gewicht: number
+  Hersteller: string
+  Modelljahr: string
+  raw: ParsedXmlObject
+}
+
+/** Size master data (`DownloadGroesse`). */
+export type TridataGroesse = {
+  GroesseID: string
+  Bezeichnung: string
+  /** Sort order; null when TriCon sends none. */
+  Positionsnummer: number | null
+  LastChange: string
   raw: ParsedXmlObject
 }
 
@@ -23,6 +41,9 @@ export type TridataGrFaKombi = {
   ArtikelGrFaKombiID: string
   /** ArtikelID of the parent item. */
   Artikel: string
+  /** GroesseID / Farbe GUID (lowercase), empty when not set. */
+  Groesse: string
+  Farbe: string
   Artikelnummer: string
   EAN: string
   Barcode: string

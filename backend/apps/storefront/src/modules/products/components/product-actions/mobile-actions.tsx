@@ -1,12 +1,12 @@
 import { Dialog, Transition } from "@headlessui/react"
 import { clx } from "@modules/common/components/ui"
-import React, { Fragment, useMemo } from "react"
+import React, { Fragment } from "react"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import X from "@modules/common/icons/x"
 
-import { getProductPrice } from "@lib/util/get-product-price"
+import type { ValueAvailability } from "@lib/util/variant-selection"
 import ColorSwatchSelect from "./color-swatch-select"
 import OptionSelect from "./option-select"
 import PriceNote from "@modules/products/components/price-note"
@@ -16,49 +16,41 @@ import { isSimpleProduct } from "@lib/util/product"
 
 type MobileActionsProps = {
   product: HttpTypes.StoreProduct
-  variant?: HttpTypes.StoreProductVariant
   options: Record<string, string | undefined>
+  /** `product.options` in display order (see `sortOptions`). */
+  sortedOptions: HttpTypes.StoreProductOption[]
   updateOptions: (title: string, value: string) => void
-  inStock?: boolean
+  /** Same label and state as the cart button in the buy box. */
+  ctaLabel: string
+  ctaDisabled: boolean
+  /** An option (the size) is still open: the cart button opens the selection dialog. */
+  needsSelection: boolean
   handleAddToCart: () => void
-  isAdding?: boolean
   show: boolean
   optionsDisabled: boolean
-  /**
-   * The variant price plus any live-computed configurable-slot delta
-   * (PLAN.md Task 13 §2), formatted. Falls back to the plain variant price
-   * when not provided, e.g. for a product with no slots.
-   */
-  priceOverride?: string
+  /** Formatted price as in the buy box ("ab " while the selection is incomplete and prices differ). */
+  price?: string
+  /** Formatted surcharge per option id and value (see ProductActions). */
+  surcharges?: Record<string, Record<string, string>>
+  availability?: Record<string, Record<string, ValueAvailability>>
 }
 
 const MobileActions: React.FC<MobileActionsProps> = ({
   product,
-  variant,
   options,
+  sortedOptions,
   updateOptions,
-  inStock,
+  ctaLabel,
+  ctaDisabled,
+  needsSelection,
   handleAddToCart,
-  isAdding,
   show,
   optionsDisabled,
-  priceOverride,
+  price,
+  surcharges,
+  availability,
 }) => {
   const { state, open, close } = useToggleState()
-
-  const price = getProductPrice({
-    product: product,
-    variantId: variant?.id,
-  })
-
-  const selectedPrice = useMemo(() => {
-    if (!price) {
-      return null
-    }
-    const { variantPrice, cheapestPrice } = price
-
-    return variantPrice || cheapestPrice || null
-  }, [price])
 
   const isSimple = isSimpleProduct(product)
 
@@ -83,54 +75,51 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             className="flex h-full w-full flex-col items-center justify-center gap-y-3 border-t border-bo-line bg-bo-surface p-4 text-bo-ink"
             data-testid="mobile-actions"
           >
-            <div className="flex items-center gap-x-2 text-bo-base">
-              <span data-testid="mobile-title" className="font-semibold">
-                {product.title}
-              </span>
-              <span>—</span>
-              {(priceOverride || selectedPrice) && (
-                <span className="font-bold tabular-nums">
-                  {priceOverride || selectedPrice?.calculated_price}
+            <div className="w-full">
+              <div className="flex w-full min-w-0 items-baseline justify-between gap-x-3 text-bo-base">
+                <span data-testid="mobile-title" className="truncate font-semibold">
+                  {product.title}
                 </span>
-              )}
+                {price && (
+                  <span className="shrink-0 font-bold tabular-nums">
+                    {price}
+                  </span>
+                )}
+              </div>
+              <PriceNote href="#versand" className="mt-1 text-right" />
             </div>
-            <PriceNote href="#versand" className="-mt-2" />
             <div
-              className={clx("grid w-full grid-cols-2 gap-2.5", {
-                "!grid-cols-1": isSimple,
-              })}
+              className={clx(
+                "grid w-full gap-2.5",
+                // The cart button keeps its label on one line; the selection button takes the rest.
+                isSimple ? "grid-cols-1" : "grid-cols-[minmax(0,1fr)_auto]"
+              )}
             >
               {!isSimple && (
                 <button
                   type="button"
                   onClick={open}
                   data-testid="mobile-actions-button"
-                  className="btn btn--ghost w-full"
+                  className="btn btn--ghost w-full px-bo-4"
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span>
-                      {variant
-                        ? Object.values(options).join(" / ")
-                        : "Größe wählen"}
+                  <div className="flex w-full min-w-0 items-center justify-between gap-2">
+                    <span className="truncate">
+                      {needsSelection
+                        ? ctaLabel
+                        : sortedOptions.map((o) => options[o.id]).join(" / ")}
                     </span>
-                    <ChevronDown />
+                    <ChevronDown aria-hidden="true" />
                   </div>
                 </button>
               )}
               <button
                 type="button"
-                onClick={handleAddToCart}
-                disabled={!inStock || !variant || isAdding}
+                onClick={needsSelection ? open : handleAddToCart}
+                disabled={ctaDisabled}
                 data-testid="mobile-cart-button"
-                className="btn w-full"
+                className="btn w-full whitespace-nowrap px-bo-4"
               >
-                {!variant
-                  ? "Größe wählen"
-                  : !inStock
-                  ? "Ausverkauft"
-                  : isAdding
-                  ? "Wird hinzugefügt …"
-                  : "In den Warenkorb"}
+                {ctaLabel}
               </button>
             </div>
           </div>
@@ -147,7 +136,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-[var(--scrim-70)]" />
           </Transition.Child>
 
           <div className="fixed bottom-0 inset-x-0">
@@ -167,6 +156,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 >
                   <div className="w-full flex justify-end pr-6">
                     <button
+                      type="button"
+                      aria-label="Schließen"
                       onClick={close}
                       className="flex h-12 w-12 items-center justify-center rounded-full bg-bo-surface text-bo-ink"
                       data-testid="close-modal-button"
@@ -177,20 +168,25 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   <div className="bg-bo-surface px-6 py-12">
                     {(product.variants?.length ?? 0) > 1 && (
                       <div className="flex flex-col gap-y-6">
-                        {(product.options || []).map((option) => {
-                          const isColor = isColorOption(option.title)
-                          const Selector = isColor
-                            ? ColorSwatchSelect
-                            : OptionSelect
+                        {sortedOptions.map((option) => {
+                          const props = {
+                            option,
+                            current: options[option.id],
+                            updateOption: updateOptions,
+                            title: option.title ?? "",
+                            surcharges: surcharges?.[option.id],
+                            disabled: optionsDisabled,
+                          }
                           return (
                             <div key={option.id}>
-                              <Selector
-                                option={option}
-                                current={options[option.id]}
-                                updateOption={updateOptions}
-                                title={option.title ?? ""}
-                                disabled={optionsDisabled}
-                              />
+                              {isColorOption(option.title) ? (
+                                <ColorSwatchSelect {...props} />
+                              ) : (
+                                <OptionSelect
+                                  {...props}
+                                  availability={availability?.[option.id]}
+                                />
+                              )}
                             </div>
                           )
                         })}

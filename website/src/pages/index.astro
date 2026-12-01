@@ -6,6 +6,7 @@ import ServiceBlock from '../components/ServiceBlock.astro';
 import PostCard from '../components/PostCard.astro';
 import HeroPoster from '../components/HeroPoster.astro';
 import HeroVideo from '../components/HeroVideo.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import { BLOG_LABEL, SHOP_URL, TAGLINE_SHORT } from '../lib/site.mjs';
 import { getStores } from '../lib/stores';
 import { getPosts } from '../lib/posts';
@@ -20,7 +21,7 @@ import werkstatt from '../assets/photos/werkstatt.jpg';
 import leasing from '../assets/photos/leasing.jpg';
 
 const stores = await getStores();
-const brands = (await getCollection('brands')).map((b) => b.data.name);
+const brands = (await getCollection('brands')).map((b) => b.data);
 const posts = (await getPosts()).slice(0, 3);
 const origin = Astro.site!.href;
 const nodes = stores.map((s) => storeNode(origin, s));
@@ -80,7 +81,7 @@ const services = [
       <h2 id="brands-title">Starke Marken</h2>
       <p class="lead">Eine Auswahl, die ihresgleichen sucht. Mit unseren Partnern können wir dir ein breites Angebot von Einsteiger-Bikes bis hin zu exklusiven Sondermodellen bieten.</p>
       <ul class="brands">
-        {brands.map((b) => <li>{b}</li>)}
+        {brands.map((b) => <li><BrandLogo file={b.logo} name={b.name} scale={b.scale} /></li>)}
       </ul>
     </div>
   </section>
@@ -128,8 +129,11 @@ const services = [
   .services { display: grid; gap: var(--space-7); margin-top: var(--space-6); }
   .more { margin: var(--space-6) 0 0; }
 
-  .brands { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .brands li { padding: 0.6rem 1.1rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-pill); font: 700 var(--text-6)/1 var(--font-display); }
+  .brands { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-5); align-items: center; color: var(--ink); }
+  .brands li { display: flex; justify-content: center; min-width: 0; }
+  .brands :global(.brand-logo) { display: block; max-width: 100%; height: auto; }
+  @media (min-width: 48rem) { .brands { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 64rem) { .brands { grid-template-columns: repeat(7, 1fr); } }
 
   .posts { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 </style>

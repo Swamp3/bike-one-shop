@@ -21,12 +21,7 @@ export default function ManufacturerInfo({
 }: {
   product: HttpTypes.StoreProduct
 }) {
-  const { options } = useProductOptionsContext()
-  const variant = product.variants?.find(
-    (v) =>
-      !!v.options?.length &&
-      v.options.every((o) => !o.option_id || options[o.option_id] === o.value)
-  )
+  const { selectedVariant: variant } = useProductOptionsContext()
 
   const meta = product.collection?.metadata
   const name = text(meta?.manufacturer_name)
@@ -57,11 +52,15 @@ export default function ManufacturerInfo({
   }
 
   return (
-    <section className="px-4 py-7 md:px-6 md:py-9" data-testid="manufacturer-info">
+    <section
+      id="herstellerinformationen"
+      className="scroll-mt-24 px-4 py-7 md:px-6 md:py-9"
+      data-testid="manufacturer-info"
+    >
       <h2 className="m-0 mb-4">
         Herstellerinformationen
       </h2>
-      <table className="w-full border-collapse text-bo-base">
+      <table className="w-full max-w-[46rem] border-collapse text-bo-base">
         <tbody>
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-bo-line last:border-b-0">

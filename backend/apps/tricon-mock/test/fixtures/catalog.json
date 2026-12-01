@@ -1,0 +1,236 @@
+{
+  "note": "Test fixture for the mock tests (invented test data).",
+  "products": [
+    {
+      "id": "prod_01M3PM6CNVAGT3D91FC20FNG6F",
+      "handle": "cervelo-aspero-5",
+      "title": "Cervélo Áspero-5",
+      "description": "A race-bred gravel bike from the brand that pioneered aero road design. The Áspero-5 carries that same obsession with speed off the tarmac, with clearance for wide tires and a frame stiff enough to sprint out of a gravel corner.",
+      "variants": [
+        {
+          "id": "variant_01M3PM6CQRTA1P5K7AME64JNKR",
+          "sku": "CERVELO-ASPERO5-L-BLK",
+          "title": "L / Schwarz",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Schwarz"
+            },
+            {
+              "option": "Frame Size",
+              "value": "L"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQSTMHFN3S94XX8192N",
+          "sku": "CERVELO-ASPERO5-L-GRY",
+          "title": "L / Grau",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grau"
+            },
+            {
+              "option": "Frame Size",
+              "value": "L"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQRAQ6D54Q39HQYXF0J",
+          "sku": "CERVELO-ASPERO5-M-BLK",
+          "title": "M / Schwarz",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Schwarz"
+            },
+            {
+              "option": "Frame Size",
+              "value": "M"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQRAX69728PPA12YZ1Q",
+          "sku": "CERVELO-ASPERO5-M-GRY",
+          "title": "M / Grau",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grau"
+            },
+            {
+              "option": "Frame Size",
+              "value": "M"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQR83GCR6K39NN3Y9QN",
+          "sku": "CERVELO-ASPERO5-S-BLK",
+          "title": "S / Schwarz",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Schwarz"
+            },
+            {
+              "option": "Frame Size",
+              "value": "S"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQR8B7BZEAMF52JBJGV",
+          "sku": "CERVELO-ASPERO5-S-GRY",
+          "title": "S / Grau",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grau"
+            },
+            {
+              "option": "Frame Size",
+              "value": "S"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQS0953RFTMSC949R7X",
+          "sku": "CERVELO-ASPERO5-XL-BLK",
+          "title": "XL / Schwarz",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Schwarz"
+            },
+            {
+              "option": "Frame Size",
+              "value": "XL"
+            }
+          ],
+          "price_eur": 5999
+        },
+        {
+          "id": "variant_01M3PM6CQSAEXXDNHM718WXVBB",
+          "sku": "CERVELO-ASPERO5-XL-GRY",
+          "title": "XL / Grau",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grau"
+            },
+            {
+              "option": "Frame Size",
+              "value": "XL"
+            }
+          ],
+          "price_eur": 5999
+        }
+      ],
+      "brand": "Cervélo"
+    },
+    {
+      "id": "prod_01M3PM6CVED3BHA589E1D5ZKQ2",
+      "handle": "miche-wheelset",
+      "title": "Miche Wheelset",
+      "description": "The standard wheelset the Wilier Adlar ships with. Real Miche hardware (confirmed by the user), but no specific model/name was given, so this listing stays generic rather than inventing one. Sold here as its own real product — not because it's meant to be added to a cart on its own, but so the Laufradsatz upgrade's price difference is always computed against a real baseline price, never a stored delta (see PLAN.md Task 13 §2).",
+      "variants": [
+        {
+          "id": "variant_01M3PM6CWNSQZ4P3J2YCS65MZX",
+          "sku": "MICHE-WHEELSET-STD",
+          "title": "Default Title",
+          "options": [
+            {
+              "option": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "price_eur": 400
+        }
+      ],
+      "brand": null
+    },
+    {
+      "id": "prod_TEST_ADLAR",
+      "handle": "wilier-adlar",
+      "title": "Wilier Adlar",
+      "description": null,
+      "brand": "Wilier",
+      "variants": [
+        {
+          "id": "variant_TEST_GRX610_Green",
+          "sku": null,
+          "title": "GRX 610 / Green",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Green"
+            },
+            {
+              "option": "Schaltung",
+              "value": "GRX 610"
+            }
+          ],
+          "price_eur": 3500
+        },
+        {
+          "id": "variant_TEST_GRX610_Grey",
+          "sku": null,
+          "title": "GRX 610 / Grey",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grey"
+            },
+            {
+              "option": "Schaltung",
+              "value": "GRX 610"
+            }
+          ],
+          "price_eur": 3500
+        },
+        {
+          "id": "variant_TEST_GRXDi2_Green",
+          "sku": null,
+          "title": "GRX Di2 / Green",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Green"
+            },
+            {
+              "option": "Schaltung",
+              "value": "GRX Di2"
+            }
+          ],
+          "price_eur": 4500
+        },
+        {
+          "id": "variant_TEST_GRXDi2_Grey",
+          "sku": null,
+          "title": "GRX Di2 / Grey",
+          "options": [
+            {
+              "option": "Farbe",
+              "value": "Grey"
+            },
+            {
+              "option": "Schaltung",
+              "value": "GRX Di2"
+            }
+          ],
+          "price_eur": 4500
+        }
+      ]
+    }
+  ]
+}

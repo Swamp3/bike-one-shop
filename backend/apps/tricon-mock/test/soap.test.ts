@@ -5,10 +5,11 @@ import path from "node:path"
 import { after, describe, it } from "node:test"
 import { XMLParser } from "fast-xml-parser"
 import { buildApp } from "../src/app.ts"
-import { DEFAULT_CATALOG_PATH } from "../src/paths.ts"
+import { fileURLToPath } from "node:url"
 import {
   ARTIKEL_FIELDS,
   GRFA_KOMBI_FIELDS,
+  GROESSE_FIELDS,
   ORDER_STATE_FIELDS,
   STOCK_BRANCH_FIELDS,
   STOCK_BY_ARTIKEL_FIELDS,
@@ -21,6 +22,8 @@ import { formatDateTime } from "../src/state.ts"
 import { parseEnvelope } from "../src/xml.ts"
 
 const GUID = "00000000-0000-0000-0000-000000000001"
+// Small fixed catalog, so the tests do not change with every seed export.
+const DEFAULT_CATALOG_PATH = fileURLToPath(new URL("./fixtures/catalog.json", import.meta.url))
 const tmpRoot = mkdtempSync(path.join(tmpdir(), "tricon-mock-test-"))
 let counter = 0
 // light-my-request sends `Host: localhost:80` by default.
@@ -33,7 +36,7 @@ const responseParser = new XMLParser({
   parseTagValue: false,
   processEntities: false,
   isArray: (_name, jpath) =>
-    /Result\.(Artikel|ArtikelGrFaKombi|StockBranch|StockColorSizeBranch)$/.test(jpath),
+    /Result\.(Artikel|ArtikelGrFaKombi|Groesse|StockBranch|StockColorSizeBranch)$/.test(jpath),
 })
 
 function freshApp() {
@@ -211,7 +214,7 @@ describe("download functions", () => {
     const ctx = freshApp()
     const res = await call(ctx, "DownloadArtikelAll")
     const records = recordsOf(res.result, "Artikel")
-    assert.equal(records.length, 7)
+    assert.equal(records.length, 4)
     for (const r of records) {
       assertShape(r, ARTIKEL_FIELDS)
     }
@@ -230,13 +233,13 @@ describe("download functions", () => {
     const ctx = freshApp()
     ctx.store.state.artikel[0].I_IstOnlineAktiv = false
     const records = recordsOf((await call(ctx, "DownloadArtikelAll")).result, "Artikel")
-    assert.equal(records.length, 6)
+    assert.equal(records.length, 3)
   })
 
   it("DownloadGrFaKombi returns Kombis with SKU as Artikelnummer and valid EANs", async () => {
     const ctx = freshApp()
     const records = recordsOf((await call(ctx, "DownloadGrFaKombi")).result, "ArtikelGrFaKombi")
-    assert.equal(records.length, 60)
+    assert.equal(records.length, 28)
     for (const r of records) {
       assertShape(r, GRFA_KOMBI_FIELDS)
       assert.match(r.EAN, /^\d{13}$/)
@@ -245,12 +248,44 @@ describe("download functions", () => {
     const kombi = records.find((r) => r.Artikelnummer === "CERVELO-ASPERO5-L-BLK")
     assert.equal(kombi?.FarbeBezeichnung, "Schwarz")
     assert.equal(kombi?.GroesseBezeichnung, "L")
+    assert.equal(kombi?.Groesse, deterministicGuid("groesse:L"))
+  })
+
+  it("splits a product into one Artikel per Schaltung with colour x test-size Kombis", async () => {
+    const ctx = freshApp()
+    const artikel = recordsOf((await call(ctx, "DownloadArtikelAll")).result, "Artikel").filter((r) =>
+      r.ArtikelNummer.startsWith("WILIER-ADLAR-")
+    )
+    assert.deepEqual(artikel.map((a) => a.ArtikelName).sort(), ["Wilier Adlar GRX 610", "Wilier Adlar GRX Di2"])
+    assert.deepEqual(artikel.map((a) => a.I_VKbrutto).sort(), ["3500.00", "4500.00"])
+    for (const a of artikel) {
+      assert.equal(a.Hersteller, "Wilier")
+      assert.match(a.I_Beschreibung, /^&lt;p&gt;\[TriCon-Mock\] Beschreibung für Wilier Adlar/)
+      assert.ok(Number(a.Gewicht) > 0)
+    }
+    const stored = ctx.store.state.artikel.find((a) => a.ArtikelName === "Wilier Adlar GRX Di2")!
+    assert.deepEqual(stored.source.axes, { Schaltung: "GRX Di2" })
+    const kombis = ctx.store.state.grfaKombi.filter((k) => k.Artikel === stored.ArtikelID)
+    assert.equal(kombis.length, 10)
+    assert.deepEqual(new Set(kombis.map((k) => k.GroesseBezeichnung)), new Set(["XS", "S", "M", "L", "XL"]))
+    assert.equal(new Set(kombis.map((k) => k.Artikelnummer)).size, 10)
+  })
+
+  it("DownloadGroesse lists every size once, in wearing order", async () => {
+    const ctx = freshApp()
+    const records = recordsOf((await call(ctx, "DownloadGroesse")).result, "Groesse")
+    for (const r of records) {
+      assertShape(r, GROESSE_FIELDS)
+    }
+    assert.deepEqual(records.map((r) => r.Bezeichnung), ["XS", "S", "M", "L", "XL"])
+    assert.deepEqual(records.map((r) => r.Positionsnummer), ["1", "2", "3", "4", "5"])
+    assert.equal(records[0].GroesseID, deterministicGuid("groesse:XS"))
   })
 
   it("DownloadStockBranch returns non-GrFa items x branches", async () => {
     const ctx = freshApp()
     const records = recordsOf((await call(ctx, "DownloadStockBranch")).result, "StockBranch")
-    assert.equal(records.length, 4)
+    assert.equal(records.length, 2)
     for (const r of records) {
       assertShape(r, STOCK_BRANCH_FIELDS)
     }
@@ -260,7 +295,7 @@ describe("download functions", () => {
   it("DownloadStockColorSizeBranch returns Kombis x branches", async () => {
     const ctx = freshApp()
     const records = recordsOf((await call(ctx, "DownloadStockColorSizeBranch")).result, "StockColorSizeBranch")
-    assert.equal(records.length, 120)
+    assert.equal(records.length, 56)
     for (const r of records) {
       assertShape(r, STOCK_COLOR_SIZE_BRANCH_FIELDS)
       assert.equal(Number(r.MengeVerfuegbar), Math.max(0, Number(r.Lagerbestand) - Number(r.Reserviert)))
@@ -419,6 +454,8 @@ describe("persistence and auth", () => {
     const reopened = buildApp({ statePath: ctx.store.filePath, catalogPath: DEFAULT_CATALOG_PATH, allowedHosts: ALLOWED_HOSTS })
     assert.ok(reopened.store.findOrder(2001))
     const ids = ctx.store.state.grfaKombi.map((k) => k.ArtikelGrFaKombiID)
+    await ctx.app.inject({ method: "POST", url: "/api/reset", headers: ORIGIN, payload: { keepOrders: true } })
+    assert.ok(ctx.store.findOrder(2001))
     await ctx.app.inject({ method: "POST", url: "/api/reset", headers: ORIGIN, payload: {} })
     assert.equal(ctx.store.state.orders.length, 0)
     assert.deepEqual(ctx.store.state.grfaKombi.map((k) => k.ArtikelGrFaKombiID), ids)

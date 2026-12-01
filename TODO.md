@@ -17,6 +17,19 @@ MVP) landed.
   items/stock/orders/request log, shop-side `tridata-sync` +
   `tridata-stock-snapshot` modules, stock/order/order-state sync, and a
   "TriCon Sync" page in Medusa admin. Target ready 2026-11-13.
+- **Sizes, geometry, equipment (PLAN.md Task 9 / Task 14, 2026-12-01): open.**
+  (1) Ask TriData: is every Schaltung its own Artikel with Kombis Farbe x Größe
+  (Kombis carry no price), is the Größen-Farben-Modul active, are there Artikel
+  attributes TriCon does not export, unit of `Gewicht`, format of the text fields.
+  (2) BikeOne maps the TriBike Artikel to each model once in the admin
+  (`metadata.tridata_artikel`) when real data arrives, then runs
+  `POST /admin/tridata/sync-catalog` as a dry run, then for real (backup first).
+  (3) Geometry and equipment source: collect manufacturer data per model into
+  `backend/apps/backend/src/scripts/data/bike-details/<handle>.json` with source
+  and date; the owner checks samples before go-live. Today only an example file
+  (`cervelo-s5.json`, `"example": true`) exists. (4) Admin button for the catalog
+  sync (API only today). (5) Price differences `I_VKbrutto` vs shop are only
+  reported; decide whether TriCon prices are taken over.
 - **TriCon admin: actions for rejected/cancelled-in-TriBike orders
   (Task 14 follow-up).** Today the "Re-upload, new ID" / "Mark sent"
   buttons only exist for `conflict` (duplicate WebShopOrderID) orders,

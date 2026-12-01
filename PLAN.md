@@ -358,6 +358,24 @@ Status: **done**
 - Verified in-browser: real add-to-cart end-to-end (select a size →
   cart mutation → header badge count updates), all 4 product pages
   render, mobile sticky bar now visually consistent.
+- **Update 2026-12-01 (sizes, geometry, gallery fix):** size selection
+  (`Größe` option, not preselected; cart button "Größe wählen" focuses the
+  sizes and says why; "ausverkauft" / "nicht verfügbar" per value; price
+  and surcharges for the partial selection; "Material · ca. Gewicht" under
+  the price; fit note "Passt bei etwa … cm Körpergröße"), sections
+  Beschreibung / Ausstattung (overview + equipment groups from
+  `metadata.details`) / Herstellerinformationen / Geometrie (sizes as
+  columns, sticky first column) / Versand with anchor links. Selection,
+  matching variants and selected variant live in
+  `product-options-context` (also the `?v_id=` sync). Gallery now follows
+  the variant <-> image links, so changing the Schaltung changes the photo
+  (`lib/util/gallery-images.ts`). Rules: guide 12a "Größenwahl",
+  "Geometrietabelle"; data decisions:
+  `planning/3-Architecture_Tech_Stack/decisions.md` ("Frame sizes, geometry
+  and equipment"). Self-checks: `scripts/check-gallery-images.mjs`,
+  `check-variant-selection.mjs`, `check-bike-details.mjs`. Geometry and
+  equipment are only example data on `cervelo-s5` in dev; real
+  manufacturer files are open (TODO.md).
 
 ### Task 10 — Custom storefront: cart & checkout
 Status: **done**
@@ -1495,6 +1513,25 @@ Abgelehnt alerts and stayed unchanged in Medusa. Inventory: the fulfillment
 lowered stocked and reserved by the same quantity, and a forced full TriCon
 stock sync afterwards found all 124 rows unchanged, so there is no double
 count.
+
+**Catalog sync: sizes, texts, weights (2026-12-01).** The mock now models one
+Artikel per product and Schaltung with Kombis Farbe x test size, `DownloadGroesse`,
+test weights and `[TriCon-Mock]` descriptions (contract "Catalog model"; reset can
+keep orders). Client: `downloadGroesse()`, Kombi `Groesse`/`Farbe`, Artikel texts,
+`Gewicht`, `Hersteller`, `Modelljahr`. `syncTridataCatalogWorkflow`
+(`POST /admin/tridata/sync-catalog`, `{ "dry_run": true }` default): download ->
+`steps/sync-variants.ts` (pure planner `helpers/plan-variants.ts`) ->
+`steps/sync-product-details.ts` (`helpers/plan-details.ts`, `lib/text/strip-html.ts`)
+-> `link-products`. Mapping Artikel -> product in `metadata.tridata_artikel`
+(dev: `scripts/assign-tridata-artikel-from-mock.ts`). Decisions:
+`planning/3-Architecture_Tech_Stack/decisions.md`. Dev run 2026-12-01 (backup
+first): 44 products got the size option, 287 variants took over the first size,
+1084 new size variants, 1371 linked, stock synced (2742 levels), 44 descriptions,
+1371 weights; the second run changed nothing. The 62 links of the old draft seed
+products were removed (their Kombis are gone from the mock). Geometry and grouped
+equipment: `scripts/import-bike-details.ts` from manufacturer files (none real yet;
+`cervelo-s5.json` is an example file, imported in dev with `allow-example`). No admin
+button yet for the catalog sync (API only).
 
 Open: Click & Collect is deferred until the real TriCon endpoint (no pickup
 fulfillment set, every order goes out as `Versand`); checkout stock re-check

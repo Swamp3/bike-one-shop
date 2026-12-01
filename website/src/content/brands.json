@@ -1,9 +1,9 @@
 [
-  { "id": "trek", "name": "Trek" },
-  { "id": "specialized", "name": "Specialized" },
-  { "id": "cervelo", "name": "Cervélo" },
-  { "id": "pinarello", "name": "Pinarello" },
-  { "id": "ridley", "name": "Ridley" },
-  { "id": "wilier", "name": "Wilier" },
-  { "id": "factor", "name": "Factor" }
+  { "id": "trek", "name": "Trek", "logo": "trek.svg" },
+  { "id": "specialized", "name": "Specialized", "logo": "specialized.svg" },
+  { "id": "cervelo", "name": "Cervélo", "logo": "cervelo.svg" },
+  { "id": "pinarello", "name": "Pinarello", "logo": "pinarello.svg" },
+  { "id": "ridley", "name": "Ridley", "logo": "ridley.svg" },
+  { "id": "wilier", "name": "Wilier", "logo": "wilier.svg" },
+  { "id": "factor", "name": "Factor", "logo": "factor.svg" }
 ]

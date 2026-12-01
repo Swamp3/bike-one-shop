@@ -1,4 +1,4 @@
-/* GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. */
+/* GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. */
 :root {
   --bg: #f8f9fa;
   --surface: #ffffff;
@@ -12,6 +12,9 @@
   --accent-strong: #c92a37;
   --accent-strong-hover: #a8222d;
   --accent-ink: #ffffff;
+  --button-bg: #c92a37;
+  --button-bg-hover: #a8222d;
+  --button-ink: #ffffff;
   --ok: #277c38;
   --ok-bg: #ebfbee;
   --wait: #a85700;

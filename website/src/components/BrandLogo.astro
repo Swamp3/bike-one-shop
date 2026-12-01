@@ -1,0 +1,18 @@
+---
+// A brand logo from src/assets/brand-logos/ (one colour, fill="currentColor", see SOURCES.md), sized so every logo covers the
+// same area: long wordmarks get less height, compact ones more, and they read as one size. Width and height are attributes
+// (no style attribute: the CSP has no unsafe-inline), the CSS caps the width to the cell and keeps the ratio.
+import { logoBox } from '../lib/brand-logo.mjs';
+
+interface Props { file: string; name: string; scale?: number }
+const { file, name, scale = 1 } = Astro.props;
+
+const files = import.meta.glob('../assets/brand-logos/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const svg = files[`../assets/brand-logos/${file}`];
+if (!svg) throw new Error(`BrandLogo: src/assets/brand-logos/${file} is missing`);
+const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1];
+if (!viewBox) throw new Error(`BrandLogo: ${file} has no viewBox`);
+const { width, height } = logoBox(viewBox, scale);
+const inner = svg.replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+<svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} width={width} height={height} fill="currentColor" role="img" aria-label={name}><title>{name}</title><Fragment set:html={inner} /></svg>

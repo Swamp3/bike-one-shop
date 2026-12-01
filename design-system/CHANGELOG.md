@@ -2,6 +2,12 @@
 
 Versioning: patch = invisible value change, minor = new token or output, major = a rename, a removal or a change visitors see.
 
+## 1.3.0 (2026-12-01)
+
+- New tokens `--button-bg` (`#c92a37`), `--button-bg-hover` (`#a8222d`) and `--button-ink` (`#ffffff`) for the primary button, the same value in both schemes (owner decision): the shop's dark scheme no longer turns the button pink with a dark label and a lighter hover, it looks like the website's. `--accent-strong`, `--accent-strong-hover` and `--accent-ink` keep their values; `--accent-strong` stays the link and eyebrow colour (lighter in dark, 4.5:1 as text).
+- Both apps' `.btn` and `.btn:hover` use the new tokens (website: no visible change, it has only the light scheme).
+- `pairs.json`: 4 pairs (the label on the fill and on the hover fill, the fill against `--bg` and `--header-bg`), checked in both schemes. The fill against `--surface-2` in dark is not a pair (below 3:1); a labelled button needs no fill contrast (WCAG 1.4.11), see the guidelines, section 6.
+
 ## 1.2.1 (2026-11-30)
 
 - The font cuts keep the font's whole name table (`--name-IDs='*'` in `scripts/subset.mjs`): the OFL copyright (ID 0) and licence URL (ID 14) are in every woff2 again (pyftsubset drops IDs 7 and up by default, the 1.1.0 and 1.2.0 cuts lost ID 14). The glyphs, cmap and layout features are unchanged; the files are 4 to 60 bytes different in size. `npm run check` fails when a cut lacks ID 0 or ID 14. The `@fontsource` files carry no ID 13 (licence description), so none can be kept.

@@ -6,7 +6,7 @@ Stateful stand-in for BikeOne's TriCon / TriData / TriBike ERP SOAP web service,
 - Why a stateful mock and what it covers: `planning/3-Architecture_Tech_Stack/tricon-mock-plan.md`
 - Field lists come from `planning/3-Architecture_Tech_Stack/tricon-interface-reference.html` (copied into `src/reference-fields.ts`)
 
-Implemented SOAP functions (12 of 44): `DownloadArtikelAll`, `DownloadArtikel`, `DownloadGrFaKombi`, `DownloadStockBranch`, `DownloadStockBranchDelta`, `DownloadStockColorSizeBranch`, `DownloadStockColorSizeBranchDelta`, `DownloadStockByArtikel`, `UploadOrder`, `UploadOrderChangeBezahlt`, `UploadOrderChangeStorno`, `DownloadOrderStateByOrder`. Everything else returns a `NotImplementedInMock` fault and shows up in the request log.
+Implemented SOAP functions (13 of 44): `DownloadArtikelAll`, `DownloadArtikel`, `DownloadGrFaKombi`, `DownloadGroesse`, `DownloadStockBranch`, `DownloadStockBranchDelta`, `DownloadStockColorSizeBranch`, `DownloadStockColorSizeBranchDelta`, `DownloadStockByArtikel`, `UploadOrder`, `UploadOrderChangeBezahlt`, `UploadOrderChangeStorno`, `DownloadOrderStateByOrder`. Everything else returns a `NotImplementedInMock` fault and shows up in the request log.
 
 ## Run locally
 
@@ -47,16 +47,16 @@ curl -s -X POST http://localhost:3001/soap -H 'Content-Type: text/xml; charset=u
 
 State is held in memory and written to `data/state.json` (temp file + rename) on every change, including every logged SOAP call. The request log keeps the last 2000 calls. On first start without a state file, the mock seeds itself from `seed/catalog.json`.
 
-`seed/catalog.json` is a plain export of the shop catalog (products, variants, SKUs, option values, EUR prices; no customer data). Regenerate it after the shop catalog changes:
+`seed/catalog.json` is a plain export of the shop's published products (variants, SKUs, option values, EUR prices, brand; no customer data). The mock builds one Artikel per product and Schaltung (or other non-colour, non-size option), Kombis colour x size; without a size option in the shop it uses test sizes per brand (`TEST_SIZES` in `src/seed-data.ts`, "Testgrößen, keine Herstellerdaten"), test weights and `[TriCon-Mock]` descriptions. Regenerate it after the shop catalog changes:
 
 ```bash
 cd backend/apps/backend
 npx medusa exec ./src/scripts/export-tricon-mock-seed.ts
 ```
 
-Rebuild the mock state from it (wipes orders and the request log; ArtikelID / Kombi GUIDs and EANs are derived from handle/SKU, so they stay identical across reseeds and the IDs the shop stored keep matching):
+Rebuild the mock state from it (wipes the request log and, unless "Keep orders" / `{"keepOrders": true}` is set, the orders; ArtikelID / Kombi GUIDs and EANs are derived from handle/SKU, so they stay identical across reseeds and the IDs the shop stored keep matching):
 
-- UI: Overview -> "Reset to seed" (works while the server runs), or `curl -X POST -H 'Origin: http://localhost:3001' -H 'Content-Type: application/json' -d '{}' http://localhost:3001/api/reset`
+- UI: Overview -> "Reset to seed" (works while the server runs), or `curl -X POST -H 'Origin: http://localhost:3001' -H 'Content-Type: application/json' -d '{"keepOrders": true}' http://localhost:3001/api/reset`
 - CLI: `npm run seed` (stop the server first, otherwise the running process overwrites the file on its next change)
 
 Failure injection (Overview -> Controls, or a JSON `POST /api/settings` with `{"failNextN": 3, "delayMs": 2000}`): the next N SOAP calls return `soap:Server` / `Injected failure`; the delay applies to every SOAP call.

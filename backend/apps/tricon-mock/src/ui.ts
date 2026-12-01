@@ -154,9 +154,10 @@ export function renderOverview(store: Store, info: OverviewInfo, flash?: string)
   </div>
   <div class="card">
     <h2>Reset</h2>
-    <p class="muted">Rebuilds items, Kombis and stock from <code>${esc(info.catalogPath)}</code> (same GUIDs as before), wipes orders and the request log.</p>
+    <p class="muted">Rebuilds items, Kombis, sizes and stock from <code>${esc(info.catalogPath)}</code> (same GUIDs as before), wipes the request log and, unless kept, the orders.</p>
     <form method="post" action="/api/reset" data-confirm="Reset all mock state to seed?">
       ${hiddenFields("/", csrf)}
+      <p><label><input type="checkbox" name="keepOrders"> Keep orders</label></p>
       <button class="danger" type="submit">Reset to seed</button>
     </form>
   </div>

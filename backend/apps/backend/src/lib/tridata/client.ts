@@ -39,6 +39,7 @@ import type {
   TridataArtikel,
   TridataCallResult,
   TridataGrFaKombi,
+  TridataGroesse,
   TridataOrderStateResult,
   TridataStockBranch,
   TridataStockColorSizeBranch,
@@ -48,6 +49,7 @@ import type {
 export type TridataFunctionName =
   | "DownloadArtikelAll"
   | "DownloadGrFaKombi"
+  | "DownloadGroesse"
   | "DownloadStockBranch"
   | "DownloadStockBranchDelta"
   | "DownloadStockColorSizeBranch"
@@ -76,6 +78,23 @@ function mapArtikel(raw: ParsedXmlObject): TridataArtikel {
     MehrwertSteuerSatz: asText(raw.MehrwertSteuerSatz),
     I_IstOnlineAktiv: toBoolean(raw.I_IstOnlineAktiv),
     LastChange: asText(raw.LastChange),
+    ArtikelBeschreibung: asText(raw.ArtikelBeschreibung),
+    Kurzbeschreibung: asText(raw.Kurzbeschreibung),
+    I_Beschreibung: asText(raw.I_Beschreibung),
+    Gewicht: toNumber(raw.Gewicht),
+    Hersteller: asText(raw.Hersteller).trim(),
+    Modelljahr: asText(raw.Modelljahr).trim(),
+    raw,
+  }
+}
+
+function mapGroesse(raw: ParsedXmlObject): TridataGroesse {
+  const position = asText(raw.Positionsnummer).trim()
+  return {
+    GroesseID: asText(raw.GroesseID).toLowerCase(),
+    Bezeichnung: asText(raw.Bezeichnung).trim(),
+    Positionsnummer: position && Number.isFinite(Number(position)) ? Number(position) : null,
+    LastChange: asText(raw.LastChange),
     raw,
   }
 }
@@ -84,6 +103,8 @@ function mapKombi(raw: ParsedXmlObject): TridataGrFaKombi {
   return {
     ArtikelGrFaKombiID: asText(raw.ArtikelGrFaKombiID).toLowerCase(),
     Artikel: asText(raw.Artikel).toLowerCase(),
+    Groesse: asText(raw.Groesse).toLowerCase(),
+    Farbe: asText(raw.Farbe).toLowerCase(),
     Artikelnummer: asText(raw.Artikelnummer),
     EAN: asText(raw.EAN),
     Barcode: asText(raw.Barcode),
@@ -199,6 +220,13 @@ export class TridataClient {
   async downloadGrFaKombi() {
     return this.invoke("DownloadGrFaKombi", {}, {}, (r) =>
       extractList(r, "ArtikelGrFaKombi").map(mapKombi)
+    )
+  }
+
+  /** Size master data with sort order (`Positionsnummer`). */
+  async downloadGroesse() {
+    return this.invoke("DownloadGroesse", {}, {}, (r) =>
+      extractList(r, "Groesse").map(mapGroesse)
     )
   }
 

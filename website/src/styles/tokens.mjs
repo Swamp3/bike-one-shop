@@ -1,5 +1,5 @@
-// GENERATED from design-system v1.2.1 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
-export const version = "1.2.1";
+// GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app.
+export const version = "1.3.0";
 export const tokens = {
   "--bg": "#f8f9fa",
   "--surface": "#ffffff",
@@ -13,6 +13,9 @@ export const tokens = {
   "--accent-strong": "#c92a37",
   "--accent-strong-hover": "#a8222d",
   "--accent-ink": "#ffffff",
+  "--button-bg": "#c92a37",
+  "--button-bg-hover": "#a8222d",
+  "--button-ink": "#ffffff",
   "--ok": "#277c38",
   "--ok-bg": "#ebfbee",
   "--wait": "#a85700",
@@ -89,6 +92,9 @@ export const dark = {
   "--accent-strong": "#ff6b78",
   "--accent-strong-hover": "#ff8a94",
   "--accent-ink": "#121212",
+  "--button-bg": "#c92a37",
+  "--button-bg-hover": "#a8222d",
+  "--button-ink": "#ffffff",
   "--ok": "#51cf66",
   "--ok-bg": "#193420",
   "--wait": "#fcc419",
