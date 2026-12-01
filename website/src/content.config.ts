@@ -45,7 +45,7 @@ const stores = defineCollection({
 
 const brands = defineCollection({
   loader: file('./src/content/brands.json'),
-  schema: z.object({ name: z.string() }),
+  schema: z.object({ name: z.string(), logo: z.string().regex(/^[a-z0-9-]+\.svg$/), scale: z.number().min(0.5).max(1.5).optional() }),
 });
 
 // Legal pages: the captured text, word for word (no rewriting without the owner's legal review).
