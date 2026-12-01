@@ -4,7 +4,7 @@ DEV_HOST ?= bee5
 # website/, design-system/ and business-data/ need Node 22.23.4 (.nvmrc); a default Node 24.19 fails their build. Uses nvm when it is installed.
 NVM := . "$$HOME/.nvm/nvm.sh" >/dev/null 2>&1 && nvm use >/dev/null 2>&1 || true;
 
-.PHONY: help setup install up down dev start backend storefront build migrate logs status reset-db clean deploy-dev \
+.PHONY: help setup install up down stop dev start backend storefront build migrate logs status reset-db clean deploy-dev \
 	web-dev web-build web-serve web-stop web-verify web-release web-test web-gates design-install design-build design-check design-sync design-test design shop-design data-build data-check data-test data-sync data sync-locations
 
 help: ## Show this help
@@ -22,6 +22,11 @@ up: ## Start Postgres + Redis in the background
 
 down: ## Stop Postgres + Redis (keeps data)
 	$(COMPOSE) down
+
+stop: ## Stop the dev servers (:8000, :9000, :3001), then Postgres + Redis (keeps data)
+	@pids=$$(lsof -nP -t -sTCP:LISTEN -iTCP:8000 -iTCP:9000 -iTCP:3001 | sort -u); \
+	if [ -n "$$pids" ]; then kill $$pids && echo "stopped dev servers (pids" $$pids")"; else echo "no dev server running"; fi
+	@$(MAKE) --no-print-directory down
 
 dev: up ## Start infra, then run backend (:9000) + storefront (:8000) together
 	cd backend && npm run dev
